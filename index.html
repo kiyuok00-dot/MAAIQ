@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAAIQ（マアイク）｜休職期間に向き合う福利厚生ポータル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Supabase JS SDK (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --sky: #7FB5E6;
+      --sky-light: #A3CBEF;
+      --sky-pale: #F2F8FE;
+      --sky-border: #D4E6F7;
+      --white: #FFFFFF;
+      --text-main: #3C4A57;
+      --text-sub: #6B7C8D;
+      --text-muted: #8FA0B0;
+      --accent-dark: #4B85BA;
+      --danger: #D96B6B;
+      --font-en: 'Cormorant Garamond', serif;
+      --font-sans: 'Noto Sans JP', sans-serif;
+      --font-serif: 'Noto Serif JP', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--sky-light);
+      color: var(--text-main);
+      line-height: 1.85;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      min-height: 100vh;
+    }
+
+    /* Ryoura風の左右スカイブルー余白＋中央ホワイトシート構成 */
+    .page-frame {
+      max-width: 1120px;
+      margin: 0 auto;
+      background-color: var(--white);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(75, 133, 186, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sky-border);
+      padding: 18px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-logo-en {
+      font-family: var(--font-en);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--sky);
+      line-height: 1.1;
+    }
+
+    .brand-logo-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent-dark);
+      background-color: var(--sky-pale);
+    }
+
+    .nav-btn.active {
+      color: var(--accent-dark);
+      border-color: var(--sky);
+      background-color: var(--white);
+      font-weight: 500;
+    }
+
+    .status-badge-bar {
+      background-color: var(--sky-pale);
+      border-bottom: 1px solid var(--sky-border);
+      padding: 8px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .emp-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .emp-switcher select {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .point-pill {
+      background: var(--white);
+      border: 1px solid var(--sky);
+      color: var(--accent-dark);
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      padding: 48px 36px 72px;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section (TOP) */
+    .hero-box {
+      text-align: center;
+      padding: 56px 24px;
+      border: 1px solid var(--sky-border);
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+      margin-bottom: 56px;
+    }
+
+    .hero-box::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--sky-border);
+      pointer-events: none;
+    }
+
+    .hero-concept {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: var(--font-en);
+      font-size: clamp(46px, 7vw, 72px);
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: var(--sky);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      padding-left: 0.28em;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-sub);
+      letter-spacing: 0.14em;
+      margin-bottom: 28px;
+    }
+
+    .hero-lead {
+      max-width: 680px;
+      margin: 0 auto 36px;
+      font-size: 15px;
+      line-height: 2.1;
+      color: var(--text-main);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Outline Pill Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 32px;
+      border-radius: 999px;
+      border: 1px solid var(--sky);
+      background: var(--white);
+      color: var(--accent-dark);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      font-family: var(--font-sans);
+    }
+
+    .btn-pill:hover {
+      background: var(--sky);
+      color: var(--white);
+    }
+
+    .btn-pill.primary {
+      background: var(--sky);
+      color: var(--white);
+    }
+
+    .btn-pill.primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    /* Section Headers */
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-en {
+      font-family: var(--font-en);
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      color: var(--sky);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-jp {
+      font-size: 13px;
+      color: var(--text-sub);
+      letter-spacing: 0.12em;
+    }
+
+    .section-line {
+      width: 48px;
+      height: 1px;
+      background: var(--sky);
+      margin: 14px auto 0;
+    }
+
+    /* Grid & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      padding: 28px 24px;
+      transition: border-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--sky);
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: var(--accent-dark);
+      border: 1px solid var(--sky-border);
+      background: var(--sky-pale);
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
+    /* Gift Catalog */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .gift-card {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gift-thumb {
+      height: 170px;
+      background: linear-gradient(135deg, #EBF4FC 0%, #F8FBFF 100%);
+      border-bottom: 1px solid var(--sky-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sky);
+      font-family: var(--font-en);
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      overflow: hidden;
+    }
+
+    .gift-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gift-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gift-pts {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin: 14px 0 16px;
+    }
+
+    /* Form Controls */
+    .panel-box {
+      border: 1px solid var(--sky-border);
+      background: var(--sky-pale);
+      padding: 28px;
+      margin-bottom: 36px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sky);
+    }
+
+    /* Chat Box */
+    .chat-container {
+      max-width: 760px;
+      margin: 0 auto;
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+    }
+
+    .chat-messages {
+      height: 380px;
+      overflow-y: auto;
+      padding: 24px;
+      background: #FAFCFF;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      border: 1px solid var(--sky-border);
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--white);
+      color: var(--text-main);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--sky-pale);
+      border-color: var(--sky);
+      color: var(--text-main);
+    }
+
+    .chat-quick {
+      padding: 12px 20px;
+      border-top: 1px solid var(--sky-border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--white);
+    }
+
+    .chip-btn {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--sky-border);
+      background: var(--sky-pale);
+      color: var(--accent-dark);
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--sky);
+    }
+
+    .chat-input-bar {
+      display: flex;
+      border-top: 1px solid var(--sky-border);
+      padding: 14px;
+      gap: 10px;
+      background: var(--white);
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      border: 1px solid var(--sky-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--white);
+      border: 1px solid var(--sky-border);
+    }
+
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--sky-border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--sky-pale);
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--sky-border);
+      padding: 32px 36px;
+      text-align: center;
+      background: var(--white);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent-dark);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 6px 20px rgba(75, 133, 186, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 20px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      main {
+        padding: 28px 18px 56px;
+      }
+      .status-badge-bar {
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Header -->
+    <header>
+      <a class="brand-logo" onclick="navigateTo('top')">
+        <span class="brand-logo-en">MAAIQ</span>
+        <span class="brand-logo-sub">休職期間に向き合う福利厚生ポータル</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <button class="nav-btn active" data-page="top" onclick="navigateTo('top')">トップ</button>
+        <button class="nav-btn" data-page="gift" onclick="navigateTo('gift')">ギフト交換</button>
+        <button class="nav-btn" data-page="chat" onclick="navigateTo('chat')">チャット相談</button>
+        <button class="nav-btn" data-page="hr" onclick="navigateTo('hr')">人事管理</button>
+      </nav>
+    </header>
+
+    <!-- Active Employee & Sync Bar -->
+    <div class="status-badge-bar">
+      <div class="emp-switcher">
+        <span>ご利用中の社員ID：</span>
+        <select id="activeEmployeeSelect" onchange="handleEmployeeChange()"></select>
+        <span id="dbStatusText" style="color: var(--accent-dark);">● 接続確認中...</span>
+      </div>
+      <div>
+        保有ポイント：<span class="point-pill" id="headerPointBalance">0 pt</span>
+      </div>
+    </div>
+
+    <main>
+      <!-- ==================== 1. TOP PAGE ==================== -->
+      <section id="page-top" class="page-view active">
+        <div class="hero-box">
+          <div class="hero-concept">「間合い」×I ×Quality of life</div>
+          <h1 class="hero-title">MAAIQ</h1>
+          <div class="hero-subtitle">マアイク｜休職期間に向き合う福利厚生ポータル</div>
+          <p class="hero-lead">
+            産休・育休を迎える大切な時間も、治療や体調回復のための休職期間も。<br>
+            MAAIQは、全ての休職期間と向き合う方を応援する福利厚生ポータルです。
+          </p>
+          <div class="hero-actions">
+            <button class="btn-pill primary" onclick="navigateTo('gift')">ギフト交換を見る</button>
+            <button class="btn-pill" onclick="navigateTo('chat')">チャットで相談する（秘密厳守）</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-en">BENEFITS</span>
+          <span class="section-jp">休職期間と向き合う支援メニュー</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">心身のケア</span>
+            <h3>回復・休養サポート</h3>
+            <p>通院や療養中のリフレッシュ、睡眠や生活リズムを整えるためのサポートを、ご自身のペースでご利用いただけます。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">暮らしの整え直し</span>
+            <h3>日常・家事の補助</h3>
+            <p>体調が万全でない時期や産前産後の負担を少しでも減らせるよう、日常の暮らしを整えるためのサービスを用意しています。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">対話・相談</span>
+            <h3>専門窓口・相談支援</h3>
+            <p>今の気持ちを整理したいときや、今後の働き方・復職に向けた不安があるときに、落ち着いて話せる窓口をご案内します。</p>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-en">HOW TO USE</span>
+          <span class="section-jp">ご利用の流れ</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">STEP 01</span>
+            <h3>メニューを確認する</h3>
+            <p>ご自身の体調やその日の気分に合う支援内容をお選びください。迷ったときはチャット相談窓口から始められます。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">STEP 02</span>
+            <h3>負担の少ない方法で申し込む</h3>
+            <p>休職中でも無理のない形で手続きできるよう、付与されたポイントを使ってオンラインで完結する導線を整えています。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">STEP 03</span>
+            <h3>自分のペースで活用する</h3>
+            <p>周囲と比べることなく、心と暮らしが少しずつ落ち着いていくための「間合い」の時間としてご活用ください。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. GIFT PAGE ==================== -->
+      <section id="page-gift" class="page-view">
+        <div class="section-head">
+          <span class="section-en">GIFT CATALOG</span>
+          <span class="section-jp">心と暮らしに寄り添うギフト交換</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="gift-grid" id="giftCatalogGrid"></div>
+
+        <!-- Add Gift Form -->
+        <div class="panel-box">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 14px; color: var(--accent-dark);">＋ 新しいギフトアイテムを追加（カタログ登録）</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>カテゴリー</label>
+              <select id="newGiftCategory">
+                <option value="心身のケア">心身のケア</option>
+                <option value="暮らしの整え直し">暮らしの整え直し</option>
+                <option value="産休・育休サポート">産休・育休サポート</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ギフト名</label>
+              <input type="text" id="newGiftTitle" placeholder="例：国産有機ルイボスティー詰め合わせ" />
+            </div>
+            <div class="form-group">
+              <label>必要ポイント (pt)</label>
+              <input type="number" id="newGiftPoints" placeholder="3000" min="100" step="100" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>説明文</label>
+              <input type="text" id="newGiftDesc" placeholder="ギフトの特徴やおすすめの利用シーン" />
+            </div>
+            <div class="form-group">
+              <label>写真ファイル（任意）</label>
+              <input type="file" id="newGiftImageFile" accept="image/*" />
+            </div>
+          </div>
+          <button class="btn-pill primary" onclick="addNewGift()">カタログに追加して保存</button>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="section-head" style="margin-top: 48px;">
+          <span class="section-en">HISTORY</span>
+          <span class="section-jp">ポイント付与・ギフト交換履歴</span>
+          <div class="section-line"></div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>日時</th>
+                <th>社員ID</th>
+                <th>種別</th>
+                <th>内容</th>
+                <th>ポイント</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 3. CHAT PAGE ==================== -->
+      <section id="page-chat" class="page-view">
+        <div class="section-head">
+          <span class="section-en">CONFIDENTIAL CHAT</span>
+          <span class="section-jp">休職・復職・産育休のAIチャット相談（秘密厳守）</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="chat-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg ai">
+              こんにちは。MAAIQ相談窓口です。<br>
+              産休・育休の準備や、治療・体調回復に向けた休職期間中の過ごし方、制度の使い方など、どのようなことでも安心してお話しください。会社の人事担当者へ個別の会話内容がそのまま共有されることはありません。
+            </div>
+          </div>
+          <div class="chat-quick">
+            <button class="chip-btn" onclick="sendQuickPrompt('休職中の生活リズムの整え方を相談したい')">生活リズムの整え方</button>
+            <button class="chip-btn" onclick="sendQuickPrompt('復職に向けた準備はいつ頃から始めればよいですか？')">復職準備の目安</button>
+            <button class="chip-btn" onclick="sendQuickPrompt('産休・育休中に使えるおすすめのサポートを知りたい')">産休・育休中の支援</button>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" id="chatInput" placeholder="いま気になっていることや不安なことを入力してください..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+            <button class="btn-pill primary" style="padding: 10px 24px;" onclick="sendChatMessage()">送信</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. HR ADMIN PAGE ==================== -->
+      <section id="page-hr" class="page-view">
+        <div class="section-head">
+          <span class="section-en">HR MANAGEMENT</span>
+          <span class="section-jp">人事担当者向け：従業員ポイント付与・月次利用状況</span>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Grant Points Box -->
+        <div class="panel-box">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 14px; color: var(--accent-dark);">ポイント付与・新規従業員登録</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>社員ID</label>
+              <input type="text" id="hrEmpId" placeholder="例：EMP-003" />
+            </div>
+            <div class="form-group">
+              <label>氏名</label>
+              <input type="text" id="hrEmpName" placeholder="例：鈴木 美咲" />
+            </div>
+            <div class="form-group">
+              <label>区分</label>
+              <select id="hrLeaveType">
+                <option value="産休・育休">産休・育休</option>
+                <option value="治療・体調回復">治療・体調回復</option>
+                <option value="介護休業">介護休業</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>付与ポイント (pt)</label>
+              <input type="number" id="hrGrantPts" value="5000" min="500" step="500" />
+            </div>
+          </div>
+          <button class="btn-pill primary" onclick="hrGrantPoints()">ポイントを付与する</button>
+        </div>
+
+        <!-- Employee List -->
+        <div style="overflow-x: auto; margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr>
+                <th>社員ID</th>
+                <th>氏名</th>
+                <th>休職区分</th>
+                <th>累計付与</th>
+                <th>現在残高</th>
+                <th>月次請求目安（1pt=1円）</th>
+              </tr>
+            </thead>
+            <tbody id="hrEmployeeTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a onclick="navigateTo('top')">トップ</a>
+        <a onclick="navigateTo('gift')">ギフト交換</a>
+        <a onclick="navigateTo('chat')">チャット相談</a>
+        <a onclick="navigateTo('hr')">人事管理</a>
+      </div>
+      <div>MAAIQ（マアイク）— 「間合い」×I ×Quality of life｜個人情報保護方針・秘密厳守</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================
+    // 1. Supabase 接続設定（ご自身のProject URLとanon keyに差し替え可能）
+    // =========================================================
+    const SUPABASE_URL = 'https://uiqdqtawhwihbazzwqgx.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const SUPABASE_FUNCTION_URL = 'https://uiqdqtawhwihbazzwqgx.supabase.co/functions/v1/bright-function';
+
+    let supabaseClient = null;
+    let isSupabaseConnected = false;
+
+    if (SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY' && window.supabase) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    // 初期フォールバックデータ
+    let employees = [
+      { emp_id: 'EMP-001', name: '山田 花子', leave_type: '産休・育休', balance_pt: 15000, granted_total_pt: 15000 },
+      { emp_id: 'EMP-002', name: '佐藤 健太', leave_type: '治療・体調回復', balance_pt: 10000, granted_total_pt: 10000 }
+    ];
+
+    let gifts = [
+      { id: 'gift-1', category: '心身のケア', title: '国産ハーブティー＆マヌカハニーセット', description: '体調や気分に合わせて選べる、カフェインレスの有機ハーブティーとマヌカハニーの詰め合わせ。', points: 3500, image_url: '' },
+      { id: 'gift-2', category: '暮らしの整え直し', title: '無添加スープ・お粥のやさしい食卓便（6食）', description: '温めるだけで食べられる、素材本来の味わいを大切にした栄養バランスのよいレトルトセット。', points: 5000, image_url: '' },
+      { id: 'gift-3', category: '心身のケア', title: 'オーガニックコットン アイピロー＆入浴剤', description: '深い休息と睡眠リズムの整え直しをサポートする、ラベンダー香る温熱アイピロー。', points: 4000, image_url: '' },
+      { id: 'gift-4', category: '暮らしの整え直し', title: '家事代行・ハウスクリーニング体験チケット', description: '水回りやお部屋の掃除をプロに任せて、安心して休養に専念できる2時間チケット。', points: 10000, image_url: '' }
+    ];
+
+    let transactions = [
+      { created_at: new Date().toLocaleString('ja-JP'), emp_id: 'EMP-001', tx_type: 'grant', title: '休職サポート初回ポイント付与', points: 15000 },
+      { created_at: new Date().toLocaleString('ja-JP'), emp_id: 'EMP-002', tx_type: 'grant', title: '休職サポート初回ポイント付与', points: 10000 }
+    ];
+
+    let activeEmpId = 'EMP-001';
+
+    // =========================================================
+    // 2. データ同期（Supabase優先 / 未設定時は自動ローカル保存）
+    // =========================================================
+    async function initData() {
+      const statusEl = document.getElementById('dbStatusText');
+      if (supabaseClient) {
+        try {
+          const [empRes, giftRes, txRes] = await Promise.all([
+            supabaseClient.from('maaiq_employees').select('*').order('emp_id'),
+            supabaseClient.from('maaiq_gifts').select('*').order('created_at', { ascending: true }),
+            supabaseClient.from('maaiq_transactions').select('*').order('id', { ascending: false }).limit(30)
+          ]);
+
+          if (!empRes.error && empRes.data && empRes.data.length > 0) {
+            employees = empRes.data;
+            isSupabaseConnected = true;
+          }
+          if (!giftRes.error && giftRes.data && giftRes.data.length > 0) {
+            gifts = giftRes.data;
+          }
+          if (!txRes.error && txRes.data) {
+            transactions = txRes.data.map(t => ({
+              created_at: new Date(t.created_at).toLocaleString('ja-JP'),
+              emp_id: t.emp_id,
+              tx_type: t.tx_type,
+              title: t.title,
+              points: t.points
+            }));
+          }
+        } catch (e) {
+          console.warn('Supabase fallback:', e);
+        }
+      }
+
+      if (isSupabaseConnected) {
+        statusEl.textContent = '● Supabase DB 同期中';
+      } else {
+        const saved = localStorage.getItem('maaiq_portal_state_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          employees = parsed.employees || employees;
+          gifts = parsed.gifts || gifts;
+          transactions = parsed.transactions || transactions;
+        }
+        statusEl.textContent = '● スタンドアロン稼働中（ANON_KEY設定でDB永続化）';
+      }
+
+      renderAll();
+    }
+
+    function saveLocalFallback() {
+      if (!isSupabaseConnected) {
+        localStorage.setItem('maaiq_portal_state_v1', JSON.stringify({ employees, gifts, transactions }));
+      }
+    }
+
+    // =========================================================
+    // 3. ページ切り替え（全4ページ連動）
+    // =========================================================
+    function navigateTo(pageId) {
+      const validPages = ['top', 'gift', 'chat', 'hr'];
+      const target = validPages.includes(pageId) ? pageId : 'top';
+
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('page-' + target).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === target);
+      });
+
+      window.location.hash = target;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) navigateTo(hash);
+    });
+
+    // =========================================================
+    // 4. 画面描画・ポイント連動
+    // =========================================================
+    function renderAll() {
+      const select = document.getElementById('activeEmployeeSelect');
+      select.innerHTML = employees.map(e =>
+        `<option value="${e.emp_id}" ${e.emp_id === activeEmpId ? 'selected' : ''}>${e.emp_id}（${e.name}）</option>`
+      ).join('');
+
+      const currentEmp = employees.find(e => e.emp_id === activeEmpId) || employees[0];
+      if (currentEmp) {
+        activeEmpId = currentEmp.emp_id;
+        document.getElementById('headerPointBalance').textContent = `${currentEmp.balance_pt.toLocaleString()} pt`;
+      }
+
+      // Gift Catalog
+      const giftGrid = document.getElementById('giftCatalogGrid');
+      giftGrid.innerHTML = gifts.map(g => `
+        <div class="gift-card">
+          <div class="gift-thumb">
+            ${g.image_url ? `<img src="${g.image_url}" alt="${g.title}">` : `<span>MAAIQ GIFT</span>`}
+          </div>
+          <div class="gift-body">
+            <div>
+              <span class="card-tag">${g.category}</span>
+              <h3 style="font-size:15px; font-weight:500; margin-bottom:8px;">${g.title}</h3>
+              <p style="font-size:13px; color:var(--text-sub);">${g.description}</p>
+            </div>
+            <div>
+              <div class="gift-pts">${Number(g.points).toLocaleString()} pt</div>
+              <button class="btn-pill" style="width:100%;" onclick="redeemGift('${g.id}')">このギフトと交換する</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Transactions
+      const txBody = document.getElementById('transactionTableBody');
+      txBody.innerHTML = transactions.map(t => `
+        <tr>
+          <td>${t.created_at}</td>
+          <td>${t.emp_id}</td>
+          <td>${t.tx_type === 'grant' ? '付与' : 'ギフト交換'}</td>
+          <td>${t.title}</td>
+          <td style="color:${t.tx_type === 'grant' ? 'var(--accent-dark)' : 'var(--danger)'}; font-weight:500;">
+            ${t.tx_type === 'grant' ? '+' : '-'}${Number(t.points).toLocaleString()} pt
+          </td>
+        </tr>
+      `).join('');
+
+      // HR Table
+      const hrBody = document.getElementById('hrEmployeeTableBody');
+      hrBody.innerHTML = employees.map(e => `
+        <tr>
+          <td>${e.emp_id}</td>
+          <td>${e.name}</td>
+          <td>${e.leave_type}</td>
+          <td>${Number(e.granted_total_pt).toLocaleString()} pt</td>
+          <td style="font-weight:600; color:var(--accent-dark);">${Number(e.balance_pt).toLocaleString()} pt</td>
+          <td>¥${Number(e.granted_total_pt).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    function handleEmployeeChange() {
+      activeEmpId = document.getElementById('activeEmployeeSelect').value;
+      renderAll();
+    }
+
+    // =========================================================
+    // 5. ギフト交換・追加・人事ポイント付与
+    // =========================================================
+    async function redeemGift(giftId) {
+      const emp = employees.find(e => e.emp_id === activeEmpId);
+      const gift = gifts.find(g => g.id === giftId);
+      if (!emp || !gift) return;
+
+      if (emp.balance_pt < gift.points) {
+        showToast('保有ポイントが不足しています。人事管理画面からポイントを付与できます。');
+        return;
+      }
+
+      emp.balance_pt -= gift.points;
+      const newTx = {
+        created_at: new Date().toLocaleString('ja-JP'),
+        emp_id: emp.emp_id,
+        tx_type: 'redeem',
+        title: gift.title,
+        points: gift.points
+      };
+      transactions.unshift(newTx);
+
+      if (isSupabaseConnected && supabaseClient) {
+        await supabaseClient.from('maaiq_employees').update({ balance_pt: emp.balance_pt }).eq('emp_id', emp.emp_id);
+        await supabaseClient.from('maaiq_transactions').insert({
+          emp_id: emp.emp_id,
+          tx_type: 'redeem',
+          title: gift.title,
+          points: gift.points
+        });
+      }
+
+      saveLocalFallback();
+      renderAll();
+      showToast(`「${gift.title}」の交換を受け付けました！`);
+    }
+
+    async function addNewGift() {
+      const category = document.getElementById('newGiftCategory').value;
+      const title = document.getElementById('newGiftTitle').value.trim();
+      const points = parseInt(document.getElementById('newGiftPoints').value, 10);
+      const description = document.getElementById('newGiftDesc').value.trim();
+      const fileInput = document.getElementById('newGiftImageFile');
+
+      if (!title || !points || points <= 0) {
+        showToast('ギフト名と必要ポイントを入力してください。');
+        return;
+      }
+
+      let image_url = '';
+      if (fileInput.files && fileInput.files[0]) {
+        image_url = await new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onload = e => resolve(e.target.result);
+          reader.readAsDataURL(fileInput.files[0]);
+        });
+      }
+
+      const newGift = {
+        id: 'gift-' + Date.now(),
+        category,
+        title,
+        description: description || '休職期間中の心と暮らしに寄り添うサポートギフトです。',
+        points,
+        image_url
+      };
+
+      gifts.push(newGift);
+
+      if (isSupabaseConnected && supabaseClient) {
+        await supabaseClient.from('maaiq_gifts').insert(newGift);
+      }
+
+      document.getElementById('newGiftTitle').value = '';
+      document.getElementById('newGiftPoints').value = '';
+      document.getElementById('newGiftDesc').value = '';
+      fileInput.value = '';
+
+      saveLocalFallback();
+      renderAll();
+      showToast('新しいギフトをカタログに追加しました。');
+    }
+
+    async function hrGrantPoints() {
+      const empId = document.getElementById('hrEmpId').value.trim().toUpperCase();
+      const name = document.getElementById('hrEmpName').value.trim();
+      const leaveType = document.getElementById('hrLeaveType').value;
+      const pts = parseInt(document.getElementById('hrGrantPts').value, 10);
+
+      if (!empId || !pts || pts <= 0) {
+        showToast('社員IDと付与ポイントを入力してください。');
+        return;
+      }
+
+      let emp = employees.find(e => e.emp_id === empId);
+      if (emp) {
+        emp.balance_pt += pts;
+        emp.granted_total_pt += pts;
+        if (name) emp.name = name;
+        emp.leave_type = leaveType;
+      } else {
+        emp = {
+          emp_id: empId,
+          name: name || '新規対象社員',
+          leave_type: leaveType,
+          balance_pt: pts,
+          granted_total_pt: pts
+        };
+        employees.push(emp);
+      }
+
+      const newTx = {
+        created_at: new Date().toLocaleString('ja-JP'),
+        emp_id: emp.emp_id,
+        tx_type: 'grant',
+        title: `人事ポイント付与（${leaveType}）`,
+        points: pts
+      };
+      transactions.unshift(newTx);
+
+      if (isSupabaseConnected && supabaseClient) {
+        await supabaseClient.from('maaiq_employees').upsert(emp);
+        await supabaseClient.from('maaiq_transactions').insert({
+          emp_id: emp.emp_id,
+          tx_type: 'grant',
+          title: newTx.title,
+          points: pts
+        });
+      }
+
+      activeEmpId = emp.emp_id;
+      saveLocalFallback();
+      renderAll();
+      showToast(`${emp.emp_id}（${emp.name}）に ${pts.toLocaleString()} pt を付与しました。`);
+    }
+
+    // =========================================================
+    // 6. AIチャット相談（Supabase Edge Function 連動）
+    // =========================================================
+    function sendQuickPrompt(text) {
+      document.getElementById('chatInput').value = text;
+      sendChatMessage();
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendChatMessage(text, 'user');
+      input.value = '';
+
+      const loadingEl = appendChatMessage('お返事を準備しています...', 'ai');
+
+      try {
+        const res = await fetch(SUPABASE_FUNCTION_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, emp_id: activeEmpId })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          loadingEl.textContent = data.reply || data.message || buildFallbackReply(text);
+        } else {
+          loadingEl.textContent = buildFallbackReply(text);
+        }
+      } catch (e) {
+        loadingEl.textContent = buildFallbackReply(text);
+      }
+    }
+
+    function appendChatMessage(text, sender) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + sender;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function buildFallbackReply(prompt) {
+      if (prompt.includes('産休') || prompt.includes('育休')) {
+        return '産休・育休中は体調や生活リズムが大きく変化しやすい時期です。まずは無理のない範囲で家事補助やカフェインレスのギフトをご活用いただき、復職時期や働き方について整理したくなったタイミングでいつでもご相談ください。';
+      }
+      if (prompt.includes('復職')) {
+        return '復職の準備は、主治医の先生やご家族と相談しながら「まずは朝の起床時間を一定にする」「週に数回、決まった時間に散歩や読書をする」といった小さなステップから始めるのが安心です。焦らずご自身のペースを大切にしてくださいね。';
+      }
+      return 'お話しいただきありがとうございます。休職期間中は「何かをしなければ」と焦りやすいものですが、まずは心と身体を休めること自体が大切な時間です。ギフト交換の食卓サポートや家事補助なども負担軽減にぜひお役立てください。';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    // 起動処理
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) navigateTo(hash);
+      initData();
+    });
+  </script>
+</body>
+</html>
