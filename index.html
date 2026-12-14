@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
   <!-- Supabase JS SDK (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <style>
     :root {
       --sky: #7FB5E6;
@@ -1902,44 +1903,11 @@
           <div class="section-line"></div>
         </div>
 
-        <!-- Code issuing (HR) -->
-        <div class="panel-box" id="hrIssuePanel">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">コードを1名分発行して、メールで届ける</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">会社名を入れて「1名分発行」を押すと、引き換えコードと照合番号ができます。「メールを作成」を押すと、いつものメールソフトが文面入りで開くので、宛先を入れて送ってください。従業員の氏名・メールアドレス・病名はMAAIQには保存されません。</p>
-          <div class="form-row">
-            <div class="form-group" style="flex: 2;">
-              <label>会社名</label>
-              <input type="text" id="hrCompanyInput" maxlength="100" placeholder="例：〇〇株式会社" />
-            </div>
-          </div>
-          <button class="btn-pill primary" onclick="hrIssueCode()">1名分発行</button>
-          <div id="hrIssueResult" style="display: none; margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--sky-pale); border: 1px solid var(--sky-border);">
-            <p style="font-size: 13.5px; margin-bottom: 6px;">引き換えコード：<strong id="hrIssuedCode"></strong></p>
-            <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 14px;">照合番号：<span id="hrIssuedRef"></span>（MAAIQ運営との問い合わせ用。従業員には伝えなくて大丈夫です）</p>
-            <a class="btn-pill primary" id="hrMailLink" href="#" style="text-decoration: none; display: inline-block;">メールを作成</a>
-            <button class="btn-pill" onclick="copyIssuedMail()">文面をコピー</button>
-          </div>
-        </div>
-
-        <!-- Code usage (HR) -->
-        <div class="panel-box">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">引き換えコードの利用状況</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">配布したコードが使われたかどうかを確認できます。従業員のプライバシーを守るため、どのギフトを選んだかは人事には表示されません。</p>
-          <p style="font-size: 13px; margin-bottom: 12px;" id="hrCodeSummary"></p>
-          <div style="overflow-x: auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>コード</th>
-                  <th>照合番号</th>
-                  <th>会社・配布メモ</th>
-                  <th>状態</th>
-                  <th>申込日</th>
-                </tr>
-              </thead>
-              <tbody id="hrCodeTableBody"></tbody>
-            </table>
-          </div>
+        <!-- Code issuing moved to the HR site -->
+        <div class="panel-box" id="hrSiteNotice">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">ギフト交換キーの発行と利用状況</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">キーの発行と利用状況の確認は、ログインして使う「人事サイト」に移りました。MAAIQ からお送りした招待メールのアドレスとパスワードでログインしてください。</p>
+          <a class="btn-pill primary" id="hrSiteLink" href="hr/" style="text-decoration: none; display: inline-block;">人事サイトを開く</a>
         </div>
 
         <!-- FAQ Admin -->
@@ -1997,40 +1965,11 @@
         </div>
         <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 20px; text-align: center;">MAAIQ運営チーム向けのページです。ここで変更したギフトの写真・説明・リンク・動画が、ギフト交換ページに反映されます。</p>
 
-        <!-- Code issuing (MAAIQ admin) -->
-        <div class="panel-box" id="codeAdminPanel">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">引き換えコードの発行</h3>
-          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">1つのコードで、カタログからギフトを1つだけ選べます。配布メモには会社名や配布時期などを書いてください（従業員の氏名や病名は書かないでください）。</p>
-          <div class="form-row">
-            <div class="form-group">
-              <label>発行する数</label>
-              <input type="number" id="codeIssueCount" value="5" min="1" max="100" />
-            </div>
-            <div class="form-group" style="flex: 2;">
-              <label>配布メモ</label>
-              <input type="text" id="codeIssueMemo" placeholder="例：〇〇株式会社 2026年12月分" />
-            </div>
-          </div>
-          <button class="btn-pill primary" onclick="issueCodes()">コードを発行する</button>
-          <button class="btn-pill" onclick="copyUnusedCodes()">未使用のコードをコピー</button>
-
-          <h3 style="font-size: 14px; font-weight: 500; margin: 26px 0 10px; color: var(--accent-dark);">申込一覧</h3>
-          <div style="overflow-x: auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>コード</th>
-                  <th>照合番号</th>
-                  <th>会社・配布メモ</th>
-                  <th>状態</th>
-                  <th>選ばれたギフト</th>
-                  <th>申込番号</th>
-                  <th>申込日</th>
-                </tr>
-              </thead>
-              <tbody id="adminCodeTableBody"></tbody>
-            </table>
-          </div>
+        <!-- Code issuing moved to the admin site -->
+        <div class="panel-box" id="adminSiteNotice">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">会社・人事アカウント・ギフト交換キー・申込一覧</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">これらは、運営だけがログインして使う「運営サイト」に移りました。</p>
+          <a class="btn-pill primary" id="adminSiteLink" href="admin/" style="text-decoration: none; display: inline-block;">運営サイトを開く</a>
         </div>
 
         <!-- Gift Editor -->
@@ -2143,8 +2082,10 @@
     // =========================================================
     // 1. Supabase 接続設定（ご自身のProject URLとanon keyに差し替え可能）
     // =========================================================
-    const SUPABASE_URL = 'https://uiqdqtawhwihbazzwqgx.supabase.co';
-    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    // 接続先は config.js（利用者・人事・運営の3つのサイトで共通）に書きます
+    const MAAIQ_CONFIG = window.MAAIQ_CONFIG || {};
+    const SUPABASE_URL = MAAIQ_CONFIG.SUPABASE_URL || 'https://uiqdqtawhwihbazzwqgx.supabase.co';
+    const SUPABASE_ANON_KEY = MAAIQ_CONFIG.SUPABASE_ANON_KEY || 'YOUR_SUPABASE_ANON_KEY';
 
     let supabaseClient = null;
     let isSupabaseConnected = false;
@@ -2182,8 +2123,8 @@
 
     let hrContact = '人事部 休職サポート担当\n（問い合わせ先は「人事管理」ページで設定できます）';
 
-    // 引き換えコード（Supabase 未設定時はブラウザ内に保存。設定時はデータベース側で照合する）
-    let codes = [];
+    // 引き換えコード（照合はデータベース側で行う。Supabase 未設定のときは、お試し用のコードだけ使える）
+    const DEMO_CODE = 'MAAIQ-TEST-2345';
     let currentCode = null;      // 入力済みで未使用のコード
     let lastOrder = null;        // 直前の申込結果
 
@@ -2225,7 +2166,6 @@
         if (parsed) {
           // ギフトの初期データを入れ替えたときは、ブラウザに保存された古いギフトを一度だけ使わずに新しい内容を表示する
           if (parsed.giftCatalogVersion === GIFT_CATALOG_VERSION) gifts = parsed.gifts || gifts;
-          codes = parsed.codes || codes;
           faqs = parsed.faqs || faqs;
           hrContact = parsed.hrContact || hrContact;
           if (Array.isArray(parsed.housework)) housework = parsed.housework;
@@ -2234,7 +2174,6 @@
       }
 
       gifts.forEach(ensureGiftOptions);
-      if (isSupabaseConnected) await refreshCodeLists();
       renderAll();
     }
 
@@ -2272,7 +2211,7 @@
 
     async function saveLocalFallback() {
       if (isSupabaseConnected) return;
-      const state = JSON.parse(JSON.stringify({ gifts, codes, faqs, hrContact, housework, giftCatalogVersion: GIFT_CATALOG_VERSION }));
+      const state = JSON.parse(JSON.stringify({ gifts, faqs, hrContact, housework, giftCatalogVersion: GIFT_CATALOG_VERSION }));
       try {
         const db = await openLocalDb();
         await new Promise((resolve, reject) => {
@@ -2318,7 +2257,6 @@
     // 4. 画面描画
     // =========================================================
     function renderAll() {
-      loadHrCompany();
       renderFaqs();
       renderFaqAdmin();
       renderGiftEditor();
@@ -2326,7 +2264,6 @@
       renderHouseworkAdmin();
 
       renderCodeArea();
-      renderCodeTables();
 
       // Gift Catalog
       const giftGrid = document.getElementById('giftCatalogGrid');
@@ -3466,19 +3403,10 @@
     // =========================================================
     // 8. 引き換えコード
     // =========================================================
-    const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // 見まちがえやすい 0/O・1/I/L を除く
-
     function normalizeCode(input) {
       const raw = String(input || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^MAAIQ/, '');
       if (raw.length !== 8) return '';
       return `MAAIQ-${raw.slice(0, 4)}-${raw.slice(4)}`;
-    }
-
-    function generateCode() {
-      const bytes = new Uint8Array(8);
-      crypto.getRandomValues(bytes);
-      const body = Array.from(bytes, b => CODE_CHARS[b % CODE_CHARS.length]).join('');
-      return `MAAIQ-${body.slice(0, 4)}-${body.slice(4)}`;
     }
 
     function generateOrderNo() {
@@ -3487,10 +3415,6 @@
       const n = new Uint16Array(1);
       crypto.getRandomValues(n);
       return `M${ymd}-${String(n[0] % 10000).padStart(4, '0')}`;
-    }
-
-    function formatDate(value) {
-      return value ? new Date(value).toLocaleString('ja-JP') : '';
     }
 
     // ---- 従業員向け：コード入力 ----
@@ -3528,7 +3452,8 @@
           <input type="text" id="codeInput" placeholder="MAAIQ-XXXX-XXXX" autocomplete="off" onkeydown="if(event.key==='Enter') enterCode()" />
           <button class="btn-pill primary" onclick="enterCode()">確認する</button>
         </div>
-        <div class="code-msg" id="codeMessage"></div>`;
+        <div class="code-msg" id="codeMessage"></div>
+        ${isSupabaseConnected ? '' : `<p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">お試し中です：${escapeHtml(DEMO_CODE)} を入れると、申し込みまでの流れを確認できます（申し込みは保存されません）。</p>`}`;
     }
 
     function showCodeMessage(text, isError) {
@@ -3544,9 +3469,7 @@
         if (error) return 'error';
         return data;
       }
-      const c = codes.find(x => x.code === code);
-      if (!c) return 'not_found';
-      return c.used_at ? 'used' : 'unused';
+      return code === DEMO_CODE ? 'unused' : 'not_found';
     }
 
     async function enterCode() {
@@ -3563,6 +3486,12 @@
         showToast('コードを確認しました。ギフトを1つお選びください。');
       } else if (status === 'used') {
         showCodeMessage('このコードはすでに使われています。お心当たりがないときは、人事の問い合わせ先にご連絡ください。', true);
+      } else if (status === 'expired') {
+        showCodeMessage('このコードは有効期限が過ぎています。人事の問い合わせ先にご連絡いただければ、新しいコードをお届けします。', true);
+      } else if (status === 'revoked') {
+        showCodeMessage('このコードはいま使えなくなっています。お手数ですが、人事の問い合わせ先にご連絡ください。', true);
+      } else if (status === 'locked') {
+        showCodeMessage('入力が続いたため、しばらく受け付けを止めています。15分ほどたってから、もう一度お試しください。', true);
       } else if (status === 'not_found') {
         showCodeMessage('このコードは見つかりませんでした。入力まちがいがないか、もう一度ご確認ください。', true);
       } else {
@@ -3591,16 +3520,12 @@
         });
         if (!error) orderNo = data;
       } else {
-        const c = codes.find(x => x.code === currentCode);
-        if (c && !c.used_at) {
-          orderNo = generateOrderNo();
-          Object.assign(c, { used_at: new Date().toISOString(), gift_id: gift.id, option_id: option.id, choice_title: choiceTitle, order_no: orderNo });
-          await saveLocalFallback();
-        }
+        // お試し中：申し込みの流れだけを確認できる（どこにも保存しない）
+        if (currentCode === DEMO_CODE) orderNo = generateOrderNo();
       }
 
       if (!orderNo) {
-        showToast('申し込みできませんでした。コードがすでに使われている可能性があります。');
+        showToast('申し込みできませんでした。コードがすでに使われたか、有効期限が過ぎている可能性があります。');
         currentCode = null;
         closeGiftModal();
         renderAll();
@@ -3609,197 +3534,11 @@
       lastOrder = { order_no: orderNo, choice_title: choiceTitle };
       currentCode = null;
       closeGiftModal();
-      if (isSupabaseConnected) await refreshCodeLists();
       renderAll();
       navigateTo('gift');
       showToast('お申し込みを受け付けました。');
     }
 
-    // ---- 運営・人事向け：コードの発行と一覧 ----
-    let adminCodeRows = null; // Supabase 設定時に読み込んだ一覧
-    let hrCodeRows = null;
-
-    async function refreshCodeLists() {
-      if (!isSupabaseConnected || !supabaseClient) return;
-      const [adminRes, hrRes] = await Promise.all([
-        supabaseClient.rpc('maaiq_list_codes'),
-        supabaseClient.rpc('maaiq_list_code_status')
-      ]);
-      adminCodeRows = adminRes.error ? [] : adminRes.data;
-      hrCodeRows = hrRes.error ? [] : hrRes.data;
-    }
-
-    function sortedCodes(rows) {
-      return rows.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || a.code.localeCompare(b.code));
-    }
-
-    function renderCodeTables() {
-      const adminRows = sortedCodes(isSupabaseConnected ? (adminCodeRows || []) : codes);
-      const hrRows = sortedCodes(isSupabaseConnected ? (hrCodeRows || []) : codes);
-      const statusLabel = r => r.used_at ? '<span class="status-used">申込済み</span>' : '未使用';
-
-      const adminBody = document.getElementById('adminCodeTableBody');
-      if (adminBody) {
-        adminBody.innerHTML = adminRows.length ? adminRows.map(r => `
-          <tr>
-            <td style="white-space: nowrap;">${escapeHtml(r.code)}</td>
-            <td style="white-space: nowrap;">${escapeHtml(r.ref_no || '')}</td>
-            <td>${escapeHtml(r.memo)}</td>
-            <td>${statusLabel(r)}</td>
-            <td>${escapeHtml(r.choice_title || '')}</td>
-            <td style="white-space: nowrap;">${escapeHtml(r.order_no || '')}</td>
-            <td>${escapeHtml(formatDate(r.used_at))}</td>
-          </tr>`).join('') : '<tr><td colspan="7">まだコードを発行していません。</td></tr>';
-      }
-
-      const hrBody = document.getElementById('hrCodeTableBody');
-      if (hrBody) {
-        hrBody.innerHTML = hrRows.length ? hrRows.map(r => `
-          <tr>
-            <td style="white-space: nowrap;">${escapeHtml(r.code)}</td>
-            <td style="white-space: nowrap;">${escapeHtml(r.ref_no || '')}</td>
-            <td>${escapeHtml(r.memo)}</td>
-            <td>${statusLabel(r)}</td>
-            <td>${escapeHtml(formatDate(r.used_at))}</td>
-          </tr>`).join('') : '<tr><td colspan="5">配布されたコードはまだありません。</td></tr>';
-        const used = hrRows.filter(r => r.used_at).length;
-        document.getElementById('hrCodeSummary').textContent = `配布 ${hrRows.length} 件／申込済み ${used} 件／未使用 ${hrRows.length - used} 件`;
-      }
-    }
-
-    async function issueCodes() {
-      const count = parseInt(document.getElementById('codeIssueCount').value, 10);
-      const memo = document.getElementById('codeIssueMemo').value.trim();
-      if (!count || count < 1 || count > 100) {
-        showToast('発行する数は1〜100で入力してください。');
-        return;
-      }
-      const existing = new Set(codes.map(c => c.code));
-      const newCodes = [];
-      while (newCodes.length < count) {
-        const c = generateCode();
-        if (!existing.has(c)) { existing.add(c); newCodes.push(c); }
-      }
-      if (isSupabaseConnected && supabaseClient) {
-        const { error } = await supabaseClient.rpc('maaiq_add_codes', { p_codes: newCodes, p_memo: memo });
-        if (error) {
-          showToast('コードを発行できませんでした。supabase_exchange_codes.sql を実行したか確認してください。');
-          return;
-        }
-        await refreshCodeLists();
-      } else {
-        const now = new Date().toISOString();
-        newCodes.forEach(code => codes.push({ code, memo, created_at: now, used_at: null, gift_id: null, option_id: null, choice_title: null, order_no: null }));
-        await saveLocalFallback();
-      }
-      renderAll();
-      showToast(`コードを${count}件発行しました。`);
-    }
-
-    // ---- 人事向け：1名分発行とメール文面 ----
-    const HR_COMPANY_KEY = 'maaiq_hr_company';
-    let lastIssued = null; // { code, refNo }
-
-    function loadHrCompany() {
-      const input = document.getElementById('hrCompanyInput');
-      if (!input || input.value) return;
-      try { input.value = localStorage.getItem(HR_COMPANY_KEY) || ''; } catch (e) { /* 保存できない環境では空のまま */ }
-    }
-
-    function todayYmd() {
-      const d = new Date();
-      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    // Supabase 未設定時（試し用）の照合番号：R-日付-その日の通し番号
-    function nextLocalRefNo() {
-      const prefix = `R-${todayYmd()}-`;
-      const n = codes.filter(c => String(c.ref_no || '').startsWith(prefix)).length + 1;
-      return prefix + String(n).padStart(4, '0');
-    }
-
-    function giftPageUrl() {
-      return `${location.origin}${location.pathname}#gift`;
-    }
-
-    function issuedMailText(code) {
-      const subject = 'MAAIQ ギフトのご案内';
-      const body = [
-        'MAAIQ（マアイク）から、ギフトをお届けします。',
-        'ご都合のよいときに、下のページで引き換えコードを入れて、お好きなギフトを1つお選びください。',
-        '',
-        `ページ：${giftPageUrl()}`,
-        `引き換えコード：${code}`,
-        '',
-        '急いでお手続きいただく必要はありません。',
-        'わからないことがあれば、このメールにご返信ください。'
-      ].join('\n');
-      return { subject, body };
-    }
-
-    async function hrIssueCode() {
-      const input = document.getElementById('hrCompanyInput');
-      const company = input.value.trim().slice(0, 100);
-      if (!company) {
-        showToast('会社名を入力してください。');
-        return;
-      }
-      try { localStorage.setItem(HR_COMPANY_KEY, company); } catch (e) { /* 保存できなくても発行は続ける */ }
-
-      const existing = new Set(codes.map(c => c.code));
-      let code = generateCode();
-      while (existing.has(code)) code = generateCode();
-
-      let refNo;
-      if (isSupabaseConnected && supabaseClient) {
-        const { data, error } = await supabaseClient.rpc('maaiq_hr_issue_code', { p_code: code, p_company: company });
-        if (error || !data) {
-          showToast('発行できませんでした。supabase_hr_issue.sql を実行したか確認してください。');
-          return;
-        }
-        refNo = data;
-        await refreshCodeLists();
-      } else {
-        refNo = nextLocalRefNo();
-        codes.push({ code, memo: company, company, ref_no: refNo, created_at: new Date().toISOString(), used_at: null, gift_id: null, option_id: null, choice_title: null, order_no: null });
-        await saveLocalFallback();
-      }
-
-      lastIssued = { code, refNo };
-      const { subject, body } = issuedMailText(code);
-      document.getElementById('hrIssuedCode').textContent = code;
-      document.getElementById('hrIssuedRef').textContent = refNo;
-      document.getElementById('hrMailLink').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      document.getElementById('hrIssueResult').style.display = 'block';
-      renderAll();
-      showToast(`1名分のコードを発行しました（照合番号 ${refNo}）。`);
-    }
-
-    async function copyIssuedMail() {
-      if (!lastIssued) return;
-      const { subject, body } = issuedMailText(lastIssued.code);
-      try {
-        await navigator.clipboard.writeText(`件名：${subject}\n\n${body}`);
-        showToast('メールの文面をコピーしました。');
-      } catch (e) {
-        showToast('コピーできませんでした。表示されているコードを直接お使いください。');
-      }
-    }
-
-    async function copyUnusedCodes() {
-      const rows = sortedCodes(isSupabaseConnected ? (adminCodeRows || []) : codes).filter(r => !r.used_at);
-      if (!rows.length) {
-        showToast('未使用のコードはありません。');
-        return;
-      }
-      const text = rows.map(r => `${r.code}\t${r.memo || ''}`).join('\n');
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(`未使用のコード${rows.length}件をコピーしました。表計算ソフトに貼り付けられます。`);
-      } catch (e) {
-        showToast('コピーできませんでした。申込一覧の表から直接コピーしてください。');
-      }
-    }
 
     // ---- 写真：小さくしてから保存（Supabase 設定時はストレージへ）----
     function compressImage(file, maxSize = 900, quality = 0.82) {
