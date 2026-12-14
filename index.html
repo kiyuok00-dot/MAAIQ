@@ -2120,7 +2120,6 @@
     <div class="gift-modal-box" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
       <div class="gift-modal-head">
         <div>
-          <span class="card-tag" id="giftModalCategory"></span>
           <h3 id="giftModalTitle" style="font-size: 18px; font-weight: 500; margin: 6px 0;"></h3>
           <p id="giftModalDesc" style="font-size: 13px; color: var(--text-sub);"></p>
           <div class="gift-links" id="giftModalLinks"></div>
@@ -2224,7 +2223,8 @@
       } else {
         const parsed = await loadLocalState();
         if (parsed) {
-          gifts = parsed.gifts || gifts;
+          // ギフトの初期データを入れ替えたときは、ブラウザに保存された古いギフトを一度だけ使わずに新しい内容を表示する
+          if (parsed.giftCatalogVersion === GIFT_CATALOG_VERSION) gifts = parsed.gifts || gifts;
           codes = parsed.codes || codes;
           faqs = parsed.faqs || faqs;
           hrContact = parsed.hrContact || hrContact;
@@ -2240,6 +2240,8 @@
 
     // ブラウザ内の保存（Supabase 未設定時）。写真も入るので容量の大きい IndexedDB を使う
     const LOCAL_KEY = 'maaiq_portal_state_v1';
+    // ギフトの初期データを変えたら数字を1つ増やす（保存済みの古いギフトが新しい初期データに置き換わる）
+    const GIFT_CATALOG_VERSION = 2;
 
     function openLocalDb() {
       return new Promise((resolve, reject) => {
@@ -2270,7 +2272,7 @@
 
     async function saveLocalFallback() {
       if (isSupabaseConnected) return;
-      const state = JSON.parse(JSON.stringify({ gifts, codes, faqs, hrContact, housework }));
+      const state = JSON.parse(JSON.stringify({ gifts, codes, faqs, hrContact, housework, giftCatalogVersion: GIFT_CATALOG_VERSION }));
       try {
         const db = await openLocalDb();
         await new Promise((resolve, reject) => {
@@ -2335,7 +2337,6 @@
           </div>
           <div class="gift-body">
             <div>
-              <span class="card-tag">${escapeHtml(g.category)}</span>
               <h3 style="font-size:15px; font-weight:500; margin-bottom:8px;">${escapeHtml(g.title)}</h3>
               <p style="font-size:13px; color:var(--text-sub);">${escapeHtml(g.description)}</p>
               ${giftLinksHtml(g)}
@@ -2706,7 +2707,6 @@
       if (!gift) return;
       modalGiftId = giftId;
       modalOptionId = null;
-      document.getElementById('giftModalCategory').textContent = gift.category;
       document.getElementById('giftModalTitle').textContent = gift.title;
       document.getElementById('giftModalDesc').textContent = gift.description;
       document.getElementById('giftConfirmArea').innerHTML = '';
