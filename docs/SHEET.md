@@ -47,3 +47,23 @@
 - Supabase の Database → Webhooks で、送信結果（ステータス）を確認
 - Apps Script の「実行数」でエラーが出ていないか確認
 - token の値がスクリプト プロパティと完全に同じか確認
+
+## 4. 新しい申込を運営のメールで受け取る
+
+従業員がギフトを申し込むと、運営のメールに「新しいギフトの申込があります」と届き、同じスプレッドシートの「申込のお知らせ」シートに1行増えます。
+メールに入るのは **申込日時・会社名・申込番号だけ** です。選ばれたギフトとお届け先（氏名・住所・電話番号）は、運営サイトの「申込・キー一覧」でだけ見られます。
+
+1. Apps Script の中身を、最新の `docs/google-apps-script/issue-log.gs` に貼り替えて保存
+2. 「プロジェクトの設定 → スクリプト プロパティ」に追加
+   - プロパティ：`MAAIQ_NOTIFY_EMAIL`
+   - 値：お知らせを受け取る運営のメールアドレス
+3. 右上「デプロイ → デプロイを管理」→ 鉛筆マーク → バージョン「新バージョン」→「デプロイ」（URL は変わりません）
+   - 初回はメール送信の許可を求められるので、自分のアカウントで許可します
+4. Supabase の Database → Webhooks →「Create a new hook」
+   - Name：`maaiq_order_to_sheet`
+   - Table：`maaiq_order_log`
+   - Events：`Insert` だけ
+   - Type：HTTP Request／Method：POST
+   - URL：発行記録と同じウェブアプリの URL
+   - HTTP Parameters に `token` = 発行記録と同じ値
+5. 試しにキーを1つ使って申し込み、メールが届けば完了です
