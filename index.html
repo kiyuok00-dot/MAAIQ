@@ -276,6 +276,28 @@
     }
 
     /* Section Headers */
+    /* Intro movie (TOP) */
+    .intro-movie {
+      margin: 0 auto 56px;
+      max-width: 880px;
+    }
+
+    .intro-movie video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--sky-pale);
+      border: 1px solid var(--sky-border);
+      border-radius: 12px;
+    }
+
+    .intro-movie-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
     .section-head {
       text-align: center;
       margin-bottom: 36px;
@@ -948,6 +970,19 @@
             <button class="btn-pill primary" onclick="navigateTo('gift')">ギフト交換を見る</button>
             <button class="btn-pill" onclick="navigateTo('chat')">よくある質問を見る</button>
           </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-en">MOVIE</span>
+          <span class="section-jp">MAAIQのご紹介（約1分）</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="intro-movie">
+          <video src="assets/maaiq-intro.mp4" poster="assets/maaiq-intro-poster.jpg" controls playsinline preload="none">
+            お使いのブラウザでは動画を再生できません。
+          </video>
+          <p class="intro-movie-note">音が出ます。ご都合のよいときにご覧ください。</p>
         </div>
 
         <div class="section-head">
