@@ -491,14 +491,14 @@
 
     .care-tile.on-photo {
       color: #FFFFFF;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
     }
 
     .care-tile.on-photo::before {
       content: '';
       position: absolute;
-      inset: 25% 0 0;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+      inset: 40% 0 0;
+      background: linear-gradient(to bottom, rgba(40, 36, 32, 0), rgba(40, 36, 32, 0.5));
       pointer-events: none;
     }
 
@@ -540,11 +540,11 @@
     .tile-hw6 { background: linear-gradient(160deg, #E9E5F1 0%, #DAD3E8 100%); color: #463F57; }
 
     /* 家事サービスの写真（Unsplash の写真。Unsplash License で無料利用可。出典は assets/care/CREDITS.md） */
-    .tile-hwp-cleaning { background-image: url('assets/care/hw-cleaning.jpg'); background-color: #9DB7C9; }
+    .tile-hwp-cleaning { background-image: url('assets/care/hw-cleaning.jpg'); background-color: #D8CCB8; }
     .tile-hwp-mealprep { background-image: url('assets/care/hw-mealprep.jpg'); background-color: #B9A88E; }
-    .tile-hwp-bento { background-image: url('assets/care/hw-bento.jpg'); background-color: #A8463E; }
+    .tile-hwp-delivery { background-image: url('assets/care/hw-delivery.jpg'); background-color: #D9D6D2; }
     .tile-hwp-grocery { background-image: url('assets/care/hw-grocery.jpg'); background-color: #B59A76; }
-    .tile-hwp-baby { background-image: url('assets/care/hw-baby.jpg'); background-color: #8C8C8C; }
+    .tile-hwp-baby { background-image: url('assets/care/hw-baby.jpg'); background-color: #E8D6CF; }
     .tile-hwp-laundry { background-image: url('assets/care/hw-sweater.jpg'); background-color: #C7B49A; }
 
     /* 専門窓口・相談支援（落ち着いた色） */
@@ -2936,7 +2936,7 @@
     function houseworkPhoto(h) {
       const t = h.title || '';
       if (h.category === '家事代行') return 'cleaning';
-      if (h.category === '食事') return /宅配|お弁当/.test(t) ? 'bento' : 'mealprep';
+      if (h.category === '食事') return /宅配|お弁当/.test(t) ? 'delivery' : 'mealprep';
       if (h.category === '買い物') return 'grocery';
       if (h.category === '産前・産後') return 'baby';
       if (h.category === '洗濯') return 'laundry';
