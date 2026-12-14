@@ -1860,7 +1860,7 @@
       <section id="page-gift" class="page-view">
         <div class="section-head">
           <span class="section-en">GIFT CATALOG</span>
-          <span class="section-jp">心と暮らしに寄り添うカタログギフト</span>
+          <span class="section-jp">心に寄り添うギフト</span>
           <div class="section-line"></div>
         </div>
 
@@ -3505,7 +3505,7 @@
         box.innerHTML = `
           <div class="code-ok">
             <strong>コード ${escapeHtml(currentCode)} が使えます</strong><br>
-            下のカタログから、お好きなギフトを1つお選びください。
+            下の中から、お好きなギフトを1つお選びください。
           </div>
           <div class="code-form"><button class="btn-pill" onclick="resetCodeEntry()">別のコードを入力する</button></div>`;
         return;
@@ -3513,7 +3513,7 @@
       status.textContent = '未入力';
       box.innerHTML = `
         <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark);">引き換えコードを入力してください</h3>
-        <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">お手元のカードに書かれたコードを入力すると、カタログからギフトを1つ選べます。</p>
+        <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">お手元のカードに書かれたコードを入力すると、お好きなギフトを1つお選びいただけます。</p>
         <div class="code-form">
           <input type="text" id="codeInput" placeholder="MAAIQ-XXXX-XXXX" autocomplete="off" onkeydown="if(event.key==='Enter') enterCode()" />
           <button class="btn-pill primary" onclick="enterCode()">確認する</button>
