@@ -334,6 +334,41 @@
       margin-bottom: 56px;
     }
 
+    /* 支援メニュー：3つのカードをたてに並べ、左に説明・右にタイルを置く */
+    .benefit-stack {
+      display: grid;
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    @media (min-width: 900px) {
+      .benefit-stack > .card {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        grid-template-rows: auto auto auto auto 1fr;
+        column-gap: 36px;
+        padding: 32px 36px;
+      }
+
+      .benefit-stack > .card > * {
+        grid-column: 1;
+        justify-self: start;
+      }
+
+      .benefit-stack > .card > .care-tiles {
+        grid-column: 2;
+        grid-row: 1 / -1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0;
+        padding: 0 0 0 36px;
+        border-top: none;
+        border-left: 1px dashed var(--sky-border);
+        align-self: start;
+        justify-self: stretch;
+      }
+    }
+
     .card {
       border: 1px solid var(--sky-border);
       background: var(--white);
@@ -557,12 +592,13 @@
     .tile-hwp-laundry { background-image: url('assets/care/hw-laundry.jpg'); background-color: #E9E6E1; }
 
     /* 専門窓口・相談支援（落ち着いた色） */
-    .tile-hl-kokoro { background: linear-gradient(160deg, #DCEAF6 0%, #C6DBEE 100%); color: #33475A; }
-    .tile-hl-yorisoi { background: linear-gradient(to bottom, #C9E2DC 0 16%, #DDEEEA 16% 100%); color: #31504A; }
-    .tile-hl-inochi { background: #F7E8DD; color: #5A4434; }
-    .tile-hl-kokorodial { background: linear-gradient(160deg, #E6EAF3 0%, #D5DCEB 100%); color: #3B4459; }
-    .tile-hl-roudou { background: linear-gradient(160deg, #EEEBE0 0%, #E2DDCB 100%); color: #4D4838; }
-    .tile-hl-kids8000 { background: linear-gradient(160deg, #FAF0D4 0%, #F3E2B4 100%); color: #5A4B2C; }
+    /* 相談窓口はベージュ系でまとめ、明るさと帯の有無で見分ける */
+    .tile-hl-kokoro { background: linear-gradient(160deg, #F3ECE2 0%, #E8DDCF 100%); color: #4E4337; }
+    .tile-hl-yorisoi { background: linear-gradient(to bottom, #E3D5C3 0 16%, #F1E8DC 16% 100%); color: #4E4337; }
+    .tile-hl-inochi { background: #F6EEE6; color: #574639; }
+    .tile-hl-kokorodial { background: linear-gradient(160deg, #EDE6DA 0%, #DFD3C2 100%); color: #4A4034; }
+    .tile-hl-roudou { background: linear-gradient(160deg, #F4EFE6 0%, #E9E1D3 100%); color: #4D4538; }
+    .tile-hl-kids8000 { background: linear-gradient(160deg, #F7F0E4 0%, #ECDFCB 100%); color: #54473A; }
 
     .care-tile .tile-note {
       font-size: 11px;
@@ -1640,7 +1676,7 @@
           <div class="section-line"></div>
         </div>
 
-        <div class="grid-3">
+        <div class="benefit-stack">
           <div class="card">
             <span class="card-tag">心身のケア</span>
             <h3>回復・休養サポート</h3>
