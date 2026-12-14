@@ -32,7 +32,8 @@
    3. `supabase/supabase_faq.sql`（Q&A 用）を貼り付けて Run
    4. `supabase/supabase_gift_options.sql`（ギフトの6つの選択肢・リンク・動画・写真の保存場所）を貼り付けて Run
    5. `supabase/supabase_exchange_codes.sql`（引き換えコード）を貼り付けて Run
-   6. Project Settings → API の「anon public」キーをコピーし、`index.html` の
+   6. `supabase/supabase_hr_issue.sql`（人事の1名分発行・照合番号・発行記録）を貼り付けて Run
+   7. Project Settings → API の「anon public」キーをコピーし、`index.html` の
       `const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';` の部分に貼り付ける
       （anon キーは公開して良いキーです。`service_role` キーは絶対に貼らないでください）
 4. **Q&A の中身を自社用に書き換える**
@@ -43,7 +44,10 @@
    - 申込内容（選ばれたギフト・申込番号）は運営ページの「申込一覧」で確認できます。
    - 人事管理ページでは、コードが使われたかどうかだけが見えます（何を選んだかは見えません）。
    - お届け先住所はサイトでは集めていません。申込番号をもとに、人事経由でお届け先を確認してください。
-6. **ギフトの写真・選択肢を整える（MAAIQ 運営）**
+6. **人事が1名分ずつ発行してメールで届ける**
+   「人事管理」ページで会社名を入れて「1名分発行」→「メールを作成」で、いつものメールソフトが文面入りで開きます。宛先を入れて送ってください。
+   運営のスプレッドシートに「日時・会社名・人数・照合番号」を自動で残す設定は [SHEET.md](SHEET.md) を見てください。
+7. **ギフトの写真・選択肢を整える（MAAIQ 運営）**
    ページ下の「MAAIQ運営」を開き、ギフトごとに写真・説明・リンク・動画と、6つの選択肢を編集して「変更を保存する」。
    - Supabase 未設定：そのブラウザに保存されます（再読み込みしても消えません。ほかの人には見えません）
    - Supabase 設定済み：写真は Supabase Storage、内容はデータベースに保存され、全員に同じ内容が表示されます
