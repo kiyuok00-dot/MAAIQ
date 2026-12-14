@@ -33,7 +33,9 @@
    4. `supabase/supabase_gift_options.sql`（ギフトの6つの選択肢・リンク・動画・写真の保存場所）を貼り付けて Run
    5. `supabase/supabase_exchange_codes.sql`（引き換えコード）を貼り付けて Run
    6. `supabase/supabase_hr_issue.sql`（人事の1名分発行・照合番号・発行記録）を貼り付けて Run
-   7. Project Settings → API の「anon public」キーをコピーし、`index.html` の
+   7. `supabase/supabase_accounts_codes.sql`（人事・運営のログインと、キーをサーバー側で発行するしくみ）を貼り付けて Run
+      → 続けて下の「ログインの準備」を行ってください
+   8. Project Settings → API の「anon public」キーをコピーし、`index.html` の
       `const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';` の部分に貼り付ける
       （anon キーは公開して良いキーです。`service_role` キーは絶対に貼らないでください）
 4. **Q&A の中身を自社用に書き換える**
@@ -51,6 +53,30 @@
    ページ下の「MAAIQ運営」を開き、ギフトごとに写真・説明・リンク・動画と、6つの選択肢を編集して「変更を保存する」。
    - Supabase 未設定：そのブラウザに保存されます（再読み込みしても消えません。ほかの人には見えません）
    - Supabase 設定済み：写真は Supabase Storage、内容はデータベースに保存され、全員に同じ内容が表示されます
+
+## ログインの準備（人事サイト・運営サイト用）
+
+サイトは3つに分かれます。
+
+| サイト | 使う人 | ログイン | できること |
+|---|---|---|---|
+| 利用者サイト（今のURL） | 従業員 | なし | キーを入れてギフトを選ぶ・よくある質問 |
+| 人事サイト（`/hr/`） | 各社の人事 | 会社ごと | 自社のキーの発行、未使用・使用済み・期限切れの確認（選んだギフトは見えません） |
+| 運営サイト（`/admin/`） | MAAIQ 運営 | 運営だけ | 会社と人事アカウントの登録、全社のキーと申込の確認 |
+
+キーはブラウザではなくデータベースの中で作ります。有効期限（会社ごとに日数を決める・初期値365日）があり、1回だけ使えます。
+同じ場所から入力ミスが15分に10回続くと、15分間キーを受け付けません。
+
+1. **知らない人が勝手にアカウントを作れないようにする**
+   Supabase ダッシュボード → Authentication → Sign In / Providers →「Allow new users to sign up」をオフにして保存。
+2. **運営のアカウントを作る（1回だけ）**
+   Authentication → Users →「Add user」→「Create new user」で、運営のメールアドレスとパスワードを登録。
+   続けて SQL Editor で `supabase_accounts_codes.sql` の一番下の `insert into public.maaiq_staff …` の行の先頭の `-- ` を消し、
+   メールアドレスを書き換えて、その行だけを選んで Run。
+3. **人事のアカウントを作る（会社ごと）**
+   Authentication → Users →「Add user」→「Send invitation」で人事のメールアドレスに招待を送り、
+   運営サイトで会社を登録して、そのメールアドレスを会社にひも付けます。
+   パスワードはチャットや README に書かず、本人が招待メールから設定します。
 
 ## 注意（本番運用の前に）
 - いまはログイン機能がないため、ページを開ける人なら誰でも Q&A を編集できます。
