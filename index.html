@@ -786,6 +786,7 @@
             <button class="chip-btn" onclick="sendQuickPrompt('復職に向けた準備はいつ頃から始めればよいですか？')">復職準備の目安</button>
             <button class="chip-btn" onclick="sendQuickPrompt('産休・育休中に使えるおすすめのサポートを知りたい')">産休・育休中の支援</button>
           </div>
+          <p style="font-size: 12px; color: #6B7A88; margin: 8px 16px 0; line-height: 1.6;">※AI相談員がお返事します。医療的な診断や判断はできません。体調や治療のことは主治医・産業医にご相談ください。つらい気持ちが強いときは、よりそいホットライン 0120-279-338（24時間・無料）へ。</p>
           <div class="chat-input-bar">
             <input type="text" id="chatInput" placeholder="いま気になっていることや不安なことを入力してください..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
             <button class="btn-pill primary" style="padding: 10px 24px;" onclick="sendChatMessage()">送信</button>
@@ -1189,6 +1190,9 @@
       sendChatMessage();
     }
 
+    // AIチャットの会話履歴（このタブの中だけで保持。ページを閉じると消えます）
+    const chatHistory = [];
+
     async function sendChatMessage() {
       const input = document.getElementById('chatInput');
       const text = input.value.trim();
@@ -1199,21 +1203,22 @@
 
       const loadingEl = appendChatMessage('お返事を準備しています...', 'ai');
 
+      // 社員IDや氏名はAIに送らない。直近の会話だけを送り、サーバーには保存しない。
+      const history = chatHistory.slice(-12);
+      let replyText = '';
       try {
         const res = await fetch(SUPABASE_FUNCTION_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, emp_id: activeEmpId })
+          body: JSON.stringify({ message: text, history: history })
         });
-        if (res.ok) {
-          const data = await res.json();
-          loadingEl.textContent = data.reply || data.message || buildFallbackReply(text);
-        } else {
-          loadingEl.textContent = buildFallbackReply(text);
-        }
+        const data = await res.json().catch(() => ({}));
+        replyText = data.reply || buildFallbackReply(text);
       } catch (e) {
-        loadingEl.textContent = buildFallbackReply(text);
+        replyText = buildFallbackReply(text);
       }
+      loadingEl.textContent = replyText;
+      chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: replyText });
     }
 
     function appendChatMessage(text, sender) {
