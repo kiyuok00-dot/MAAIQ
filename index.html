@@ -1371,6 +1371,327 @@
         padding: 10px 18px;
       }
     }
+    /* ==================== デザイン：すっきりコーポレート（A案） ==================== */
+    :root {
+      --text-sub: #5E6E7E;
+      --text-muted: #627285;
+      --accent-dark: #3E72A3;
+      --line-soft: #E6EDF4;
+      --shadow-card: 0 2px 14px rgba(60, 74, 87, 0.08);
+      --shadow-hover: 0 8px 26px rgba(60, 74, 87, 0.14);
+      /* 淡いアクセント（空色・レモン・黄緑） */
+      --lemon-bg: #FBF3CF;
+      --lemon-mid: #EEDD98;
+      --lemon-deep: #7A6118;
+      --lime-bg: #ECF5D6;
+      --lime-mid: #CFE2A6;
+      --lime-deep: #55722B;
+    }
+
+    /* カードの色を 空色 → レモン → 黄緑 の順にする */
+    .grid-3 .card:nth-child(3n+1),
+    .article-list .article-card:nth-child(3n+1) { --t-bg: #EAF3FC; --t-mid: #C9DFF3; --t-deep: #3E72A3; }
+    .grid-3 .card:nth-child(3n+2),
+    .article-list .article-card:nth-child(3n+2) { --t-bg: var(--lemon-bg); --t-mid: var(--lemon-mid); --t-deep: var(--lemon-deep); }
+    .grid-3 .card:nth-child(3n+3),
+    .article-list .article-card:nth-child(3n+3) { --t-bg: var(--lime-bg); --t-mid: var(--lime-mid); --t-deep: var(--lime-deep); }
+
+    /* ヘッダー：下線で今いるページを示す */
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav-btn,
+    .nav-btn:hover,
+    .nav-btn.active {
+      border: none;
+      background: none;
+      border-radius: 0;
+      padding: 8px 14px;
+      position: relative;
+    }
+
+    .nav-btn:hover { color: var(--accent-dark); }
+
+    .nav-btn.active {
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 2px;
+      background: var(--sky);
+    }
+
+    main { padding: 0 48px 80px; }
+
+    /* ファーストビュー：左寄せの見出し＋右側に淡い色の図形 */
+    .hero-box {
+      text-align: left;
+      border: none;
+      background: none;
+      padding: 88px 0 72px;
+      margin-bottom: 24px;
+    }
+
+    .hero-box::before {
+      inset: auto;
+      border: none;
+      right: -48px;
+      top: 40px;
+      width: 42%;
+      height: 78%;
+      border-radius: 0 0 0 120px;
+      background:
+        radial-gradient(circle at 72% 30%, rgba(207, 226, 166, 0.85) 0 54px, transparent 55px),
+        radial-gradient(circle at 40% 62%, rgba(255, 255, 255, 0.9) 0 78px, transparent 79px),
+        radial-gradient(circle at 40% 62%, rgba(238, 221, 152, 0.75) 0 96px, transparent 97px),
+        linear-gradient(135deg, #EAF3FC 0%, #F6FAEB 100%);
+    }
+
+    .hero-box > * {
+      position: relative;
+      max-width: 620px;
+    }
+
+    .hero-concept {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+    }
+
+    .hero-concept::before,
+    .section-en::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--sky);
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(56px, 8vw, 84px);
+      padding-left: 0;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      margin: 0 0 36px;
+      font-size: 15px;
+    }
+
+    .hero-actions { justify-content: flex-start; }
+
+    /* ボタン：角を少し丸めた四角＋矢印 */
+    .btn-pill {
+      border-radius: 6px;
+      padding: 13px 28px;
+      font-weight: 500;
+      border-color: var(--accent-dark);
+      color: var(--accent-dark);
+    }
+
+    .btn-pill:hover {
+      background: #EAF3FC;
+      color: var(--accent-dark);
+    }
+
+    .btn-pill.primary,
+    .btn-pill.primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: var(--white);
+    }
+
+    .btn-pill.primary:hover { background: #335F8A; }
+
+    .hero-actions .btn-pill::after {
+      content: "→";
+      margin-left: 12px;
+    }
+
+    .btn-pill:focus-visible,
+    .care-item-btn:focus-visible,
+    .article-card summary:focus-visible,
+    .faq-item summary:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 3px;
+    }
+
+    /* 見出し：小さな英字ラベル＋大きな日本語 */
+    .section-head {
+      text-align: left;
+      margin: 0 0 32px;
+      padding-top: 24px;
+    }
+
+    .section-en {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    .section-jp {
+      display: block;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--text-main);
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .section-line { display: none; }
+
+    .intro-movie {
+      max-width: none;
+      margin-bottom: 80px;
+    }
+
+    .intro-movie video {
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(60, 74, 87, 0.12);
+    }
+
+    /* カード：白地に影、上に淡い色の線 */
+    .card,
+    .article-card,
+    .gift-card,
+    .faq-item,
+    .panel-box {
+      border: none;
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card,
+    .article-card { border-top: 3px solid var(--t-mid, var(--sky-border)); }
+
+    .card:hover,
+    .article-card:hover,
+    .gift-card:hover {
+      border-color: var(--t-mid, var(--sky-border));
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-tag {
+      border: none;
+      border-radius: 4px;
+      background: var(--t-bg, #EAF3FC);
+      color: var(--t-deep, var(--accent-dark));
+      font-weight: 500;
+    }
+
+    .care-list { border-top-style: solid; border-top-color: var(--line-soft); }
+
+    .care-item-btn {
+      border-radius: 6px;
+      border-color: var(--line-soft);
+      background: #F7FAFD;
+    }
+
+    .care-item-btn .care-num {
+      background: var(--t-bg, var(--white));
+      border-color: var(--t-mid, var(--sky-border));
+      color: var(--t-deep, var(--accent-dark));
+    }
+
+    .grid-3,
+    .article-list { margin-bottom: 80px; }
+
+    .article-list + .article-note { margin-top: -56px; }
+
+    .article-intro { margin-bottom: 24px; }
+
+    .article-more { font-weight: 500; }
+
+    .article-body { border-top: 1px solid var(--line-soft); }
+
+    .article-source { border-radius: 6px; background: var(--t-bg, var(--sky-pale)); }
+
+    .article-note {
+      padding: 16px 20px;
+      border-left: 3px solid var(--sky);
+      background: #F7FAFD;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* ほかのページ（ギフト・よくある質問・管理画面） */
+    .panel-box { padding: 32px; }
+
+    .gift-card { overflow: hidden; }
+
+    .gift-modal-box,
+    .care-modal-box {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(60, 74, 87, 0.22);
+    }
+
+    .faq-item { margin-bottom: 12px; }
+
+    .faq-search input,
+    .code-form input,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border-radius: 6px;
+      border-color: #D7E3EF;
+    }
+
+    .chip-btn { border-radius: 4px; }
+
+    table {
+      border: none;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    footer {
+      background: #F7FAFD;
+      border-top: 1px solid var(--line-soft);
+      padding: 40px 36px;
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 16px 20px; }
+      main { padding: 0 18px 56px; }
+      .hero-box { padding: 48px 0 40px; }
+      .hero-box::before {
+        right: -18px;
+        top: 0;
+        width: 40%;
+        height: 110px;
+        opacity: 0.45;
+      }
+      .hero-title { font-size: 52px; }
+      .section-jp { font-size: 21px; }
+      .grid-3,
+      .article-list,
+      .intro-movie { margin-bottom: 56px; }
+      .article-list + .article-note { margin-top: -32px; }
+      .article-list { grid-template-columns: 1fr; }
+      .panel-box { padding: 22px 18px; }
+    }
   </style>
 </head>
 <body>
