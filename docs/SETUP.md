@@ -28,7 +28,7 @@
    この状態では、データはそのブラウザの中だけに保存されます。
 3. **全員で同じ Q&A を見られるようにする（Supabase）**
    1. Supabase ダッシュボード → SQL Editor を開く
-   2. まだなら `maaiq-portal/supabase_schema.sql`（社員・ギフト用）を貼り付けて Run
+   2. まだなら、社員・ギフト用のテーブル（Claude のプロジェクトファイル `maaiq-portal/supabase_schema.sql`）を貼り付けて Run
    3. `supabase/supabase_faq.sql`（Q&A 用）を貼り付けて Run
    4. Project Settings → API の「anon public」キーをコピーし、`index.html` の
       `const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';` の部分に貼り付ける
