@@ -910,6 +910,114 @@
       opacity: 1;
     }
 
+    /* 休職・復職のヒント（TOPページの記事） */
+    .article-intro {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+
+    .article-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .article-card {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      transition: border-color 0.25s ease;
+    }
+
+    .article-card:hover,
+    .article-card[open] {
+      border-color: var(--sky);
+    }
+
+    .article-card summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 22px 24px 18px;
+    }
+
+    .article-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .article-card summary h3 {
+      font-size: 15.5px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .article-card summary p {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.85;
+    }
+
+    .article-more {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--accent-dark);
+    }
+
+    .article-more::after {
+      content: "続きを読む ＋";
+    }
+
+    .article-card[open] .article-more::after {
+      content: "閉じる －";
+    }
+
+    .article-body {
+      padding: 4px 24px 22px;
+      border-top: 1px dashed var(--sky-border);
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.95;
+    }
+
+    .article-body p {
+      margin-top: 12px;
+    }
+
+    .article-body ul {
+      margin: 10px 0 0 1.2em;
+    }
+
+    .article-body li {
+      margin-bottom: 4px;
+    }
+
+    .article-source {
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: var(--sky-pale);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .article-source a {
+      color: var(--accent-dark);
+      word-break: break-all;
+    }
+
+    .article-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 56px;
+      line-height: 1.9;
+    }
+
+    .article-note a {
+      color: var(--accent-dark);
+    }
+
     @media (max-width: 720px) {
       header {
         flex-direction: column;
@@ -1008,6 +1116,135 @@
             <p>今の気持ちを整理したいときや、今後の働き方・復職に向けた不安があるときに、落ち着いて話せる窓口をご案内します。</p>
           </div>
         </div>
+
+        <div class="section-head">
+          <span class="section-en">COLUMN</span>
+          <span class="section-jp">休職中の過ごし方・復職のヒント</span>
+          <div class="section-line"></div>
+        </div>
+
+        <p class="article-intro">厚生労働省などの公的な情報をもとに、休職中や復職を考えるときに知っておくと安心なことをまとめました。気になるものから、読めるときにどうぞ。</p>
+
+        <div class="article-list">
+          <details class="article-card">
+            <summary>
+              <span class="card-tag">休職のはじめに</span>
+              <h3>まずは「休むこと」を大切に</h3>
+              <p>休職は、心と体を回復させるための大切な時間です。焦らず休むことから始めましょう。</p>
+              <span class="article-more"></span>
+            </summary>
+            <div class="article-body">
+              <p>休職に入ったばかりのころは、「職場に迷惑をかけている」「早く戻らなければ」と気持ちが落ち着かないことがあります。けれど、休職は治療や回復、出産・育児のために認められた大切な期間です。</p>
+              <p>厚生労働省の職場復帰支援の考え方でも、休業中は安心して療養に専念できることが大切とされています。</p>
+              <ul>
+                <li>仕事のメールやチャットは、見る時間を決めるか、見ないようにしても大丈夫です。</li>
+                <li>「何もしない日」があっても、それも回復のための時間です。</li>
+                <li>体調や過ごし方について迷ったときは、主治医に相談してみましょう。</li>
+              </ul>
+              <div class="article-source">参考：<a href="https://kokoro.mhlw.go.jp/return-to-work" target="_blank" rel="noopener noreferrer">15分でわかる職場復帰支援（こころの耳／厚生労働省）</a></div>
+            </div>
+          </details>
+
+          <details class="article-card">
+            <summary>
+              <span class="card-tag">毎日の過ごし方</span>
+              <h3>生活リズムを、少しずつ整える</h3>
+              <p>回復してきたら、起きる時間や日中の過ごし方を、無理のない範囲で整えていきましょう。</p>
+              <span class="article-more"></span>
+            </summary>
+            <div class="article-body">
+              <p>しばらく休んで少し楽になってきたら、生活のリズムを整えていく時期です。いきなり完璧を目指さず、できることを一つずつ増やしていけば大丈夫です。</p>
+              <ul>
+                <li>起きる時間をだいたい同じにしてみる。</li>
+                <li>体調のよい日は、散歩や買い物など短い外出をしてみる。</li>
+                <li>その日の体調や眠り、過ごし方を簡単にメモしておく。</li>
+              </ul>
+              <p>メモは、主治医に今の様子を伝えるときにも役立ちます。どのくらい活動してよいかは人によって違うため、主治医と相談しながら進めてください。</p>
+              <div class="article-source">参考：<a href="https://kokoro.mhlw.go.jp/return/return-worker/rw003" target="_blank" rel="noopener noreferrer">職場復帰のガイダンス（働く方・ご家族の方へ）（こころの耳／厚生労働省）</a></div>
+            </div>
+          </details>
+
+          <details class="article-card">
+            <summary>
+              <span class="card-tag">職場との連絡</span>
+              <h3>会社との連絡は「窓口と頻度」を決めて</h3>
+              <p>連絡の相手やタイミングをあらかじめ決めておくと、休職中の負担が軽くなります。</p>
+              <span class="article-more"></span>
+            </summary>
+            <div class="article-body">
+              <p>休職中に会社とまったく連絡を取らないのも、頻繁にやりとりするのも、どちらも不安のもとになりがちです。人事担当者などと相談して、無理のない形を決めておきましょう。</p>
+              <ul>
+                <li>連絡の窓口になる人（人事担当者など）を一人に決めておく。</li>
+                <li>連絡の頻度や方法（月に1回、メールで など）を決めておく。</li>
+                <li>体調がすぐれないときは、ご家族に代わりに連絡してもらってもかまいません。</li>
+              </ul>
+              <p>健康に関する情報はとても大切な個人情報です。会社がこうした情報を集めたり、ほかの人に伝えたりするときは、原則としてご本人の同意が必要とされています。伝える内容に迷ったら、人事担当者に確認してみてください。</p>
+              <div class="article-source">参考：<a href="https://kokoro.mhlw.go.jp/return-to-work" target="_blank" rel="noopener noreferrer">15分でわかる職場復帰支援（こころの耳／厚生労働省）</a></div>
+            </div>
+          </details>
+
+          <details class="article-card">
+            <summary>
+              <span class="card-tag">お金と手続き</span>
+              <h3>休職中のお金の支え、知っていますか</h3>
+              <p>病気やけがで休む場合や、出産・育児で休む場合に利用できる公的な制度があります。</p>
+              <span class="article-more"></span>
+            </summary>
+            <div class="article-body">
+              <p>休職中の収入が心配なときは、公的な制度を確認してみましょう。ご自身の状況によって使える制度が異なります。</p>
+              <ul>
+                <li>病気やけがで仕事を休み、給与が受けられないとき：健康保険の「傷病手当金」</li>
+                <li>出産のために休むとき：健康保険の「出産手当金」</li>
+                <li>育児休業をとるとき：雇用保険の「育児休業給付」</li>
+                <li>医療費が高額になったとき：「高額療養費制度」</li>
+              </ul>
+              <p>対象になるかどうかや申請の方法は、加入している健康保険や勤務先によって異なります。まずは人事担当者や、加入している健康保険の窓口にお問い合わせください。</p>
+              <div class="article-source">参考：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000115267.html" target="_blank" rel="noopener noreferrer">治療と仕事の両立について（厚生労働省）</a>／<a href="https://www.kyoukaikenpo.or.jp/faq/benefit/" target="_blank" rel="noopener noreferrer">健康保険の給付について よくあるご質問（協会けんぽ）</a></div>
+            </div>
+          </details>
+
+          <details class="article-card">
+            <summary>
+              <span class="card-tag">復職の準備</span>
+              <h3>復職までの流れを知っておく</h3>
+              <p>復職は、主治医や会社と相談しながら、段階をふんで進めていくものです。</p>
+              <span class="article-more"></span>
+            </summary>
+            <div class="article-body">
+              <p>厚生労働省の「心の健康問題により休業した労働者の職場復帰支援の手引き」では、復職までの流れが次のような段階で示されています。病気やけがによる休職でも、おおまかな流れは参考になります。</p>
+              <ul>
+                <li>休業中は、療養に専念する。</li>
+                <li>復職したい気持ちを会社に伝え、主治医に職場復帰についての診断書を書いてもらう。</li>
+                <li>会社（産業医や人事など）が、復職できるかどうかを確認し、復職の計画を一緒に考える。</li>
+                <li>復職の日や働き方が正式に決まる。</li>
+                <li>復職したあとも、面談などで様子を見ながら、少しずつ仕事に慣れていく。</li>
+              </ul>
+              <p>会社によっては、正式な復職の前に「試し出勤」などの制度があることもあります。復職の時期は、周りと比べず、主治医や会社とよく話し合って決めていきましょう。</p>
+              <div class="article-source">参考：<a href="https://kokoro.mhlw.go.jp/return-to-work" target="_blank" rel="noopener noreferrer">15分でわかる職場復帰支援（こころの耳／厚生労働省）</a>／<a href="https://kokoro.mhlw.go.jp/return/return-worker/rw003" target="_blank" rel="noopener noreferrer">職場復帰のガイダンス（こころの耳／厚生労働省）</a></div>
+            </div>
+          </details>
+
+          <details class="article-card">
+            <summary>
+              <span class="card-tag">産休・育休から</span>
+              <h3>産休・育休からの復帰に向けて</h3>
+              <p>子育てと仕事を両立するために、使える制度や、復帰前に話しておくと安心なことがあります。</p>
+              <span class="article-more"></span>
+            </summary>
+            <div class="article-body">
+              <p>産休・育休からの復帰は、生活が大きく変わるタイミングです。育児・介護休業法では、子育てをしながら働き続けるための制度が定められています。</p>
+              <ul>
+                <li>短時間勤務の制度</li>
+                <li>子の看護等休暇（お子さんの看病などで休める制度）</li>
+                <li>残業（所定外労働）の免除や制限</li>
+              </ul>
+              <p>どの制度が使えるかや、使える期間は、お子さんの年齢や会社の決まりによって異なります。復帰前に人事担当者や上司と面談の機会をもち、働き方や保育園の送り迎えのことなどを話しておくと安心です。</p>
+              <div class="article-source">参考：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000130583.html" target="_blank" rel="noopener noreferrer">育児・介護休業法について（厚生労働省）</a></div>
+            </div>
+          </details>
+        </div>
+
+        <p class="article-note">※ここに書かれているのは一般的な情報です。体調や治療のことは主治医に、会社の制度や手続きのことは人事担当者にご相談ください。<br>気持ちがつらいときは、<a href="https://kokoro.mhlw.go.jp/agency" target="_blank" rel="noopener noreferrer">こころの耳の相談窓口（厚生労働省）</a>や「よくある質問」ページの相談窓口もご利用いただけます。</p>
 
         <div class="section-head">
           <span class="section-en">HOW TO USE</span>
