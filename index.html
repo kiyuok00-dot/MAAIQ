@@ -434,6 +434,119 @@
       font-size: 16px;
     }
 
+    /* 回復・休養サポート：サービスごとの「入口」タイル */
+    .care-tiles {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px dashed var(--sky-border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .care-tile {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 2px;
+      padding: 12px 12px 11px;
+      border: none;
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      color: #3A3550;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .care-tile:hover,
+    .care-tile:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(60, 74, 87, 0.16);
+    }
+
+    .care-tile:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 2px;
+    }
+
+    .care-tile .tile-en {
+      font-family: var(--font-en);
+      font-size: 21px;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .care-tile .tile-jp {
+      font-size: 11px;
+      line-height: 1.5;
+      opacity: 0.85;
+    }
+
+    .care-tile.on-photo {
+      color: #FFFFFF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .care-tile.on-photo::before {
+      content: '';
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.42));
+      pointer-events: none;
+    }
+
+    .care-tile > span {
+      position: relative;
+    }
+
+    /* それぞれの見た目（添付の参考資料より） */
+    .tile-calendar { background: linear-gradient(160deg, #C3B8DD 0%, #ABA0CD 100%); }
+    .tile-daily { background: linear-gradient(to bottom, #DCEEEE 0 18%, #EAF5F4 18% 100%); color: #3C4A57; }
+    .tile-doctor { background: linear-gradient(160deg, #EDEDED 0%, #E2E2E2 100%); color: #4A4A4A; }
+    .tile-checklist { background: #FDECEC; color: #5A4646; }
+    .tile-checklist::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 22%;
+      right: 22%;
+      border-top: 1px solid rgba(90, 70, 70, 0.18);
+    }
+    .tile-checklist .tile-en { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
+    .tile-breath { background-image: url('assets/care/lavender.jpg'); background-color: #7B5BA6; }
+    .tile-good { background-image: url('assets/care/mimosa.jpg'); background-color: #C9C94A; background-position: 30% 40%; }
+
+    /* ひらいた画面の上の帯（タイルと同じ見た目） */
+    .care-hero {
+      position: relative;
+      width: auto;
+      aspect-ratio: auto;
+      height: 120px;
+      margin: -28px -28px 20px;
+      padding: 18px 28px;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .care-hero[hidden] { display: none; }
+    .care-hero .tile-en { font-size: 30px; }
+    .care-hero.tile-checklist .tile-en { font-size: 17px; }
+    .care-hero .tile-jp { display: none; }
+
+    @media (max-width: 720px) {
+      .care-hero { padding: 16px 24px; height: 104px; }
+      .care-tile .tile-en { font-size: 19px; }
+      .care-tile.tile-checklist .tile-en { font-size: 13px; }
+      .care-hero.tile-checklist .tile-en { font-size: 16px; }
+    }
+
     .card p.care-list-note {
       font-size: 11.5px;
       color: var(--text-muted);
@@ -1470,7 +1583,7 @@
             <span class="card-tag">心身のケア</span>
             <h3>回復・休養サポート</h3>
             <p>通院や療養中のリフレッシュ、睡眠や生活リズムを整えるためのサポートを、ご自身のペースでご利用いただけます。</p>
-            <ul class="care-list" id="careListRecover"></ul>
+            <ul class="care-tiles" id="careListRecover"></ul>
             <p class="care-list-note">記録は、お使いの端末の中だけに保存されます。会社や人事に送られることはありません。</p>
           </div>
           <div class="card">
@@ -2042,6 +2155,7 @@
   <!-- 支援メニューのケアサービス（回復・休養／家事／相談窓口） -->
   <div class="gift-modal" id="careModal" onclick="if(event.target === this) closeCareModal()">
     <div class="gift-modal-box care-modal-box" role="dialog" aria-modal="true" aria-labelledby="careModalTitle">
+      <div id="careModalHero" class="care-tile care-hero" aria-hidden="true" hidden></div>
       <div class="gift-modal-head">
         <div>
           <span class="card-tag" id="careModalTag"></span>
@@ -2731,14 +2845,24 @@
     const MYCARE_KEY = 'maaiq_mycare_v1';
     const PRIVACY_NOTE = 'ここに書いた内容は、お使いの端末（このブラウザ）の中だけに保存されます。会社・人事・MAAIQに送られることはありません。家族と共用のパソコンなどでは、使い終わったら「記録をすべて消す」で消せます。';
 
+    // en … タイルに大きく出す名前／look … 見た目（CSS の tile-○○）／photo … 写真の上に白文字で出す
     const RECOVER_TOOLS = [
-      { id: 'calendar', title: '通院の予定をGoogleカレンダーへ', sub: '病院の予定とメモを、自分のカレンダーに' },
-      { id: 'daily', title: 'まいにちの体調メモ', sub: '体調・気分・睡眠を、ひとことで記録' },
-      { id: 'doctor', title: '先生との面談メモ', sub: '主治医・産業医に伝えたいことを整理' },
-      { id: 'checklist', title: '通院・面談の持ちものチェック', sub: '忘れものをしないための自分用リスト' },
-      { id: 'breath', title: 'ひと息つく呼吸ガイド', sub: '円に合わせて、ゆっくり呼吸する1〜3分' },
-      { id: 'good', title: 'できたことメモ', sub: '小さな「できた」を残しておく場所' }
+      { id: 'calendar', en: 'Calendar', title: '通院の予定をGoogleカレンダーへ', sub: '病院の予定とメモを、自分のカレンダーに' },
+      { id: 'daily', en: 'Care Note', title: 'まいにちの体調メモ', sub: '体調・気分・睡眠を、ひとことで記録' },
+      { id: 'doctor', en: 'Talk Memo', title: '先生との面談メモ', sub: '主治医・産業医に伝えたいことを整理' },
+      { id: 'checklist', en: '通院・面談の持ちものチェック', title: '通院・面談の持ちものチェック', sub: '忘れものをしないための自分用リスト' },
+      { id: 'breath', en: 'Breathe', title: 'ひと息つく呼吸ガイド', sub: '円に合わせて、ゆっくり呼吸する1〜3分', photo: true },
+      { id: 'good', en: 'Little Wins', title: 'できたことメモ', sub: '小さな「できた」を残しておく場所', photo: true }
     ];
+
+    function careTileInner(t) {
+      const jp = t.en === t.title ? t.sub : t.title;
+      return `<span class="tile-en">${escapeHtml(t.en)}</span><span class="tile-jp">${escapeHtml(jp)}</span>`;
+    }
+
+    function careTileClass(t) {
+      return `care-tile tile-${t.id}${t.photo ? ' on-photo' : ''}`;
+    }
 
     const HOTLINES = [
       { id: 'kokoro', title: 'こころの耳 電話相談', sub: '働く人の心の悩み・休職や復職の不安',
@@ -2853,7 +2977,7 @@
     function renderCareLists() {
       const r = document.getElementById('careListRecover');
       if (!r) return;
-      r.innerHTML = RECOVER_TOOLS.map((t, i) => careButton(i, t.title, t.sub, `openCareTool('${t.id}')`)).join('');
+      r.innerHTML = RECOVER_TOOLS.map(t => `<li><button type="button" class="${careTileClass(t)}" onclick="openCareTool('${t.id}')" aria-label="${escapeHtml(t.title)}（${escapeHtml(t.sub)}）">${careTileInner(t)}</button></li>`).join('');
       const hw = visibleHousework();
       let hwHtml = hw.slice(0, 6).map((h, i) =>
         careButton(i, h.title, h.category || '', `openHousework('${escapeHtml(h.id)}')`, h.is_sample ? '準備中' : '')).join('');
@@ -2866,7 +2990,16 @@
     // ---- モーダル ----
     let breathTimer = null;
 
-    function openCareModal(tag, title, lead, bodyHtml) {
+    function openCareModal(tag, title, lead, bodyHtml, tool) {
+      const hero = document.getElementById('careModalHero');
+      if (tool) {
+        hero.className = careTileClass(tool) + ' care-hero';
+        hero.innerHTML = careTileInner(tool);
+        hero.hidden = false;
+      } else {
+        hero.hidden = true;
+        hero.innerHTML = '';
+      }
       document.getElementById('careModalTag').textContent = tag;
       document.getElementById('careModalTitle').textContent = title;
       document.getElementById('careModalLead').textContent = lead;
@@ -2899,7 +3032,7 @@
       const t = RECOVER_TOOLS.find(x => x.id === id);
       if (!t) return;
       const body = `<div class="care-privacy">${escapeHtml(PRIVACY_NOTE)}</div><div id="careToolArea"></div>` + myCareFooter();
-      openCareModal('回復・休養サポート', t.title, t.sub, body);
+      openCareModal('回復・休養サポート', t.title, t.sub, body, t);
       renderCareTool(id);
     }
 
