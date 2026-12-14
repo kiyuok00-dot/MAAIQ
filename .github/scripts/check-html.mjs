@@ -12,7 +12,13 @@ const errors = [];
 if (!/^\s*<!DOCTYPE html>/i.test(html)) errors.push("<!DOCTYPE html> がありません");
 if (!/<html[^>]*lang="ja"/.test(html)) errors.push('<html lang="ja"> がありません');
 
-const requiredIds = ["page-top", "page-gift", "page-chat", "page-hr", "faqSearchInput", "faqResults", "faqCrisisBox", "faqAdminPanel", "page-admin", "giftEditorPanel", "giftModal", "codeEntryPanel", "codeAdminPanel", "hrCodeTableBody"];
+// ファイルごとの「消えてはいけない要素」
+const REQUIRED = {
+  "index.html": ["page-top", "page-gift", "page-chat", "page-hr", "faqSearchInput", "faqResults", "faqCrisisBox", "faqAdminPanel", "page-admin", "giftEditorPanel", "giftModal", "codeEntryPanel", "codeAdminPanel", "hrCodeTableBody"],
+  "hr/index.html": ["authView", "appView", "hrIssuePanel", "issueBtn", "hrCodeTableBody", "logoutBtn"],
+};
+const key = file.replace(/\\/g, "/").replace(/^\.\//, "");
+const requiredIds = REQUIRED[key] ?? REQUIRED["index.html"];
 for (const id of requiredIds) {
   if (!html.includes(`id="${id}"`)) errors.push(`必須要素 id="${id}" が見つかりません`);
 }
