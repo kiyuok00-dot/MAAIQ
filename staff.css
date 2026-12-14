@@ -104,7 +104,8 @@ th { background: var(--sky-pale); color: var(--accent-dark); font-weight: 500; w
 .nowrap { white-space: nowrap; }
 .status { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 12px; border: 1px solid var(--sky-border); background: var(--white); white-space: nowrap; }
 .status.used { background: var(--sky); border-color: var(--sky); color: var(--white); }
-.status.expired { color: var(--text-muted); }
+.status.expired, .status.revoked { color: var(--text-muted); }
+.status.revoked { border-style: dashed; }
 .result-box { margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--white); border: 1px solid var(--sky-border); }
 .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
 .toolbar select { padding: 6px 12px; border: 1px solid var(--sky-border); font-family: var(--font-sans); font-size: 13px; color: var(--text-main); background: var(--white); }

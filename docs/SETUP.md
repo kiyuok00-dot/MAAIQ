@@ -34,8 +34,9 @@
    5. `supabase/supabase_exchange_codes.sql`（引き換えコード）を貼り付けて Run
    6. `supabase/supabase_hr_issue.sql`（人事の1名分発行・照合番号・発行記録）を貼り付けて Run
    7. `supabase/supabase_accounts_codes.sql`（人事・運営のログインと、キーをサーバー側で発行するしくみ）を貼り付けて Run
+   8. `supabase/supabase_admin_revoke.sql`（運営がキーを止めるしくみ）を貼り付けて Run
       → 続けて下の「ログインの準備」を行ってください
-   8. Project Settings → API の「anon public」キーをコピーし、`index.html` の
+   9. Project Settings → API の「anon public」キーをコピーし、`index.html` の
       `const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';` の部分に貼り付ける
       （anon キーは公開して良いキーです。`service_role` キーは絶対に貼らないでください）
 4. **Q&A の中身を自社用に書き換える**
