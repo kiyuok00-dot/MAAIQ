@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>MAAIQ 運営サイト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../staff.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../config.js"></script>
+  <script src="../staff.js"></script>
+</head>
+<body>
+  <div class="page-frame">
+    <header>
+      <div class="brand-logo">
+        <span class="brand-logo-en">MAAIQ</span>
+        <span class="brand-logo-sub">運営専用</span>
+      </div>
+      <div class="who" id="whoBox" hidden>
+        <span id="whoName"></span>
+        <button class="btn-pill small" type="button" id="logoutBtn">ログアウト</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-head">
+        <span class="section-en">MAAIQ ADMIN</span>
+        <span class="section-jp">会社・人事アカウント・ギフト交換キー・申込の管理</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div id="authView"></div>
+
+      <div id="appView" hidden>
+        <!-- 会社 -->
+        <div class="panel-box" id="companyPanel">
+          <h3>会社</h3>
+          <p class="panel-note">ギフトを届ける会社を登録します。「有効日数」は、その会社で発行したキーが使える日数です（発行した日から数えます）。</p>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="companyName">会社名</label>
+              <input type="text" id="companyName" maxlength="100" placeholder="例：〇〇株式会社" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="companyDays">有効日数</label>
+              <input type="number" id="companyDays" value="365" min="1" max="1095" />
+            </div>
+          </div>
+          <input type="hidden" id="companyEditId" />
+          <button class="btn-pill primary" type="button" id="companySaveBtn">会社を追加する</button>
+          <button class="btn-pill" type="button" id="companyCancelBtn" hidden>編集をやめる</button>
+          <div style="overflow-x: auto; margin-top: 18px;">
+            <table>
+              <thead><tr><th>会社名</th><th>有効日数</th><th>使えるキー</th><th>使用済み</th><th>操作</th></tr></thead>
+              <tbody id="companyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 人事アカウント -->
+        <div class="panel-box" id="hrAccountPanel">
+          <h3>人事アカウント</h3>
+          <p class="panel-note">先に Supabase の Authentication → Users →「Add user」→「Send invitation」で、人事の方のメールアドレスに招待を送ってください。そのあと、ここでメールアドレスを会社にひも付けると、人事サイトが使えるようになります。</p>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="hrEmail">メールアドレス</label>
+              <input type="email" id="hrEmail" maxlength="200" placeholder="例：jinji@example.co.jp" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="hrCompany">会社</label>
+              <select id="hrCompany"></select>
+            </div>
+          </div>
+          <button class="btn-pill primary" type="button" id="hrLinkBtn">会社にひも付ける</button>
+          <div style="overflow-x: auto; margin-top: 18px;">
+            <table>
+              <thead><tr><th>メールアドレス</th><th>会社</th><th>最後のログイン</th><th>操作</th></tr></thead>
+              <tbody id="hrTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 発行 -->
+        <div class="panel-box" id="adminIssuePanel">
+          <h3>ギフト交換キーを発行する</h3>
+          <p class="panel-note">ふだんは各社の人事が人事サイトで発行します。運営がまとめて発行して会社に渡すときに使ってください。</p>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="issueCompany">会社</label>
+              <select id="issueCompany"></select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="issueCount">件数</label>
+              <input type="number" id="issueCount" value="5" min="1" max="100" />
+            </div>
+          </div>
+          <button class="btn-pill primary" type="button" id="issueBtn">発行する</button>
+          <div class="result-box" id="issueResult" hidden>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead><tr><th>ギフト交換キー</th><th>照合番号</th><th>有効期限</th></tr></thead>
+                <tbody id="issueResultBody"></tbody>
+              </table>
+            </div>
+            <p style="margin-top: 12px;"><button class="btn-pill small" type="button" id="copyIssuedBtn">まとめてコピー</button></p>
+          </div>
+        </div>
+
+        <!-- 申込・キー一覧 -->
+        <div class="panel-box" id="codeListPanel">
+          <h3>申込・キー一覧</h3>
+          <p class="panel-note">選ばれたギフトと申込番号を見て、ギフトを手配してください。まちがって送ったキーや、なくしたキーは「止める」で使えなくできます（使用済みのキーは止められません）。</p>
+          <div class="toolbar">
+            <select id="filterCompany" aria-label="会社でしぼりこむ"></select>
+            <select id="filterStatus" aria-label="状態でしぼりこむ">
+              <option value="">すべての状態</option>
+              <option value="used">使用済み（申込あり）</option>
+              <option value="unused">未使用</option>
+              <option value="expired">期限切れ</option>
+              <option value="revoked">停止</option>
+            </select>
+            <input type="search" id="filterText" placeholder="キー・照合番号・申込番号" aria-label="キー・照合番号・申込番号でさがす" style="padding: 6px 12px; border: 1px solid var(--sky-border); font-family: var(--font-sans); font-size: 13px;" />
+            <button class="btn-pill small" type="button" id="reloadBtn">最新にする</button>
+            <button class="btn-pill small" type="button" id="copyListBtn">表をコピー</button>
+          </div>
+          <p id="codeSummary" style="font-size: 13px; margin-bottom: 10px;"></p>
+          <div style="overflow-x: auto;">
+            <table style="min-width: 1180px;">
+              <thead><tr><th>ギフト交換キー</th><th>照合番号</th><th>会社</th><th>発行日</th><th>有効期限</th><th>状態</th><th>選ばれたギフト</th><th>申込番号</th><th>申込日</th><th>操作</th></tr></thead>
+              <tbody id="adminCodeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>MAAIQ（マアイク）運営サイト ・ このページの内容は社外に出さないでください</footer>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const S = window.MaaiqStaff;
+      const { escapeHtml, showToast, formatDate, statusBadge } = S;
+      let companies = [];
+      let hrAccounts = [];
+      let codeRows = [];
+      let lastIssued = [];
+
+      async function call(fn, args, failText) {
+        const { data, error } = await S.client.rpc(fn, args);
+        if (error) {
+          showToast(failText);
+          return { ok: false, error };
+        }
+        return { ok: true, data };
+      }
+
+      // ───── 会社 ─────
+      async function loadCompanies() {
+        const r = await call('maaiq_admin_list_companies', undefined, '会社の一覧を読み込めませんでした。');
+        if (!r.ok) return;
+        companies = r.data || [];
+        renderCompanies();
+      }
+
+      function companyOptions(withAll) {
+        return (withAll ? '<option value="">すべての会社</option>' : '') +
+          companies.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+      }
+
+      function renderCompanies() {
+        document.getElementById('companyTableBody').innerHTML = companies.length ? companies.map(c => `
+          <tr>
+            <td>${escapeHtml(c.name)}</td>
+            <td class="nowrap">${escapeHtml(c.valid_days)}日</td>
+            <td class="nowrap">${escapeHtml(c.unused_count)}件</td>
+            <td class="nowrap">${escapeHtml(c.used_count)}件</td>
+            <td><button class="btn-pill small" type="button" data-edit-company="${escapeHtml(c.id)}">編集</button></td>
+          </tr>`).join('')
+          : '<tr><td colspan="5" style="color: var(--text-muted);">まだ会社が登録されていません。</td></tr>';
+        ['hrCompany', 'issueCompany'].forEach(id => {
+          const el = document.getElementById(id);
+          const keep = el.value;
+          el.innerHTML = companyOptions(false);
+          if (keep) el.value = keep;
+        });
+        const f = document.getElementById('filterCompany');
+        const keep = f.value;
+        f.innerHTML = companyOptions(true);
+        f.value = keep;
+      }
+
+      function resetCompanyForm() {
+        document.getElementById('companyEditId').value = '';
+        document.getElementById('companyName').value = '';
+        document.getElementById('companyDays').value = '365';
+        document.getElementById('companySaveBtn').textContent = '会社を追加する';
+        document.getElementById('companyCancelBtn').hidden = true;
+      }
+
+      function editCompany(id) {
+        const c = companies.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById('companyEditId').value = c.id;
+        document.getElementById('companyName').value = c.name;
+        document.getElementById('companyDays').value = c.valid_days;
+        document.getElementById('companySaveBtn').textContent = '変更を保存する';
+        document.getElementById('companyCancelBtn').hidden = false;
+        document.getElementById('companyName').focus();
+      }
+
+      async function saveCompany() {
+        const name = document.getElementById('companyName').value.trim();
+        const days = parseInt(document.getElementById('companyDays').value, 10);
+        if (!name) { showToast('会社名を入れてください。'); return; }
+        if (!Number.isInteger(days) || days < 1 || days > 1095) { showToast('有効日数は 1〜1095 の数字で入れてください。'); return; }
+        const id = document.getElementById('companyEditId').value || null;
+        const r = await call('maaiq_admin_save_company', { p_id: id, p_name: name, p_valid_days: days },
+          '保存できませんでした。同じ名前の会社がすでにあるかもしれません。');
+        if (!r.ok) return;
+        showToast(id ? '会社の情報を変更しました。' : '会社を追加しました。');
+        resetCompanyForm();
+        await loadCompanies();
+        loadHr();
+        loadCodes();
+      }
+
+      // ───── 人事アカウント ─────
+      async function loadHr() {
+        const r = await call('maaiq_admin_list_hr', undefined, '人事アカウントの一覧を読み込めませんでした。');
+        if (!r.ok) return;
+        hrAccounts = r.data || [];
+        document.getElementById('hrTableBody').innerHTML = hrAccounts.length ? hrAccounts.map((h, i) => `
+          <tr>
+            <td>${escapeHtml(h.email)}</td>
+            <td>${escapeHtml(h.company_name)}</td>
+            <td class="nowrap">${escapeHtml(formatDate(h.last_sign_in_at) || 'まだありません')}</td>
+            <td><button class="btn-pill small" type="button" data-remove-hr="${i}">外す</button></td>
+          </tr>`).join('')
+          : '<tr><td colspan="4" style="color: var(--text-muted);">まだ人事アカウントがありません。</td></tr>';
+      }
+
+      async function linkHr() {
+        const email = document.getElementById('hrEmail').value.trim();
+        const companyId = document.getElementById('hrCompany').value;
+        if (!email) { showToast('メールアドレスを入れてください。'); return; }
+        if (!companyId) { showToast('先に会社を登録してください。'); return; }
+        const { error } = await S.client.rpc('maaiq_admin_set_hr', { p_email: email, p_company_id: companyId });
+        if (error) {
+          showToast(/招待/.test(error.message || '')
+            ? 'このメールアドレスはまだ招待されていません。先に Supabase から招待を送ってください。'
+            : 'ひも付けできませんでした。');
+          return;
+        }
+        document.getElementById('hrEmail').value = '';
+        showToast('会社にひも付けました。');
+        loadHr();
+      }
+
+      async function removeHr(index) {
+        const h = hrAccounts[index];
+        if (!h) return;
+        if (!confirm(`${h.email} を ${h.company_name} から外します。この人は人事サイトを使えなくなります。よろしいですか？`)) return;
+        const r = await call('maaiq_admin_remove_hr', { p_email: h.email }, '外せませんでした。');
+        if (!r.ok) return;
+        showToast('外しました。');
+        loadHr();
+      }
+
+      // ───── 発行 ─────
+      async function issue() {
+        const companyId = document.getElementById('issueCompany').value;
+        const n = parseInt(document.getElementById('issueCount').value, 10);
+        if (!companyId) { showToast('先に会社を登録してください。'); return; }
+        if (!Number.isInteger(n) || n < 1 || n > 100) { showToast('件数は 1〜100 の数字で入れてください。'); return; }
+        const btn = document.getElementById('issueBtn');
+        btn.disabled = true;
+        const r = await call('maaiq_admin_issue_codes', { p_company_id: companyId, p_count: n }, '発行できませんでした。');
+        btn.disabled = false;
+        if (!r.ok || !Array.isArray(r.data)) return;
+        lastIssued = r.data;
+        document.getElementById('issueResultBody').innerHTML = r.data.map(x => `
+          <tr>
+            <td class="nowrap"><strong>${escapeHtml(x.code)}</strong></td>
+            <td class="nowrap">${escapeHtml(x.ref_no)}</td>
+            <td class="nowrap">${escapeHtml(formatDate(x.expires_at))}まで</td>
+          </tr>`).join('');
+        document.getElementById('issueResult').hidden = false;
+        showToast(`${r.data.length}件のキーを発行しました。`);
+        loadCompanies();
+        loadCodes();
+      }
+
+      // ───── 申込・キー一覧 ─────
+      async function loadCodes() {
+        const r = await call('maaiq_admin_list_codes', undefined, '一覧を読み込めませんでした。');
+        if (!r.ok) return;
+        codeRows = r.data || [];
+        renderCodes();
+      }
+
+      function filteredCodes() {
+        const companyId = document.getElementById('filterCompany').value;
+        const companyName = companyId ? (companies.find(c => c.id === companyId) || {}).name : '';
+        const status = document.getElementById('filterStatus').value;
+        const text = document.getElementById('filterText').value.trim().toUpperCase();
+        return codeRows.filter(r =>
+          (!companyId || r.company_name === companyName) &&
+          (!status || r.status === status) &&
+          (!text || [r.code, r.ref_no, r.order_no].some(v => String(v || '').toUpperCase().includes(text))));
+      }
+
+      function renderCodes() {
+        const rows = filteredCodes();
+        const count = s => rows.filter(r => r.status === s).length;
+        document.getElementById('codeSummary').textContent =
+          `${rows.length}件（使用済み ${count('used')} ／ 未使用 ${count('unused')} ／ 期限切れ ${count('expired')} ／ 停止 ${count('revoked')}）`;
+        document.getElementById('adminCodeTableBody').innerHTML = rows.length ? rows.map(r => `
+          <tr>
+            <td class="nowrap">${escapeHtml(r.code)}</td>
+            <td class="nowrap">${escapeHtml(r.ref_no || '')}</td>
+            <td class="nowrap">${escapeHtml(r.company_name || '')}</td>
+            <td class="nowrap">${escapeHtml(formatDate(r.created_at))}</td>
+            <td class="nowrap">${escapeHtml(formatDate(r.expires_at) || 'なし')}</td>
+            <td>${statusBadge(r.status)}</td>
+            <td>${escapeHtml(r.choice_title || '')}</td>
+            <td class="nowrap">${escapeHtml(r.order_no || '')}</td>
+            <td class="nowrap">${escapeHtml(formatDate(r.used_at))}</td>
+            <td>${r.status === 'unused' ? `<button class="btn-pill small" type="button" data-revoke="${escapeHtml(r.code)}">止める</button>` : ''}</td>
+          </tr>`).join('')
+          : '<tr><td colspan="10" style="color: var(--text-muted);">該当するキーはありません。</td></tr>';
+      }
+
+      async function revoke(code) {
+        if (!confirm(`${code} を止めます。止めたキーは元に戻せません。よろしいですか？`)) return;
+        const r = await call('maaiq_admin_revoke_code', { p_code: code }, '止められませんでした。');
+        if (!r.ok) return;
+        showToast(r.data ? 'キーを止めました。' : 'このキーはすでに使われたか、止まっています。');
+        loadCompanies();
+        loadCodes();
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('コピーしました。表計算ソフトに貼り付けられます。');
+        } catch (e) {
+          showToast('コピーできませんでした。表から選んでコピーしてください。');
+        }
+      }
+
+      function copyList() {
+        const labels = { unused: '未使用', used: '使用済み', expired: '期限切れ', revoked: '停止' };
+        const head = ['ギフト交換キー', '照合番号', '会社', '発行日', '有効期限', '状態', '選ばれたギフト', '申込番号', '申込日'];
+        const clean = v => String(v ?? '').replace(/[\t\r\n]+/g, ' ');
+        const lines = filteredCodes().map(r => [r.code, r.ref_no, r.company_name, formatDate(r.created_at), formatDate(r.expires_at),
+          labels[r.status] || '', r.choice_title, r.order_no, formatDate(r.used_at)].map(clean).join('\t'));
+        copyText([head.join('\t'), ...lines].join('\n'));
+      }
+
+      // ───── 画面の操作 ─────
+      document.getElementById('companySaveBtn').addEventListener('click', saveCompany);
+      document.getElementById('companyCancelBtn').addEventListener('click', resetCompanyForm);
+      document.getElementById('companyTableBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-edit-company]');
+        if (b) editCompany(b.dataset.editCompany);
+      });
+      document.getElementById('hrLinkBtn').addEventListener('click', linkHr);
+      document.getElementById('hrTableBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-remove-hr]');
+        if (b) removeHr(parseInt(b.dataset.removeHr, 10));
+      });
+      document.getElementById('issueBtn').addEventListener('click', issue);
+      document.getElementById('copyIssuedBtn').addEventListener('click', () =>
+        copyText(lastIssued.map(r => `${r.code}\t${r.ref_no}\t${formatDate(r.expires_at)}`).join('\n')));
+      document.getElementById('adminCodeTableBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-revoke]');
+        if (b) revoke(b.dataset.revoke);
+      });
+      ['filterCompany', 'filterStatus'].forEach(id => document.getElementById(id).addEventListener('change', renderCodes));
+      document.getElementById('filterText').addEventListener('input', renderCodes);
+      document.getElementById('reloadBtn').addEventListener('click', () => { loadCompanies(); loadCodes(); });
+      document.getElementById('copyListBtn').addEventListener('click', copyList);
+
+      S.init({
+        role: 'admin',
+        wrongRoleText: 'このアカウントは運営サイト用ではありません。人事の方は人事サイト（/hr/）をお使いください。',
+        onReady: async () => {
+          await loadCompanies();
+          loadHr();
+          loadCodes();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

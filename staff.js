@@ -22,7 +22,7 @@
     return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  const STATUS_LABELS = { unused: '未使用', used: '使用済み', expired: '期限切れ' };
+  const STATUS_LABELS = { unused: '未使用', used: '使用済み', expired: '期限切れ', revoked: '停止' };
   function statusBadge(status) {
     const s = STATUS_LABELS[status] ? status : 'unused';
     return `<span class="status ${s}">${STATUS_LABELS[s]}</span>`;

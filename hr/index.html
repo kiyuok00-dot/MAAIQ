@@ -70,6 +70,7 @@
               <option value="unused">未使用</option>
               <option value="used">使用済み</option>
               <option value="expired">期限切れ</option>
+              <option value="revoked">停止</option>
             </select>
             <button class="btn-pill small" type="button" id="reloadBtn">最新にする</button>
           </div>
@@ -128,7 +129,7 @@
       function renderCodes() {
         const count = s => rows.filter(r => r.status === s).length;
         document.getElementById('hrSummary').textContent =
-          `発行 ${rows.length}件 ／ 未使用 ${count('unused')}件 ／ 使用済み ${count('used')}件 ／ 期限切れ ${count('expired')}件`;
+          `発行 ${rows.length}件 ／ 未使用 ${count('unused')}件 ／ 使用済み ${count('used')}件 ／ 期限切れ ${count('expired')}件${count('revoked') ? ` ／ 停止 ${count('revoked')}件` : ''}`;
         const filter = document.getElementById('statusFilter').value;
         const shown = filter ? rows.filter(r => r.status === filter) : rows;
         const body = document.getElementById('hrCodeTableBody');
