@@ -497,8 +497,8 @@
     .care-tile.on-photo::before {
       content: '';
       position: absolute;
-      inset: 30% 0 0;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.42));
+      inset: 25% 0 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
       pointer-events: none;
     }
 
@@ -523,6 +523,56 @@
     .tile-breath { background-image: url('assets/care/lavender.jpg'); background-color: #7B5BA6; }
     .tile-good { background-image: url('assets/care/mimosa.jpg'); background-color: #C9C94A; background-position: 30% 40%; }
 
+    /* 日常・家事の補助（並び順で色を変える。人事・運営がサービスを増やしても6色をくり返す） */
+    .tile-hw1 { background: linear-gradient(160deg, #E3EDDB 0%, #D2E2C6 100%); color: #3F4D3A; }
+    .tile-hw2 { background: linear-gradient(to bottom, #F2DCC6 0 16%, #F8EADC 16% 100%); color: #5A4636; }
+    .tile-hw3 { background: linear-gradient(160deg, #F7F0D2 0%, #EFE4B8 100%); color: #575036; }
+    .tile-hw4 { background: linear-gradient(160deg, #E1ECF6 0%, #CCDEEE 100%); color: #374A5C; }
+    .tile-hw5 { background: linear-gradient(160deg, #FAE8EB 0%, #F3D6DC 100%); color: #5C4148; }
+    .tile-hl-inochi::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      left: 22%;
+      right: 22%;
+      border-top: 1px solid rgba(90, 70, 70, 0.18);
+    }
+    .tile-hw6 { background: linear-gradient(160deg, #E9E5F1 0%, #DAD3E8 100%); color: #463F57; }
+
+    /* 家事サービスの写真（Unsplash の写真。Unsplash License で無料利用可。出典は assets/care/CREDITS.md） */
+    .tile-hwp-cleaning { background-image: url('assets/care/hw-cleaning.jpg'); background-color: #9DB7C9; }
+    .tile-hwp-mealprep { background-image: url('assets/care/hw-mealprep.jpg'); background-color: #B9A88E; }
+    .tile-hwp-bento { background-image: url('assets/care/hw-bento.jpg'); background-color: #A8463E; }
+    .tile-hwp-grocery { background-image: url('assets/care/hw-grocery.jpg'); background-color: #B59A76; }
+    .tile-hwp-baby { background-image: url('assets/care/hw-baby.jpg'); background-color: #8C8C8C; }
+    .tile-hwp-laundry { background-image: url('assets/care/hw-sweater.jpg'); background-color: #C7B49A; }
+
+    /* 専門窓口・相談支援（落ち着いた色） */
+    .tile-hl-kokoro { background: linear-gradient(160deg, #DCEAF6 0%, #C6DBEE 100%); color: #33475A; }
+    .tile-hl-yorisoi { background: linear-gradient(to bottom, #C9E2DC 0 16%, #DDEEEA 16% 100%); color: #31504A; }
+    .tile-hl-inochi { background: #F7E8DD; color: #5A4434; }
+    .tile-hl-kokorodial { background: linear-gradient(160deg, #E6EAF3 0%, #D5DCEB 100%); color: #3B4459; }
+    .tile-hl-roudou { background: linear-gradient(160deg, #EEEBE0 0%, #E2DDCB 100%); color: #4D4838; }
+    .tile-hl-kids8000 { background: linear-gradient(160deg, #FAF0D4 0%, #F3E2B4 100%); color: #5A4B2C; }
+
+    .care-tile .tile-note {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .care-tile .care-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      margin: 0;
+    }
+
+    .care-tiles > li.wide {
+      grid-column: 1 / -1;
+    }
+
     /* ひらいた画面の上の帯（タイルと同じ見た目） */
     .care-hero {
       position: relative;
@@ -538,7 +588,9 @@
     .care-hero[hidden] { display: none; }
     .care-hero .tile-en { font-size: 30px; }
     .care-hero.tile-checklist .tile-en { font-size: 17px; }
-    .care-hero .tile-jp { display: none; }
+    .care-hero .tile-jp,
+    .care-hero .tile-note,
+    .care-hero .care-badge { display: none; }
 
     @media (max-width: 720px) {
       .care-hero { padding: 16px 24px; height: 104px; }
@@ -1590,13 +1642,13 @@
             <span class="card-tag">暮らしの整え直し</span>
             <h3>日常・家事の補助</h3>
             <p>体調が万全でない時期や産前産後の負担を少しでも減らせるよう、日常の暮らしを整えるためのサービスを用意しています。</p>
-            <ul class="care-list" id="careListHousework"></ul>
+            <ul class="care-tiles" id="careListHousework"></ul>
           </div>
           <div class="card">
             <span class="card-tag">対話・相談</span>
             <h3>専門窓口・相談支援</h3>
             <p>今の気持ちを整理したいときや、今後の働き方・復職に向けた不安があるときに、落ち着いて話せる窓口をご案内します。</p>
-            <ul class="care-list" id="careListHotline"></ul>
+            <ul class="care-tiles" id="careListHotline"></ul>
             <p class="care-list-note">どれも無料で相談できる公的な窓口です（電話の通話料がかかるものもあります）。</p>
           </div>
         </div>
@@ -2855,37 +2907,68 @@
       { id: 'good', en: 'Little Wins', title: 'できたことメモ', sub: '小さな「できた」を残しておく場所', photo: true }
     ];
 
+    // タイル1枚分の中身。t … { en, title, sub, look, photo, note, badge }
     function careTileInner(t) {
       const jp = t.en === t.title ? t.sub : t.title;
-      return `<span class="tile-en">${escapeHtml(t.en)}</span><span class="tile-jp">${escapeHtml(jp)}</span>`;
+      return `${t.badge ? `<span class="care-badge">${escapeHtml(t.badge)}</span>` : ''}<span class="tile-en">${escapeHtml(t.en)}</span><span class="tile-jp">${escapeHtml(jp)}</span>${t.note ? `<span class="tile-note">${escapeHtml(t.note)}</span>` : ''}`;
     }
 
     function careTileClass(t) {
-      return `care-tile tile-${t.id}${t.photo ? ' on-photo' : ''}`;
+      return `care-tile tile-${t.look || t.id}${t.photo ? ' on-photo' : ''}`;
+    }
+
+    function careTileButton(t, onclick) {
+      const label = t.sub ? `${t.title}（${t.sub}）` : t.title;
+      return `<li><button type="button" class="${careTileClass(t)}" onclick="${onclick}" aria-label="${escapeHtml(label)}">${careTileInner(t)}</button></li>`;
+    }
+
+    // 家事サービス：カテゴリから英語の名前を決め、並び順で色を決める
+    const HOUSEWORK_EN = { '家事代行': 'Cleaning', '食事': 'Meals', '買い物': 'Shopping', '産前・産後': 'Family Care', '洗濯': 'Laundry' };
+
+    function houseworkTile(h, i) {
+      let en = HOUSEWORK_EN[h.category] || 'Home Help';
+      if (h.category === '食事') en = /宅配|お弁当/.test(h.title || '') ? 'Delivery' : 'Home Cooking';
+      const photo = houseworkPhoto(h);
+      return { en, photo: !!photo, look: photo ? `hwp-${photo}` : `hw${(i % 6) + 1}`, title: h.title, sub: h.category || '', badge: h.is_sample ? '準備中' : '' };
+    }
+
+    // カテゴリに合う写真があれば使う（ないカテゴリは色のタイル）
+    function houseworkPhoto(h) {
+      const t = h.title || '';
+      if (h.category === '家事代行') return 'cleaning';
+      if (h.category === '食事') return /宅配|お弁当/.test(t) ? 'bento' : 'mealprep';
+      if (h.category === '買い物') return 'grocery';
+      if (h.category === '産前・産後') return 'baby';
+      if (h.category === '洗濯') return 'laundry';
+      return '';
+    }
+
+    function hotlineTile(h) {
+      return { en: h.en, title: h.title, sub: h.sub, look: `hl-${h.id}`, note: h.title.includes(h.tel) ? '' : h.tel };
     }
 
     const HOTLINES = [
-      { id: 'kokoro', title: 'こころの耳 電話相談', sub: '働く人の心の悩み・休職や復職の不安',
+      { id: 'kokoro', en: 'Mind at Work', title: 'こころの耳 電話相談', sub: '働く人の心の悩み・休職や復職の不安',
         tel: '0120-565-455', hours: '月〜金 17:00〜22:00、土・日 10:00〜16:00（祝日・年末年始はお休み）', cost: '無料（フリーダイヤル）',
         about: '厚生労働省の「働く人のメンタルヘルス・ポータルサイト」の相談窓口です。仕事のストレスや、休職・復職についての不安を話せます。SNSやメールでの相談もあります。',
         url: 'https://kokoro.mhlw.go.jp/tel-soudan', urlLabel: 'こころの耳（厚生労働省）' },
-      { id: 'yorisoi', title: 'よりそいホットライン', sub: '24時間、どんな悩みでも',
+      { id: 'yorisoi', en: '24h Hotline', title: 'よりそいホットライン', sub: '24時間、どんな悩みでも',
         tel: '0120-279-338', hours: '24時間（福島県からは 0120-279-226）', cost: '無料（フリーダイヤル）',
         about: '暮らしの困りごとや気持ちのつらさなど、どんなことでも話を聞いてもらえる電話です。厚生労働省の補助を受けて運営されています。',
         url: 'https://www.since2011.net/yorisoi/', urlLabel: 'よりそいホットライン 公式サイト' },
-      { id: 'inochi', title: 'いのちの電話', sub: 'つらい気持ちを、だれかに聞いてほしいとき',
+      { id: 'inochi', en: 'Lifeline', title: 'いのちの電話', sub: 'つらい気持ちを、だれかに聞いてほしいとき',
         tel: '0120-783-556', hours: '毎日 16:00〜21:00（毎月10日は 8:00〜翌朝8:00）', cost: '無料（フリーダイヤル）',
         about: '「死にたい」と思うほどつらいときや、気持ちを聞いてほしいときに、相談員が話を聞きます。ナビダイヤル 0570-783-556（10:00〜22:00・通話料あり）もあります。',
         url: 'https://inochinodenwa.org/', urlLabel: '日本いのちの電話連盟 公式サイト' },
-      { id: 'kokorodial', title: 'こころの健康相談統一ダイヤル', sub: 'お住まいの都道府県の相談窓口へ',
+      { id: 'kokorodial', en: 'Local Help', title: 'こころの健康相談統一ダイヤル', sub: 'お住まいの都道府県の相談窓口へ',
         tel: '0570-064-556', hours: '都道府県によって異なります', cost: '通話料がかかります（ナビダイヤル）',
         about: 'かけた場所の都道府県・政令指定都市の「こころの健康相談」の窓口につながります。地域の保健師さんなどに相談できます。',
         url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/kokoro_dial.html', urlLabel: '窓口の一覧（厚生労働省）' },
-      { id: 'roudou', title: '総合労働相談コーナー', sub: '休職・復職など職場の困りごと',
+      { id: 'roudou', en: 'Work Advice', title: '総合労働相談コーナー', sub: '休職・復職など職場の困りごと',
         tel: '', hours: '平日の日中（場所によって異なります。土・日・祝日・年末年始はお休み）', cost: '無料・予約不要',
         about: '全国の労働局や労働基準監督署の中にある窓口です。休職や復職の扱い、職場でのいやがらせなど、働くうえでの困りごとを、面談か電話で相談できます。電話番号は都道府県ごとの一覧で確かめてください。',
         url: 'https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html', urlLabel: '総合労働相談コーナーのご案内（厚生労働省）' },
-      { id: 'kids8000', title: '子ども医療電話相談 #8000', sub: '夜や休日の、子どもの急な病気やけが',
+      { id: 'kids8000', en: 'Kids Help', title: '子ども医療電話相談 #8000', sub: '夜や休日の、子どもの急な病気やけが',
         tel: '#8000', hours: '都道府県によって異なります（どの地域も夜間に受け付けています）', cost: '通話料がかかります',
         about: 'お子さんの急な病気やけがで、すぐ病院に行ったほうがよいか迷ったときに、小児科医や看護師に相談できます。お住まいの都道府県の窓口につながります。',
         url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_55223.html', urlLabel: '子ども医療電話相談事業（厚生労働省）' }
@@ -2977,14 +3060,13 @@
     function renderCareLists() {
       const r = document.getElementById('careListRecover');
       if (!r) return;
-      r.innerHTML = RECOVER_TOOLS.map(t => `<li><button type="button" class="${careTileClass(t)}" onclick="openCareTool('${t.id}')" aria-label="${escapeHtml(t.title)}（${escapeHtml(t.sub)}）">${careTileInner(t)}</button></li>`).join('');
+      r.innerHTML = RECOVER_TOOLS.map(t => careTileButton(t, `openCareTool('${t.id}')`)).join('');
       const hw = visibleHousework();
-      let hwHtml = hw.slice(0, 6).map((h, i) =>
-        careButton(i, h.title, h.category || '', `openHousework('${escapeHtml(h.id)}')`, h.is_sample ? '準備中' : '')).join('');
-      if (hw.length > 6) hwHtml += `<li><button type="button" class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る（全${hw.length}件）</button></li>`;
-      if (!hw.length) hwHtml = '<li class="care-empty">ただいま準備中です。</li>';
+      let hwHtml = hw.slice(0, 6).map((h, i) => careTileButton(houseworkTile(h, i), `openHousework('${escapeHtml(h.id)}')`)).join('');
+      if (hw.length > 6) hwHtml += `<li class="wide"><button type="button" class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る（全${hw.length}件）</button></li>`;
+      if (!hw.length) hwHtml = '<li class="care-empty wide">ただいま準備中です。</li>';
       document.getElementById('careListHousework').innerHTML = hwHtml;
-      document.getElementById('careListHotline').innerHTML = HOTLINES.map((h, i) => careButton(i, h.title, h.sub, `openHotline('${h.id}')`)).join('');
+      document.getElementById('careListHotline').innerHTML = HOTLINES.map(h => careTileButton(hotlineTile(h), `openHotline('${h.id}')`)).join('');
     }
 
     // ---- モーダル ----
@@ -3428,8 +3510,9 @@
     function openHousework(id) {
       const h = housework.find(x => x.id === id);
       if (!h) return;
+      const i = Math.max(0, visibleHousework().indexOf(h));
       openCareModal('日常・家事の補助', h.title, houseworkLead(), houseworkDetail(h) +
-        (visibleHousework().length > 1 ? '<button class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る</button>' : ''));
+        (visibleHousework().length > 1 ? '<button class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る</button>' : ''), houseworkTile(h, i));
     }
 
     function openHouseworkAll() {
@@ -3455,7 +3538,7 @@
 命の危険が迫っているときは、迷わず119番に電話してください。</div>
         <h4 class="care-section-title">ほかの窓口</h4>
         <ul class="care-list" style="border: none; padding: 0; margin: 0;">${HOTLINES.filter(x => x.id !== id).map((x, i) => careButton(i, x.title, x.sub, `openHotline('${x.id}')`)).join('')}</ul>`;
-      openCareModal('専門窓口・相談支援', h.title, h.sub, body);
+      openCareModal('専門窓口・相談支援', h.title, h.sub, body, hotlineTile(h));
       document.getElementById('careModal').scrollTo({ top: 0 });
     }
 
