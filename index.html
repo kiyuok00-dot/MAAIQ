@@ -368,6 +368,338 @@
       line-height: 1.9;
     }
 
+    /* Care services (BENEFITS の各カードの下の6つのサービス) */
+    .care-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--sky-border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .care-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--sky-border);
+      background: var(--sky-pale);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .care-item-btn:hover,
+    .care-item-btn:focus-visible {
+      border-color: var(--sky);
+      background: var(--white);
+    }
+
+    .care-item-btn .care-num {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--sky-border);
+      color: var(--accent-dark);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .care-item-btn .care-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .care-item-btn::after {
+      content: '›';
+      margin-left: auto;
+      color: var(--accent-dark);
+      font-size: 16px;
+    }
+
+    .card p.care-list-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    .care-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid #E8D3B5;
+      background: #FBF5EC;
+      color: #9A7445;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .care-modal-box {
+      max-width: 720px;
+    }
+
+    .care-privacy {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      background: var(--sky-pale);
+      border: 1px solid var(--sky-border);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .care-section-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-dark);
+      margin: 22px 0 10px;
+    }
+
+    .care-records {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .care-records li {
+      border: 1px solid var(--sky-border);
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .care-records .care-rec-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--accent-dark);
+      font-size: 12.5px;
+    }
+
+    .care-rec-head > span:last-child {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .care-mini-btn {
+      text-decoration: none;
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .care-mini-btn:hover {
+      border-color: var(--sky);
+    }
+
+    .care-empty {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .care-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .care-actions .btn-pill {
+      padding: 10px 22px;
+    }
+
+    .care-scale {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .care-scale label {
+      font-size: 12.5px;
+      border: 1px solid var(--sky-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .care-scale input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .care-scale input:checked + span {
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    .care-scale label:has(input:checked) {
+      border-color: var(--sky);
+      background: var(--sky-pale);
+    }
+
+    .care-scale input:focus-visible + span {
+      outline: 2px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    .care-bar {
+      display: inline-block;
+      height: 8px;
+      background: var(--sky-light);
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .care-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: normal;
+    }
+
+    .care-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sky);
+    }
+
+    .care-check.done span {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .breath-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 0 8px;
+    }
+
+    .breath-circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--white) 0%, var(--sky-pale) 55%, var(--sky-light) 100%);
+      border: 1px solid var(--sky-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-dark);
+      font-size: 15px;
+      transform: scale(0.7);
+      transition: transform 4s ease-in-out;
+    }
+
+    .breath-circle.inhale {
+      transform: scale(1);
+      transition-duration: 4s;
+    }
+
+    .breath-circle.exhale {
+      transform: scale(0.7);
+      transition-duration: 6s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .breath-circle,
+      .breath-circle.inhale,
+      .breath-circle.exhale {
+        transition: none;
+      }
+    }
+
+    .hotline-tel {
+      display: inline-block;
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      text-decoration: none;
+      margin: 4px 0 2px;
+    }
+
+    .hotline-dl {
+      display: grid;
+      grid-template-columns: 7em 1fr;
+      gap: 6px 12px;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 10px 0 16px;
+    }
+
+    .hotline-dl dt {
+      color: var(--text-sub);
+    }
+
+    .hotline-dl dd {
+      margin: 0;
+    }
+
+    .hw-admin-item {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hw-admin-item .form-row {
+      margin-bottom: 10px;
+    }
+
+    .hw-admin-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      align-items: center;
+    }
+
+    .hw-admin-flags label {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .hotline-dl {
+        grid-template-columns: 1fr;
+      }
+      .hotline-dl dt {
+        margin-top: 6px;
+      }
+    }
+
     /* Gift Catalog */
     .gift-grid {
       display: grid;
@@ -1108,16 +1440,21 @@
             <span class="card-tag">心身のケア</span>
             <h3>回復・休養サポート</h3>
             <p>通院や療養中のリフレッシュ、睡眠や生活リズムを整えるためのサポートを、ご自身のペースでご利用いただけます。</p>
+            <ul class="care-list" id="careListRecover"></ul>
+            <p class="care-list-note">記録は、お使いの端末の中だけに保存されます。会社や人事に送られることはありません。</p>
           </div>
           <div class="card">
             <span class="card-tag">暮らしの整え直し</span>
             <h3>日常・家事の補助</h3>
             <p>体調が万全でない時期や産前産後の負担を少しでも減らせるよう、日常の暮らしを整えるためのサービスを用意しています。</p>
+            <ul class="care-list" id="careListHousework"></ul>
           </div>
           <div class="card">
             <span class="card-tag">対話・相談</span>
             <h3>専門窓口・相談支援</h3>
             <p>今の気持ちを整理したいときや、今後の働き方・復職に向けた不安があるときに、落ち着いて話せる窓口をご案内します。</p>
+            <ul class="care-list" id="careListHotline"></ul>
+            <p class="care-list-note">どれも無料で相談できる公的な窓口です（電話の通話料がかかるものもあります）。</p>
           </div>
         </div>
 
@@ -1649,7 +1986,7 @@
       <section id="page-admin" class="page-view">
         <div class="section-head">
           <span class="section-en">MAAIQ ADMIN</span>
-          <span class="section-jp">MAAIQ運営管理：ギフトカタログの編集</span>
+          <span class="section-jp">MAAIQ運営管理：ギフトと支援メニューの編集</span>
           <div class="section-line"></div>
         </div>
         <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 20px; text-align: center;">MAAIQ運営チーム向けのページです。ここで変更したギフトの写真・説明・リンク・動画が、ギフト交換ページに反映されます。</p>
@@ -1703,6 +2040,15 @@
           <button class="btn-pill" onclick="deleteGift()">このギフトを削除する</button>
         </div>
 
+        <!-- 日常・家事の補助：割引サービスの掲載 -->
+        <div class="panel-box" id="houseworkAdminPanel">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">日常・家事の補助：割引サービスの掲載</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">トップページの「日常・家事の補助」に出るサービスです。上から6つがカードに並び、残りは「ほかのサービスも見る」から見られます。提携が決まっていないものは「サンプル」にチェックを入れたままにしてください（利用者には「準備中」と表示され、リンクも出ません）。リンクには https:// から始まるURLを入れてください。</p>
+          <div id="houseworkAdminList"></div>
+          <button class="btn-pill" onclick="addHousework()">＋ サービスを追加</button>
+          <button class="btn-pill primary" onclick="saveHousework()">掲載内容を保存する</button>
+        </div>
+
         <!-- Add Gift Form -->
         <div class="panel-box">
           <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 14px; color: var(--accent-dark);">＋ 新しいギフトを追加</h3>
@@ -1746,6 +2092,21 @@
       </div>
       <div>MAAIQ（マアイク）— 「間合い」×I ×Quality of life｜個人情報保護方針・秘密厳守</div>
     </footer>
+  </div>
+
+  <!-- 支援メニューのケアサービス（回復・休養／家事／相談窓口） -->
+  <div class="gift-modal" id="careModal" onclick="if(event.target === this) closeCareModal()">
+    <div class="gift-modal-box care-modal-box" role="dialog" aria-modal="true" aria-labelledby="careModalTitle">
+      <div class="gift-modal-head">
+        <div>
+          <span class="card-tag" id="careModalTag"></span>
+          <h3 id="careModalTitle" style="font-size: 18px; font-weight: 500; margin: 6px 0;"></h3>
+          <p id="careModalLead" style="font-size: 13px; color: var(--text-sub); line-height: 1.8;"></p>
+        </div>
+        <button class="gift-modal-close" onclick="closeCareModal()" aria-label="閉じる">×</button>
+      </div>
+      <div id="careModalBody"></div>
+    </div>
   </div>
 
   <!-- ギフトの選択肢（6つの中から選ぶ） -->
@@ -1826,7 +2187,7 @@
           const [giftRes, faqRes, settingRes] = await Promise.all([
             supabaseClient.from('maaiq_gifts').select('*').order('created_at', { ascending: true }),
             supabaseClient.from('maaiq_faqs').select('*').order('sort_order', { ascending: true }),
-            supabaseClient.from('maaiq_settings').select('*').eq('key', 'hr_contact')
+            supabaseClient.from('maaiq_settings').select('*').in('key', ['hr_contact', 'housework_services'])
           ]);
 
           if (!giftRes.error && giftRes.data) {
@@ -1836,8 +2197,11 @@
           if (!faqRes.error && faqRes.data && faqRes.data.length > 0) {
             faqs = faqRes.data;
           }
-          if (!settingRes.error && settingRes.data && settingRes.data.length > 0) {
-            hrContact = settingRes.data[0].value;
+          if (!settingRes.error && settingRes.data) {
+            const hrRow = settingRes.data.find(r => r.key === 'hr_contact');
+            if (hrRow) hrContact = hrRow.value;
+            const hwRow = settingRes.data.find(r => r.key === 'housework_services');
+            if (hwRow) housework = parseHousework(hwRow.value) || housework;
           }
         } catch (e) {
           console.warn('Supabase fallback:', e);
@@ -1853,6 +2217,7 @@
           codes = parsed.codes || codes;
           faqs = parsed.faqs || faqs;
           hrContact = parsed.hrContact || hrContact;
+          if (Array.isArray(parsed.housework)) housework = parsed.housework;
         }
         statusEl.textContent = '● スタンドアロン稼働中（ANON_KEY設定でDB永続化）';
       }
@@ -1894,7 +2259,7 @@
 
     async function saveLocalFallback() {
       if (isSupabaseConnected) return;
-      const state = JSON.parse(JSON.stringify({ gifts, codes, faqs, hrContact }));
+      const state = JSON.parse(JSON.stringify({ gifts, codes, faqs, hrContact, housework }));
       try {
         const db = await openLocalDb();
         await new Promise((resolve, reject) => {
@@ -1944,6 +2309,8 @@
       renderFaqs();
       renderFaqAdmin();
       renderGiftEditor();
+      renderCareLists();
+      renderHouseworkAdmin();
 
       renderCodeArea();
       renderCodeTables();
@@ -2401,6 +2768,685 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeGiftModal();
     });
+
+    // =========================================================
+    // 9. 支援メニューのケアサービス（各カード6つ）
+    //    ① 回復・休養サポート … 記録はこの端末の localStorage だけに保存（会社・人事・MAAIQ・Supabase には送らない）
+    //    ② 日常・家事の補助 … MAAIQ運営が掲載内容を編集（提携前はサンプル表示）
+    //    ③ 専門窓口・相談支援 … 公的な相談窓口（2026年12月に公式サイトで確認）
+    // =========================================================
+    const MYCARE_KEY = 'maaiq_mycare_v1';
+    const PRIVACY_NOTE = 'ここに書いた内容は、お使いの端末（このブラウザ）の中だけに保存されます。会社・人事・MAAIQに送られることはありません。家族と共用のパソコンなどでは、使い終わったら「記録をすべて消す」で消せます。';
+
+    const RECOVER_TOOLS = [
+      { id: 'calendar', title: '通院の予定をGoogleカレンダーへ', sub: '病院の予定とメモを、自分のカレンダーに' },
+      { id: 'daily', title: 'まいにちの体調メモ', sub: '体調・気分・睡眠を、ひとことで記録' },
+      { id: 'doctor', title: '先生との面談メモ', sub: '主治医・産業医に伝えたいことを整理' },
+      { id: 'checklist', title: '通院・面談の持ちものチェック', sub: '忘れものをしないための自分用リスト' },
+      { id: 'breath', title: 'ひと息つく呼吸ガイド', sub: '円に合わせて、ゆっくり呼吸する1〜3分' },
+      { id: 'good', title: 'できたことメモ', sub: '小さな「できた」を残しておく場所' }
+    ];
+
+    const HOTLINES = [
+      { id: 'kokoro', title: 'こころの耳 電話相談', sub: '働く人の心の悩み・休職や復職の不安',
+        tel: '0120-565-455', hours: '月〜金 17:00〜22:00、土・日 10:00〜16:00（祝日・年末年始はお休み）', cost: '無料（フリーダイヤル）',
+        about: '厚生労働省の「働く人のメンタルヘルス・ポータルサイト」の相談窓口です。仕事のストレスや、休職・復職についての不安を話せます。SNSやメールでの相談もあります。',
+        url: 'https://kokoro.mhlw.go.jp/tel-soudan', urlLabel: 'こころの耳（厚生労働省）' },
+      { id: 'yorisoi', title: 'よりそいホットライン', sub: '24時間、どんな悩みでも',
+        tel: '0120-279-338', hours: '24時間（福島県からは 0120-279-226）', cost: '無料（フリーダイヤル）',
+        about: '暮らしの困りごとや気持ちのつらさなど、どんなことでも話を聞いてもらえる電話です。厚生労働省の補助を受けて運営されています。',
+        url: 'https://www.since2011.net/yorisoi/', urlLabel: 'よりそいホットライン 公式サイト' },
+      { id: 'inochi', title: 'いのちの電話', sub: 'つらい気持ちを、だれかに聞いてほしいとき',
+        tel: '0120-783-556', hours: '毎日 16:00〜21:00（毎月10日は 8:00〜翌朝8:00）', cost: '無料（フリーダイヤル）',
+        about: '「死にたい」と思うほどつらいときや、気持ちを聞いてほしいときに、相談員が話を聞きます。ナビダイヤル 0570-783-556（10:00〜22:00・通話料あり）もあります。',
+        url: 'https://inochinodenwa.org/', urlLabel: '日本いのちの電話連盟 公式サイト' },
+      { id: 'kokorodial', title: 'こころの健康相談統一ダイヤル', sub: 'お住まいの都道府県の相談窓口へ',
+        tel: '0570-064-556', hours: '都道府県によって異なります', cost: '通話料がかかります（ナビダイヤル）',
+        about: 'かけた場所の都道府県・政令指定都市の「こころの健康相談」の窓口につながります。地域の保健師さんなどに相談できます。',
+        url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/kokoro_dial.html', urlLabel: '窓口の一覧（厚生労働省）' },
+      { id: 'roudou', title: '総合労働相談コーナー', sub: '休職・復職など職場の困りごと',
+        tel: '', hours: '平日の日中（場所によって異なります。土・日・祝日・年末年始はお休み）', cost: '無料・予約不要',
+        about: '全国の労働局や労働基準監督署の中にある窓口です。休職や復職の扱い、職場でのいやがらせなど、働くうえでの困りごとを、面談か電話で相談できます。電話番号は都道府県ごとの一覧で確かめてください。',
+        url: 'https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html', urlLabel: '総合労働相談コーナーのご案内（厚生労働省）' },
+      { id: 'kids8000', title: '子ども医療電話相談 #8000', sub: '夜や休日の、子どもの急な病気やけが',
+        tel: '#8000', hours: '都道府県によって異なります（どの地域も夜間に受け付けています）', cost: '通話料がかかります',
+        about: 'お子さんの急な病気やけがで、すぐ病院に行ったほうがよいか迷ったときに、小児科医や看護師に相談できます。お住まいの都道府県の窓口につながります。',
+        url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/newpage_55223.html', urlLabel: '子ども医療電話相談事業（厚生労働省）' }
+    ];
+
+    const HOUSEWORK_SAMPLE_DISCOUNT = '割引の内容は、提携先が決まりしだいお知らせします。';
+    let housework = [
+      { id: 'hw-1', category: '家事代行', title: 'お掃除・片付けの家事代行', description: '水まわりやお部屋の掃除、片付けをスタッフにおまかせできるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
+      { id: 'hw-2', category: '食事', title: '料理の作り置き', description: 'ご自宅で数日分のおかずをまとめて作ってもらえるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
+      { id: 'hw-3', category: '食事', title: '食事・お弁当の宅配', description: '温めるだけで食べられる食事を、ご自宅まで届けてもらえるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
+      { id: 'hw-4', category: '買い物', title: 'ネットスーパー・買い物代行', description: '重い食料品や日用品を、ご自宅まで届けてもらえるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
+      { id: 'hw-5', category: '産前・産後', title: '産前・産後の家事・育児サポート', description: '妊娠中や出産後の家事や、赤ちゃんのお世話の手伝いをお願いできるサービスです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true },
+      { id: 'hw-6', category: '洗濯', title: '衣類のクリーニング宅配', description: '集荷から仕上げ・お届けまで、家にいながら頼めるクリーニングです。', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: true }
+    ];
+
+    function parseHousework(value) {
+      try {
+        const list = JSON.parse(value);
+        return Array.isArray(list) ? list : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // ---- 端末の中だけの記録 ----
+    function loadMyCare() {
+      const empty = { appointments: [], daily: [], doctor: [], checklist: null, good: [] };
+      try {
+        const raw = localStorage.getItem(MYCARE_KEY);
+        return raw ? Object.assign(empty, JSON.parse(raw)) : empty;
+      } catch (e) {
+        return empty;
+      }
+    }
+
+    function saveMyCare(data) {
+      try {
+        localStorage.setItem(MYCARE_KEY, JSON.stringify(data));
+        return true;
+      } catch (e) {
+        showToast('この端末に保存できませんでした。ブラウザの設定をご確認ください。');
+        return false;
+      }
+    }
+
+    function careId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function jpDate(ymd) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || '');
+      if (!m) return ymd || '';
+      const w = '日月火水木金土'[new Date(+m[1], +m[2] - 1, +m[3]).getDay()];
+      return `${+m[2]}月${+m[3]}日（${w}）`;
+    }
+
+    function val(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    function downloadFile(filename, text, type) {
+      const blob = new Blob([text], { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    // ---- カードの一覧 ----
+    function careButton(i, title, sub, onclick, badge) {
+      return `<li><button type="button" class="care-item-btn" onclick="${onclick}">
+          <span class="care-num">${i + 1}</span>
+          <span>${escapeHtml(title)}${badge ? `<span class="care-badge">${escapeHtml(badge)}</span>` : ''}<span class="care-sub">${escapeHtml(sub)}</span></span>
+        </button></li>`;
+    }
+
+    function visibleHousework() {
+      return housework.filter(h => h.visible !== false);
+    }
+
+    function renderCareLists() {
+      const r = document.getElementById('careListRecover');
+      if (!r) return;
+      r.innerHTML = RECOVER_TOOLS.map((t, i) => careButton(i, t.title, t.sub, `openCareTool('${t.id}')`)).join('');
+      const hw = visibleHousework();
+      let hwHtml = hw.slice(0, 6).map((h, i) =>
+        careButton(i, h.title, h.category || '', `openHousework('${escapeHtml(h.id)}')`, h.is_sample ? '準備中' : '')).join('');
+      if (hw.length > 6) hwHtml += `<li><button type="button" class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る（全${hw.length}件）</button></li>`;
+      if (!hw.length) hwHtml = '<li class="care-empty">ただいま準備中です。</li>';
+      document.getElementById('careListHousework').innerHTML = hwHtml;
+      document.getElementById('careListHotline').innerHTML = HOTLINES.map((h, i) => careButton(i, h.title, h.sub, `openHotline('${h.id}')`)).join('');
+    }
+
+    // ---- モーダル ----
+    let breathTimer = null;
+
+    function openCareModal(tag, title, lead, bodyHtml) {
+      document.getElementById('careModalTag').textContent = tag;
+      document.getElementById('careModalTitle').textContent = title;
+      document.getElementById('careModalLead').textContent = lead;
+      document.getElementById('careModalBody').innerHTML = bodyHtml;
+      document.getElementById('careModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCareModal() {
+      stopBreath();
+      document.getElementById('careModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('careModal').classList.contains('open')) closeCareModal();
+    });
+
+    function myCareFooter() {
+      return `<h4 class="care-section-title">記録の書き出し・削除</h4>
+        <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 10px;">「回復・休養サポート」の記録をまとめてファイルに保存できます。機種変更のときや、先生に見せたいときにお使いください。</p>
+        <div class="care-actions">
+          <button class="btn-pill" onclick="exportMyCare()">記録を書き出す（テキスト）</button>
+          <button class="btn-pill" onclick="clearMyCare()">記録をすべて消す</button>
+        </div>`;
+    }
+
+    function openCareTool(id) {
+      stopBreath();
+      const t = RECOVER_TOOLS.find(x => x.id === id);
+      if (!t) return;
+      const body = `<div class="care-privacy">${escapeHtml(PRIVACY_NOTE)}</div><div id="careToolArea"></div>` + myCareFooter();
+      openCareModal('回復・休養サポート', t.title, t.sub, body);
+      renderCareTool(id);
+    }
+
+    function renderCareTool(id) {
+      const area = document.getElementById('careToolArea');
+      if (!area) return;
+      const data = loadMyCare();
+      const fn = { calendar: toolCalendar, daily: toolDaily, doctor: toolDoctor, checklist: toolChecklist, breath: toolBreath, good: toolGood }[id];
+      area.innerHTML = fn(data);
+    }
+
+    // ① 通院の予定をGoogleカレンダーへ
+    function calDates(a) {
+      const start = `${a.date.replace(/-/g, '')}T${(a.start || '10:00').replace(':', '')}00`;
+      let endTime = a.end;
+      if (!endTime) {
+        const [h, m] = (a.start || '10:00').split(':').map(Number);
+        endTime = `${String(Math.min(h + 1, 23)).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+      return { start, end: `${a.date.replace(/-/g, '')}T${endTime.replace(':', '')}00` };
+    }
+
+    function googleCalUrl(a) {
+      const d = calDates(a);
+      const q = new URLSearchParams({ action: 'TEMPLATE', text: a.title || '通院', dates: `${d.start}/${d.end}`, ctz: 'Asia/Tokyo' });
+      if (a.place) q.set('location', a.place);
+      if (a.memo) q.set('details', a.memo);
+      return 'https://calendar.google.com/calendar/render?' + q.toString();
+    }
+
+    function icsEscape(t) {
+      return String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    }
+
+    function readAppointmentForm() {
+      const a = { id: careId(), title: val('calTitle') || '通院', date: val('calDate'), start: val('calStart') || '10:00', end: val('calEnd'), place: val('calPlace'), memo: val('calMemo') };
+      if (!a.date) { showToast('日付を選んでください。'); return null; }
+      if (a.end && a.end <= a.start) a.end = '';
+      return a;
+    }
+
+    function toolCalendar(data) {
+      const upcoming = data.appointments.filter(a => a.date >= todayStr()).sort((x, y) => (x.date + x.start).localeCompare(y.date + y.start));
+      const list = upcoming.length ? upcoming.map(a => `<li><div class="care-rec-head"><span>${escapeHtml(jpDate(a.date))} ${escapeHtml(a.start)}　${escapeHtml(a.title)}</span>
+            <span><a class="care-mini-btn" href="${escapeHtml(googleCalUrl(a))}" target="_blank" rel="noopener noreferrer">Googleカレンダーへ</a>
+            <button class="care-mini-btn" onclick="downloadIcs('${escapeHtml(a.id)}')">.ics</button>
+            <button class="care-mini-btn" onclick="deleteCareRecord('appointments','${escapeHtml(a.id)}','calendar')">消す</button></span></div>${a.place ? escapeHtml('場所：' + a.place) + '\n' : ''}${escapeHtml(a.memo || '')}</li>`).join('')
+        : '<li class="care-empty" style="border: none; padding: 0;">これからの予定はまだありません。</li>';
+      return `<div class="form-row">
+          <div class="form-group"><label>予定の名前</label><input type="text" id="calTitle" value="通院" maxlength="60" /></div>
+          <div class="form-group"><label>日付</label><input type="date" id="calDate" value="${todayStr()}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>はじまり</label><input type="time" id="calStart" value="10:00" /></div>
+          <div class="form-group"><label>おわり（なくても大丈夫）</label><input type="time" id="calEnd" /></div>
+          <div class="form-group"><label>場所（病院の名前など）</label><input type="text" id="calPlace" maxlength="80" /></div>
+        </div>
+        <div class="form-group" style="margin-bottom: 14px;"><label>メモ（持ちもの・聞きたいことなど）</label><textarea id="calMemo" rows="3" maxlength="1000"></textarea></div>
+        <div class="care-actions">
+          <button class="btn-pill primary" onclick="addAppointment('google')">Googleカレンダーに追加する</button>
+          <button class="btn-pill" onclick="addAppointment('ics')">カレンダー用ファイル（.ics）で保存</button>
+          <button class="btn-pill" onclick="addAppointment('local')">この端末にだけ残す</button>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.8;">「Googleカレンダーに追加する」を押すと、Googleのページが開き、入力した内容があなたのGoogleカレンダーに登録されます（MAAIQや会社には届きません）。病名などは書かなくても大丈夫です。iPhoneやOutlookのカレンダーには、.ics ファイルを開いて追加できます。</p>
+        <h4 class="care-section-title">これからの通院予定</h4>
+        <ul class="care-records">${list}</ul>`;
+    }
+
+    function addAppointment(mode) {
+      const a = readAppointmentForm();
+      if (!a) return;
+      const data = loadMyCare();
+      data.appointments.push(a);
+      if (!saveMyCare(data)) return;
+      if (mode === 'google') window.open(googleCalUrl(a), '_blank', 'noopener');
+      if (mode === 'ics') downloadIcs(a.id);
+      renderCareTool('calendar');
+      showToast('予定をこの端末に残しました。');
+    }
+
+    function downloadIcs(id) {
+      const a = loadMyCare().appointments.find(x => x.id === id);
+      if (!a) return;
+      const d = calDates(a);
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MAAIQ//care//JA', 'BEGIN:VEVENT',
+        `UID:${a.id}@maaiq`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+        `DTSTART;TZID=Asia/Tokyo:${d.start}`, `DTEND;TZID=Asia/Tokyo:${d.end}`,
+        `SUMMARY:${icsEscape(a.title)}`, a.place ? `LOCATION:${icsEscape(a.place)}` : '', a.memo ? `DESCRIPTION:${icsEscape(a.memo)}` : '',
+        'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+      downloadFile(`通院予定_${a.date}.ics`, ics, 'text/calendar');
+    }
+
+    // ② まいにちの体調メモ
+    const CONDITION_LABELS = ['つらい', '少しつらい', 'ふつう', 'まあまあ良い', '良い'];
+    const MOOD_LABELS = ['しずんでいる', '少し不安', 'ふつう', 'おだやか', '晴れやか'];
+
+    function scaleHtml(name, labels, current) {
+      return `<div class="care-scale" role="radiogroup">${labels.map((l, i) =>
+        `<label><input type="radio" name="${name}" value="${i + 1}" ${current === i + 1 ? 'checked' : ''}><span>${escapeHtml(l)}</span></label>`).join('')}</div>`;
+    }
+
+    function radioVal(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? Number(el.value) : 0;
+    }
+
+    function toolDaily(data) {
+      const today = data.daily.find(d => d.date === todayStr()) || {};
+      const recent = data.daily.slice().sort((x, y) => y.date.localeCompare(x.date)).slice(0, 14);
+      const list = recent.length ? recent.map(d => `<li><div class="care-rec-head"><span>${escapeHtml(jpDate(d.date))}</span>
+            <button class="care-mini-btn" onclick="deleteCareRecord('daily','${escapeHtml(d.id)}','daily')">消す</button></div>体調：${escapeHtml(CONDITION_LABELS[d.condition - 1] || '―')}<span class="care-bar" style="width: ${(d.condition || 0) * 14}px;"></span>　気分：${escapeHtml(MOOD_LABELS[d.mood - 1] || '―')}${d.sleep ? `　睡眠：${escapeHtml(String(d.sleep))}時間` : ''}${d.memo ? '\n' + escapeHtml(d.memo) : ''}</li>`).join('')
+        : '<li class="care-empty" style="border: none; padding: 0;">まだ記録はありません。書ける日だけで大丈夫です。</li>';
+      return `<div class="form-row">
+          <div class="form-group"><label>日付</label><input type="date" id="dailyDate" value="${todayStr()}" onchange="fillDaily()" /></div>
+          <div class="form-group"><label>眠れた時間（だいたいで大丈夫）</label><input type="number" id="dailySleep" min="0" max="24" step="0.5" value="${escapeHtml(String(today.sleep || ''))}" /></div>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;"><label>からだの調子</label>${scaleHtml('dailyCondition', CONDITION_LABELS, today.condition)}</div>
+        <div class="form-group" style="margin-bottom: 12px;"><label>気持ち</label>${scaleHtml('dailyMood', MOOD_LABELS, today.mood)}</div>
+        <div class="form-group" style="margin-bottom: 14px;"><label>ひとことメモ（なくても大丈夫）</label><textarea id="dailyMemo" rows="2" maxlength="500" placeholder="例：午前中に少し散歩できた">${escapeHtml(today.memo || '')}</textarea></div>
+        <div class="care-actions">
+          <button class="btn-pill primary" onclick="saveDaily()">この日の記録を残す</button>
+          <button class="btn-pill" onclick="exportDailyCsv()">表計算用（CSV）で書き出す</button>
+        </div>
+        <h4 class="care-section-title">最近の記録（14日分）</h4>
+        <ul class="care-records">${list}</ul>`;
+    }
+
+    function fillDaily() {
+      const date = val('dailyDate');
+      const d = loadMyCare().daily.find(x => x.date === date) || {};
+      document.querySelectorAll('input[name="dailyCondition"], input[name="dailyMood"]').forEach(el => { el.checked = false; });
+      if (d.condition) document.querySelector(`input[name="dailyCondition"][value="${d.condition}"]`).checked = true;
+      if (d.mood) document.querySelector(`input[name="dailyMood"][value="${d.mood}"]`).checked = true;
+      document.getElementById('dailySleep').value = d.sleep || '';
+      document.getElementById('dailyMemo').value = d.memo || '';
+    }
+
+    function saveDaily() {
+      const date = val('dailyDate') || todayStr();
+      const entry = { date, condition: radioVal('dailyCondition'), mood: radioVal('dailyMood'), sleep: val('dailySleep'), memo: val('dailyMemo') };
+      if (!entry.condition && !entry.mood && !entry.sleep && !entry.memo) { showToast('どれか1つだけでも書いてみてください。'); return; }
+      const data = loadMyCare();
+      const old = data.daily.find(x => x.date === date);
+      if (old) Object.assign(old, entry); else data.daily.push(Object.assign({ id: careId() }, entry));
+      if (saveMyCare(data)) { renderCareTool('daily'); showToast('記録しました。おつかれさまです。'); }
+    }
+
+    function exportDailyCsv() {
+      const rows = loadMyCare().daily.slice().sort((x, y) => x.date.localeCompare(y.date));
+      if (!rows.length) { showToast('まだ記録がありません。'); return; }
+      const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = '\uFEFF' + [['日付', 'からだの調子', '気持ち', '睡眠（時間）', 'メモ'].map(q).join(',')]
+        .concat(rows.map(d => [d.date, CONDITION_LABELS[d.condition - 1] || '', MOOD_LABELS[d.mood - 1] || '', d.sleep, d.memo].map(q).join(','))).join('\r\n');
+      downloadFile(`体調メモ_${todayStr()}.csv`, csv, 'text/csv');
+    }
+
+    // ③ 先生との面談メモ
+    const MEETING_WITH = ['主治医', '産業医', '人事・上司', 'カウンセラー', 'その他'];
+
+    function doctorNoteText(n) {
+      return [`${jpDate(n.date)} ${n.with}との面談`, n.recent && `【最近の様子】\n${n.recent}`, n.tell && `【伝えたいこと】\n${n.tell}`,
+        n.ask && `【聞きたいこと】\n${n.ask}`, n.result && `【面談で話したこと・次までにすること】\n${n.result}`].filter(Boolean).join('\n\n');
+    }
+
+    function toolDoctor(data) {
+      const notes = data.doctor.slice().sort((x, y) => y.date.localeCompare(x.date));
+      const list = notes.length ? notes.map(n => `<li><div class="care-rec-head"><span>${escapeHtml(jpDate(n.date))}　${escapeHtml(n.with)}</span>
+            <span><button class="care-mini-btn" onclick="editDoctorNote('${escapeHtml(n.id)}')">開く</button>
+            <button class="care-mini-btn" onclick="copyDoctorNote('${escapeHtml(n.id)}')">コピー</button>
+            <button class="care-mini-btn" onclick="deleteCareRecord('doctor','${escapeHtml(n.id)}','doctor')">消す</button></span></div>${escapeHtml((n.tell || n.ask || n.result || '').slice(0, 80))}</li>`).join('')
+        : '<li class="care-empty" style="border: none; padding: 0;">まだメモはありません。</li>';
+      return `<input type="hidden" id="docId" value="" />
+        <div class="form-row">
+          <div class="form-group"><label>面談の相手</label><select id="docWith">${MEETING_WITH.map(w => `<option>${w}</option>`).join('')}</select></div>
+          <div class="form-group"><label>面談の日</label><input type="date" id="docDate" value="${todayStr()}" /></div>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;"><label>最近の様子</label><textarea id="docRecent" rows="3" maxlength="1500"></textarea>
+          <button class="care-mini-btn" style="margin-top: 6px;" onclick="fillRecentFromDaily()">体調メモ（直近7日）から下書きを作る</button></div>
+        <div class="form-group" style="margin-bottom: 12px;"><label>伝えたいこと</label><textarea id="docTell" rows="3" maxlength="1500" placeholder="例：夜中に目が覚める日が多い／家事は少しずつできている"></textarea></div>
+        <div class="form-group" style="margin-bottom: 12px;"><label>聞きたいこと</label><textarea id="docAsk" rows="3" maxlength="1500" placeholder="例：復職の目安はどう考えればいいか／次の面談までに気をつけること"></textarea></div>
+        <div class="form-group" style="margin-bottom: 14px;"><label>面談で話したこと・次までにすること（面談のあとに）</label><textarea id="docResult" rows="3" maxlength="1500"></textarea></div>
+        <div class="care-actions">
+          <button class="btn-pill primary" onclick="saveDoctorNote()">メモを残す</button>
+          <button class="btn-pill" onclick="printDoctorNote()">印刷する</button>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;">面談の前に見返したり、スマホの画面をそのまま先生に見せたりできます。</p>
+        <h4 class="care-section-title">これまでのメモ</h4>
+        <ul class="care-records">${list}</ul>`;
+    }
+
+    function readDoctorForm() {
+      return { id: val('docId') || careId(), with: val('docWith') || '主治医', date: val('docDate') || todayStr(),
+        recent: val('docRecent'), tell: val('docTell'), ask: val('docAsk'), result: val('docResult') };
+    }
+
+    function fillRecentFromDaily() {
+      const since = new Date(); since.setDate(since.getDate() - 7);
+      const from = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, '0')}-${String(since.getDate()).padStart(2, '0')}`;
+      const rows = loadMyCare().daily.filter(d => d.date >= from).sort((x, y) => x.date.localeCompare(y.date));
+      if (!rows.length) { showToast('直近7日の体調メモがありません。'); return; }
+      document.getElementById('docRecent').value = rows.map(d =>
+        `${jpDate(d.date)}：体調 ${CONDITION_LABELS[d.condition - 1] || '―'}／気持ち ${MOOD_LABELS[d.mood - 1] || '―'}${d.sleep ? `／睡眠 ${d.sleep}時間` : ''}${d.memo ? `（${d.memo}）` : ''}`).join('\n');
+    }
+
+    function saveDoctorNote() {
+      const n = readDoctorForm();
+      if (!n.recent && !n.tell && !n.ask && !n.result) { showToast('どこか1か所だけでも書いてみてください。'); return; }
+      const data = loadMyCare();
+      const i = data.doctor.findIndex(x => x.id === n.id);
+      if (i >= 0) data.doctor[i] = n; else data.doctor.push(n);
+      if (saveMyCare(data)) { renderCareTool('doctor'); showToast('面談メモを残しました。'); }
+    }
+
+    function editDoctorNote(id) {
+      const n = loadMyCare().doctor.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('docId').value = n.id;
+      document.getElementById('docWith').value = n.with;
+      document.getElementById('docDate').value = n.date;
+      document.getElementById('docRecent').value = n.recent || '';
+      document.getElementById('docTell').value = n.tell || '';
+      document.getElementById('docAsk').value = n.ask || '';
+      document.getElementById('docResult').value = n.result || '';
+      document.getElementById('careModal').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyDoctorNote(id) {
+      const n = loadMyCare().doctor.find(x => x.id === id);
+      if (!n) return;
+      navigator.clipboard.writeText(doctorNoteText(n)).then(() => showToast('コピーしました。'), () => showToast('コピーできませんでした。'));
+    }
+
+    function printDoctorNote() {
+      const text = doctorNoteText(readDoctorForm());
+      const w = window.open('', '_blank');
+      if (!w) { showToast('印刷画面を開けませんでした。'); return; }
+      w.document.write(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>面談メモ</title></head><body style="font-family: sans-serif; white-space: pre-wrap; line-height: 1.9; padding: 24px;">${escapeHtml(text)}</body></html>`);
+      w.document.close();
+      w.focus();
+      w.print();
+    }
+
+    // ④ 通院・面談の持ちものチェック
+    const DEFAULT_CHECKLIST = ['保険証（マイナ保険証）', 'お薬手帳', '診察券', '体調メモ・聞きたいことのメモ', '会社に出す書類（必要なとき）', 'お金・交通系ICカード'];
+
+    function getChecklist(data) {
+      return data.checklist || DEFAULT_CHECKLIST.map(text => ({ id: careId(), text, done: false }));
+    }
+
+    function toolChecklist(data) {
+      const items = getChecklist(data);
+      return `<ul class="care-records">${items.map(it => `<li class="care-check ${it.done ? 'done' : ''}">
+          <input type="checkbox" id="chk-${escapeHtml(it.id)}" ${it.done ? 'checked' : ''} onchange="toggleCheck('${escapeHtml(it.id)}')">
+          <label for="chk-${escapeHtml(it.id)}" style="flex: 1; cursor: pointer;"><span>${escapeHtml(it.text)}</span></label>
+          <button class="care-mini-btn" onclick="removeCheck('${escapeHtml(it.id)}')">消す</button></li>`).join('')}</ul>
+        <div class="form-row" style="margin-top: 14px;">
+          <div class="form-group"><label>項目を足す</label><input type="text" id="chkNew" maxlength="60" placeholder="例：紹介状" onkeydown="if(event.key==='Enter') addCheck()" /></div>
+        </div>
+        <div class="care-actions">
+          <button class="btn-pill" onclick="addCheck()">＋ 追加する</button>
+          <button class="btn-pill" onclick="resetChecks()">チェックを外す（次の通院用）</button>
+        </div>`;
+    }
+
+    function updateChecklist(fn) {
+      const data = loadMyCare();
+      data.checklist = fn(getChecklist(data));
+      if (saveMyCare(data)) renderCareTool('checklist');
+    }
+
+    function toggleCheck(id) { updateChecklist(list => list.map(it => it.id === id ? Object.assign(it, { done: !it.done }) : it)); }
+    function removeCheck(id) { updateChecklist(list => list.filter(it => it.id !== id)); }
+    function resetChecks() { updateChecklist(list => list.map(it => Object.assign(it, { done: false }))); }
+    function addCheck() {
+      const text = val('chkNew');
+      if (!text) return;
+      updateChecklist(list => list.concat({ id: careId(), text, done: false }));
+    }
+
+    // ⑤ ひと息つく呼吸ガイド（記録は残さない）
+    function toolBreath() {
+      return `<div class="breath-stage">
+          <div class="breath-circle" id="breathCircle" aria-live="polite">はじめる準備</div>
+          <p id="breathRemain" style="font-size: 12.5px; color: var(--text-sub);">4秒すって、6秒はく、をくり返します。</p>
+          <div class="care-actions" style="justify-content: center;">
+            <button class="btn-pill primary" onclick="startBreath(1)">1分</button>
+            <button class="btn-pill primary" onclick="startBreath(3)">3分</button>
+            <button class="btn-pill" onclick="stopBreath(true)">やめる</button>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); text-align: center; line-height: 1.8;">苦しくなったり、気分が悪くなったりしたら、すぐにふだんの呼吸に戻してください。</p>
+        </div>`;
+    }
+
+    function startBreath(minutes) {
+      stopBreath();
+      const circle = document.getElementById('breathCircle');
+      const remainEl = document.getElementById('breathRemain');
+      const endAt = Date.now() + minutes * 60000;
+      const step = (inhale) => {
+        const left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+        if (!document.getElementById('breathCircle')) { stopBreath(); return; }
+        if (left <= 0) { stopBreath(true); circle.textContent = 'おつかれさまでした'; return; }
+        circle.className = 'breath-circle ' + (inhale ? 'inhale' : 'exhale');
+        circle.textContent = inhale ? 'すって…' : 'ゆっくり はいて…';
+        remainEl.textContent = `のこり ${Math.floor(left / 60)}分${String(left % 60).padStart(2, '0')}秒`;
+        breathTimer = setTimeout(() => step(!inhale), inhale ? 4000 : 6000);
+      };
+      step(true);
+    }
+
+    function stopBreath(reset) {
+      if (breathTimer) clearTimeout(breathTimer);
+      breathTimer = null;
+      const circle = document.getElementById('breathCircle');
+      if (reset && circle) {
+        circle.className = 'breath-circle';
+        circle.textContent = 'はじめる準備';
+        document.getElementById('breathRemain').textContent = '4秒すって、6秒はく、をくり返します。';
+      }
+    }
+
+    // ⑥ できたことメモ
+    function toolGood(data) {
+      const list = data.good.slice().sort((x, y) => (y.date + y.id).localeCompare(x.date + x.id)).slice(0, 30);
+      return `<div class="form-group" style="margin-bottom: 12px;"><label>今日できたこと（どんなに小さなことでも）</label>
+          <input type="text" id="goodText" maxlength="200" placeholder="例：朝、カーテンを開けられた" onkeydown="if(event.key==='Enter') addGood()" /></div>
+        <div class="care-actions"><button class="btn-pill primary" onclick="addGood()">残す</button></div>
+        <h4 class="care-section-title">これまでの「できた」</h4>
+        <ul class="care-records">${list.length ? list.map(g => `<li><div class="care-rec-head"><span>${escapeHtml(jpDate(g.date))}</span>
+          <button class="care-mini-btn" onclick="deleteCareRecord('good','${escapeHtml(g.id)}','good')">消す</button></div>${escapeHtml(g.text)}</li>`).join('')
+          : '<li class="care-empty" style="border: none; padding: 0;">「起きられた」「ごはんを食べた」も、立派な「できた」です。</li>'}</ul>`;
+    }
+
+    function addGood() {
+      const text = val('goodText');
+      if (!text) return;
+      const data = loadMyCare();
+      data.good.push({ id: careId(), date: todayStr(), text });
+      if (saveMyCare(data)) { renderCareTool('good'); showToast('残しました。'); }
+    }
+
+    // ---- 共通：削除・書き出し ----
+    function deleteCareRecord(kind, id, tool) {
+      if (!confirm('この記録を消しますか？')) return;
+      const data = loadMyCare();
+      data[kind] = data[kind].filter(x => x.id !== id);
+      if (saveMyCare(data)) renderCareTool(tool);
+    }
+
+    function exportMyCare() {
+      const d = loadMyCare();
+      const lines = [`MAAIQ 回復・休養サポートの記録（${jpDate(todayStr())} 書き出し）`, ''];
+      lines.push('■ 通院の予定');
+      d.appointments.slice().sort((x, y) => x.date.localeCompare(y.date)).forEach(a => lines.push(`${a.date} ${a.start} ${a.title}${a.place ? '（' + a.place + '）' : ''}${a.memo ? '\n  ' + a.memo : ''}`));
+      lines.push('', '■ まいにちの体調メモ');
+      d.daily.slice().sort((x, y) => x.date.localeCompare(y.date)).forEach(x => lines.push(`${x.date} 体調:${CONDITION_LABELS[x.condition - 1] || '―'} 気持ち:${MOOD_LABELS[x.mood - 1] || '―'}${x.sleep ? ' 睡眠:' + x.sleep + '時間' : ''}${x.memo ? ' ' + x.memo : ''}`));
+      lines.push('', '■ 面談メモ');
+      d.doctor.slice().sort((x, y) => x.date.localeCompare(y.date)).forEach(n => lines.push(doctorNoteText(n), ''));
+      lines.push('', '■ できたことメモ');
+      d.good.slice().sort((x, y) => x.date.localeCompare(y.date)).forEach(g => lines.push(`${g.date} ${g.text}`));
+      downloadFile(`MAAIQ_わたしの記録_${todayStr()}.txt`, '\uFEFF' + lines.join('\r\n'), 'text/plain');
+    }
+
+    function clearMyCare() {
+      if (!confirm('この端末に残した「回復・休養サポート」の記録をすべて消します。元には戻せません。よろしいですか？')) return;
+      try { localStorage.removeItem(MYCARE_KEY); } catch (e) { /* 消せなくても画面は戻す */ }
+      const id = (RECOVER_TOOLS.find(t => t.title === document.getElementById('careModalTitle').textContent) || {}).id;
+      if (id) renderCareTool(id);
+      showToast('記録をすべて消しました。');
+    }
+
+    // ---- ② 日常・家事の補助（利用者の表示） ----
+    function houseworkDetail(h) {
+      const link = safeUrl(h.link_url);
+      return `<div style="border: 1px solid var(--sky-border); padding: 16px; margin-bottom: 14px;">
+          <span class="card-tag">${escapeHtml(h.category || '家事サポート')}</span>${h.is_sample ? '<span class="care-badge">準備中のサンプル</span>' : ''}
+          <h4 style="font-size: 15px; font-weight: 500; margin: 4px 0 8px;">${escapeHtml(h.title)}</h4>
+          <p style="font-size: 13px; color: var(--text-sub); line-height: 1.8; white-space: pre-wrap;">${escapeHtml(h.description)}</p>
+          <dl class="hotline-dl">
+            <dt>割引</dt><dd>${escapeHtml(h.discount || '―')}</dd>
+            ${h.how_to && !h.is_sample ? `<dt>使い方</dt><dd style="white-space: pre-wrap;">${escapeHtml(h.how_to)}</dd>` : ''}
+          </dl>
+          ${link && !h.is_sample ? `<a class="btn-pill primary" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">サービスのページを見る</a>` : ''}
+        </div>`;
+    }
+
+    function houseworkLead() {
+      return visibleHousework().some(h => h.is_sample)
+        ? '「準備中」と書かれたサービスは、MAAIQが提携先を探しているところです。割引が使えるようになったら、こちらでお知らせします。'
+        : '体調が万全でないときは、家事を人に頼ってもいいんです。気になるサービスから見てみてください。';
+    }
+
+    function openHousework(id) {
+      const h = housework.find(x => x.id === id);
+      if (!h) return;
+      openCareModal('日常・家事の補助', h.title, houseworkLead(), houseworkDetail(h) +
+        (visibleHousework().length > 1 ? '<button class="care-mini-btn" onclick="openHouseworkAll()">ほかのサービスも見る</button>' : ''));
+    }
+
+    function openHouseworkAll() {
+      openCareModal('日常・家事の補助', '家事を助けるサービス', houseworkLead(), visibleHousework().map(houseworkDetail).join(''));
+    }
+
+    // ---- ③ 相談窓口 ----
+    function openHotline(id) {
+      const h = HOTLINES.find(x => x.id === id);
+      if (!h) return;
+      const telHref = h.tel.replace(/[^0-9#]/g, '').replace('#', '%23');
+      const body = `${h.tel ? `<a class="hotline-tel" href="tel:${telHref}">${escapeHtml(h.tel)}</a>` : ''}
+        <dl class="hotline-dl">
+          <dt>受付</dt><dd>${escapeHtml(h.hours)}</dd>
+          <dt>料金</dt><dd>${escapeHtml(h.cost)}</dd>
+          <dt>どんな窓口？</dt><dd>${escapeHtml(h.about)}</dd>
+        </dl>
+        <a class="btn-pill" href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.urlLabel)}を見る</a>
+        <p style="font-size: 12px; color: var(--text-muted); margin: 12px 0 18px; line-height: 1.8;">受付時間などは変わることがあります。2026年12月に公式サイトで確認した内容です。名前を言わずに相談できます。</p>
+        <div class="faq-crisis" style="display: block;"><strong>つらい気持ちが強いときは</strong>ひとりで抱えなくて大丈夫です。今すぐ話を聞いてもらえる窓口があります。
+・よりそいホットライン 0120-279-338（24時間・無料）
+・#いのちSOS 0120-061-338（24時間・無料）
+命の危険が迫っているときは、迷わず119番に電話してください。</div>
+        <h4 class="care-section-title">ほかの窓口</h4>
+        <ul class="care-list" style="border: none; padding: 0; margin: 0;">${HOTLINES.filter(x => x.id !== id).map((x, i) => careButton(i, x.title, x.sub, `openHotline('${x.id}')`)).join('')}</ul>`;
+      openCareModal('専門窓口・相談支援', h.title, h.sub, body);
+      document.getElementById('careModal').scrollTo({ top: 0 });
+    }
+
+    // ---- MAAIQ運営：家事サービスの掲載編集 ----
+    function renderHouseworkAdmin() {
+      const box = document.getElementById('houseworkAdminList');
+      if (!box) return;
+      box.innerHTML = housework.map((h, i) => `<div class="hw-admin-item">
+          <div class="form-row">
+            <div class="form-group"><label>${i + 1}. 分類</label><input type="text" id="hw-${i}-category" value="${escapeHtml(h.category)}" placeholder="例：家事代行" /></div>
+            <div class="form-group" style="grid-column: span 2;"><label>サービス名</label><input type="text" id="hw-${i}-title" value="${escapeHtml(h.title)}" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>説明</label><textarea id="hw-${i}-description" rows="2">${escapeHtml(h.description)}</textarea></div>
+            <div class="form-group"><label>割引の内容</label><textarea id="hw-${i}-discount" rows="2" placeholder="例：初回2時間 20%オフ">${escapeHtml(h.discount)}</textarea></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>使い方（割引コードの受け取り方など）</label><textarea id="hw-${i}-how_to" rows="2">${escapeHtml(h.how_to || '')}</textarea></div>
+            <div class="form-group"><label>リンク（https://）</label><input type="url" id="hw-${i}-link_url" value="${escapeHtml(h.link_url || '')}" placeholder="https://" /></div>
+          </div>
+          <div class="hw-admin-flags">
+            <label><input type="checkbox" id="hw-${i}-is_sample" ${h.is_sample ? 'checked' : ''}> サンプル（提携前・利用者には「準備中」と表示）</label>
+            <label><input type="checkbox" id="hw-${i}-visible" ${h.visible !== false ? 'checked' : ''}> トップページに出す</label>
+            <button class="care-mini-btn" onclick="moveHousework(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑ 上へ</button>
+            <button class="care-mini-btn" onclick="moveHousework(${i}, 1)" ${i === housework.length - 1 ? 'disabled' : ''}>↓ 下へ</button>
+            <button class="care-mini-btn" onclick="removeHousework(${i})">削除</button>
+          </div>
+        </div>`).join('') || '<p class="care-empty" style="margin-bottom: 14px;">まだサービスがありません。</p>';
+    }
+
+    function collectHouseworkForm() {
+      housework = housework.map((h, i) => {
+        const g = f => document.getElementById(`hw-${i}-${f}`);
+        if (!g('title')) return h;
+        return Object.assign({}, h, {
+          category: g('category').value.trim(), title: g('title').value.trim(), description: g('description').value.trim(),
+          discount: g('discount').value.trim(), how_to: g('how_to').value.trim(), link_url: g('link_url').value.trim(),
+          is_sample: g('is_sample').checked, visible: g('visible').checked
+        });
+      });
+    }
+
+    function addHousework() {
+      collectHouseworkForm();
+      housework.push({ id: 'hw-' + careId(), category: '', title: '新しいサービス', description: '', discount: HOUSEWORK_SAMPLE_DISCOUNT, how_to: '', link_url: '', is_sample: true, visible: false });
+      renderHouseworkAdmin();
+    }
+
+    function moveHousework(i, dir) {
+      collectHouseworkForm();
+      const j = i + dir;
+      if (j < 0 || j >= housework.length) return;
+      [housework[i], housework[j]] = [housework[j], housework[i]];
+      renderHouseworkAdmin();
+    }
+
+    function removeHousework(i) {
+      if (!confirm('このサービスを掲載から削除しますか？（保存するまで確定しません）')) return;
+      collectHouseworkForm();
+      housework.splice(i, 1);
+      renderHouseworkAdmin();
+    }
+
+    async function saveHousework() {
+      collectHouseworkForm();
+      const bad = housework.find(h => h.link_url && !safeUrl(h.link_url));
+      if (bad) { showToast(`「${bad.title}」のリンクは https:// から始まるURLにしてください。`); return; }
+      if (housework.some(h => !h.title)) { showToast('サービス名が空のものがあります。'); return; }
+      if (isSupabaseConnected && supabaseClient) {
+        const { error } = await supabaseClient.from('maaiq_settings').upsert({ key: 'housework_services', value: JSON.stringify(housework) });
+        if (error) { showToast('保存できませんでした。時間をおいてもう一度お試しください。'); return; }
+      }
+      saveLocalFallback();
+      renderAll();
+      showToast('家事サービスの掲載内容を保存しました。');
+    }
 
     // =========================================================
     // 8. 引き換えコード
