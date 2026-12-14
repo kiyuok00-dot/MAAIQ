@@ -17,9 +17,25 @@
       --sky-border: #D4E6F7;
       --white: #FFFFFF;
       --text-main: #3C4A57;
-      --text-sub: #6B7C8D;
-      --text-muted: #8FA0B0;
-      --accent-dark: #4B85BA;
+      --text-sub: #5E6E7E;
+      --text-muted: #627285;
+      --accent-dark: #3D6D9A;
+      --sky-deep: #5B8FC0;
+      /* ナチュラルなアースカラー（カテゴリごとのやわらかい色） */
+      --ivory: #FBF9F5;
+      --sand-line: #E8DFD2;
+      --sage-bg: #EDF2E9;
+      --sage-mid: #C5D3BE;
+      --sage-deep: #4F6A49;
+      --sand-bg: #F5EEE4;
+      --sand-mid: #DDCCB6;
+      --sand-deep: #7A5C42;
+      --rose-bg: #F9EEEA;
+      --rose-mid: #E6CBC2;
+      --rose-deep: #965A4E;
+      --sky-bg: #EDF4FB;
+      --sky-mid: #C3DAEF;
+      --sky-dark: #3D6D9A;
       --danger: #D96B6B;
       --font-en: 'Cormorant Garamond', serif;
       --font-sans: 'Noto Sans JP', sans-serif;
@@ -46,7 +62,7 @@
     .page-frame {
       max-width: 1120px;
       margin: 0 auto;
-      background-color: var(--white);
+      background-color: var(--ivory);
       min-height: 100vh;
       box-shadow: 0 0 40px rgba(75, 133, 186, 0.12);
       display: flex;
@@ -58,9 +74,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(251, 249, 245, 0.94);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--sky-border);
+      border-bottom: 1px solid var(--sand-line);
       padding: 18px 36px;
       display: flex;
       align-items: center;
@@ -184,25 +200,50 @@
     /* Hero Section (TOP) */
     .hero-box {
       text-align: center;
-      padding: 56px 24px;
-      border: 1px solid var(--sky-border);
+      padding: 72px 24px 64px;
       position: relative;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
-      margin-bottom: 56px;
+      overflow: hidden;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(197, 211, 190, 0.55) 0, rgba(197, 211, 190, 0) 32%),
+        radial-gradient(circle at 88% 22%, rgba(195, 218, 239, 0.65) 0, rgba(195, 218, 239, 0) 34%),
+        radial-gradient(circle at 78% 92%, rgba(230, 203, 194, 0.5) 0, rgba(230, 203, 194, 0) 30%),
+        radial-gradient(circle at 20% 95%, rgba(221, 204, 182, 0.55) 0, rgba(221, 204, 182, 0) 30%),
+        var(--sand-bg);
+      margin-bottom: 88px;
     }
 
-    .hero-box::before {
+    /* やわらかい葉のモチーフ（オリジナルのSVG） */
+    .hero-box::before,
+    .hero-box::after {
       content: "";
       position: absolute;
-      inset: 6px;
-      border: 1px solid var(--sky-border);
+      width: 120px;
+      height: 120px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%237F9A78' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M20 104C44 80 70 52 100 18'/%3E%3Cpath d='M44 78c-14-2-22-12-22-26 14 0 24 10 22 26z'/%3E%3Cpath d='M62 58c-2-14 6-26 20-30 2 14-6 26-20 30z'/%3E%3Cpath d='M58 66c12-8 26-6 34 4-12 8-26 6-34-4z'/%3E%3Cpath d='M78 40c10-8 22-8 28 0-10 8-22 8-28 0z'/%3E%3C/svg%3E") no-repeat center / contain;
+      opacity: 0.55;
       pointer-events: none;
     }
 
+    .hero-box::before {
+      left: 28px;
+      bottom: 22px;
+    }
+
+    .hero-box::after {
+      right: 28px;
+      top: 22px;
+      transform: rotate(180deg);
+    }
+
     .hero-concept {
-      font-size: 13px;
+      display: inline-block;
+      font-size: 12.5px;
       letter-spacing: 0.22em;
-      color: var(--accent-dark);
+      color: var(--sand-deep);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 4px 18px;
+      border-radius: 999px;
       margin-bottom: 14px;
       font-weight: 500;
     }
@@ -228,8 +269,9 @@
     .hero-lead {
       max-width: 680px;
       margin: 0 auto 36px;
-      font-size: 15px;
-      line-height: 2.1;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 2.2;
       color: var(--text-main);
     }
 
@@ -247,38 +289,57 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 32px;
+      gap: 10px;
+      padding: 13px 34px;
       border-radius: 999px;
-      border: 1px solid var(--sky);
-      background: var(--white);
-      color: var(--accent-dark);
+      border: 1px solid var(--text-main);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
       font-size: 13px;
       letter-spacing: 0.1em;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
       text-decoration: none;
       font-family: var(--font-sans);
     }
 
     .btn-pill:hover {
-      background: var(--sky);
+      background: var(--text-main);
       color: var(--white);
     }
 
     .btn-pill.primary {
-      background: var(--sky);
+      background: var(--text-main);
+      border-color: var(--text-main);
       color: var(--white);
     }
 
     .btn-pill.primary:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
+      background: var(--sky-dark);
+      border-color: var(--sky-dark);
+    }
+
+    .hero-actions .btn-pill::after {
+      content: "→";
+      font-size: 13px;
+      transition: transform 0.25s ease;
+    }
+
+    .hero-actions .btn-pill:hover::after {
+      transform: translateX(3px);
+    }
+
+    .btn-pill:focus-visible,
+    .care-item-btn:focus-visible,
+    .article-card summary:focus-visible {
+      outline: 2px solid var(--sky-dark);
+      outline-offset: 3px;
     }
 
     /* Section Headers */
     /* Intro movie (TOP) */
     .intro-movie {
-      margin: 0 auto 56px;
+      margin: 0 auto 96px;
       max-width: 880px;
     }
 
@@ -286,9 +347,10 @@
       display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: var(--sky-pale);
-      border: 1px solid var(--sky-border);
-      border-radius: 12px;
+      background: var(--sand-bg);
+      border: none;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(122, 92, 66, 0.12);
     }
 
     .intro-movie-note {
@@ -300,66 +362,132 @@
 
     .section-head {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
+    }
+
+    /* 見出しの上の小さな芽のアイコン（カテゴリで色が変わる） */
+    .section-head::before {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 999px;
+      background: var(--tone-bg, var(--sky-bg)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B8FC0' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M12 20V10'/%3E%3Cpath d='M12 13c-4 0-6-3-6-6 4 0 6 3 6 6z'/%3E%3Cpath d='M12 11c0-4 2-6 6-6 0 4-2 6-6 6z'/%3E%3C/svg%3E") no-repeat center / 24px;
+    }
+
+    .section-head.tone-sage::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F6A49' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M5 19c0-8 5-13 14-14 0 9-5 14-14 14z'/%3E%3Cpath d='M5 19l8-8'/%3E%3C/svg%3E");
+    }
+
+    .section-head.tone-rose::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23965A4E' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='2.2'/%3E%3Cpath d='M12 9.8c-1.6-3-.6-5.3 0-6 .6.7 1.6 3 0 6zM14.2 12c3-1.6 5.3-.6 6 0-.7.6-3 1.6-6 0zM12 14.2c1.6 3 .6 5.3 0 6-.6-.7-1.6-3 0-6zM9.8 12c-3 1.6-5.3.6-6 0 .7-.6 3-1.6 6 0z'/%3E%3C/svg%3E");
+    }
+
+    .section-head.tone-sand::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A5C42' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5c3-1 6-.6 8 1 2-1.6 5-2 8-1v11c-3-1-6-.6-8 1-2-1.6-5-2-8-1z'/%3E%3Cpath d='M12 7.5v11'/%3E%3C/svg%3E");
     }
 
     .section-en {
       font-family: var(--font-en);
-      font-size: 28px;
+      font-size: 30px;
       letter-spacing: 0.2em;
-      color: var(--sky);
+      color: var(--sky-deep);
       display: block;
       margin-bottom: 4px;
+      line-height: 1.3;
     }
 
     .section-jp {
-      font-size: 13px;
+      font-family: var(--font-serif);
+      font-size: 14px;
       color: var(--text-sub);
       letter-spacing: 0.12em;
     }
 
     .section-line {
-      width: 48px;
-      height: 1px;
-      background: var(--sky);
-      margin: 14px auto 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--tone-mid, var(--sky-mid));
+      margin: 16px auto 0;
+      box-shadow: -14px 0 0 var(--tone-mid, var(--sky-mid)), 14px 0 0 var(--tone-mid, var(--sky-mid));
     }
 
     /* Grid & Cards */
+    /* カテゴリごとのやわらかい色（tone-sage / tone-sand / tone-rose / tone-sky） */
+    .tone-sage { --tone-bg: var(--sage-bg); --tone-mid: var(--sage-mid); --tone-deep: var(--sage-deep); }
+    .tone-sand { --tone-bg: var(--sand-bg); --tone-mid: var(--sand-mid); --tone-deep: var(--sand-deep); }
+    .tone-rose { --tone-bg: var(--rose-bg); --tone-mid: var(--rose-mid); --tone-deep: var(--rose-deep); }
+    .tone-sky  { --tone-bg: var(--sky-bg);  --tone-mid: var(--sky-mid);  --tone-deep: var(--sky-dark); }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
-      margin-bottom: 56px;
+      margin-bottom: 96px;
     }
 
     .card {
-      border: 1px solid var(--sky-border);
-      background: var(--white);
-      padding: 28px 24px;
-      transition: border-color 0.25s ease;
+      border: 1px solid var(--tone-mid, var(--sand-line));
+      background: var(--tone-bg, var(--white));
+      border-radius: 24px;
+      padding: 32px 26px 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .card:hover {
-      border-color: var(--sky);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(60, 74, 87, 0.08);
+    }
+
+    /* 支援メニューのカード上部の丸いアイコン */
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--tone-deep, var(--sky-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .card-icon svg {
+      width: 28px;
+      height: 28px;
     }
 
     .card-tag {
       font-size: 11px;
-      color: var(--accent-dark);
-      border: 1px solid var(--sky-border);
-      background: var(--sky-pale);
+      color: var(--tone-deep, var(--accent-dark));
+      border: 1px solid var(--tone-mid, var(--sky-border));
+      background: var(--white);
       display: inline-block;
-      padding: 2px 12px;
+      padding: 3px 14px;
       border-radius: 999px;
       margin-bottom: 12px;
+      letter-spacing: 0.08em;
     }
 
     .card h3 {
-      font-size: 16px;
+      font-family: var(--font-serif);
+      font-size: 17px;
       font-weight: 500;
       margin-bottom: 10px;
       color: var(--text-main);
+    }
+
+    /* ご利用の流れ：大きめのステップ番号 */
+    .step-num {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 40px;
+      line-height: 1;
+      color: var(--tone-deep, var(--sky-deep));
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
     }
 
     .card p {
@@ -372,8 +500,8 @@
     .care-list {
       list-style: none;
       margin: 18px 0 0;
-      padding: 14px 0 0;
-      border-top: 1px dashed var(--sky-border);
+      padding: 16px 0 0;
+      border-top: 1px solid var(--tone-mid, var(--sky-border));
       display: grid;
       gap: 8px;
     }
@@ -384,21 +512,22 @@
       align-items: center;
       gap: 10px;
       text-align: left;
-      padding: 10px 14px;
-      border: 1px solid var(--sky-border);
-      background: var(--sky-pale);
+      padding: 11px 16px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: var(--white);
       color: var(--text-main);
       font-family: var(--font-sans);
       font-size: 13px;
       line-height: 1.6;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .care-item-btn:hover,
     .care-item-btn:focus-visible {
-      border-color: var(--sky);
-      background: var(--white);
+      border-color: var(--tone-mid, var(--sky));
+      transform: translateX(2px);
     }
 
     .care-item-btn .care-num {
@@ -406,9 +535,9 @@
       width: 22px;
       height: 22px;
       border-radius: 999px;
-      background: var(--white);
-      border: 1px solid var(--sky-border);
-      color: var(--accent-dark);
+      background: var(--tone-bg, var(--sky-pale));
+      border: none;
+      color: var(--tone-deep, var(--accent-dark));
       font-size: 11px;
       display: inline-flex;
       align-items: center;
@@ -424,7 +553,7 @@
     .care-item-btn::after {
       content: '›';
       margin-left: auto;
-      color: var(--accent-dark);
+      color: var(--tone-deep, var(--accent-dark));
       font-size: 16px;
     }
 
@@ -1195,10 +1324,10 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--sky-border);
-      padding: 32px 36px;
+      border-top: 1px solid var(--sand-line);
+      padding: 40px 36px;
       text-align: center;
-      background: var(--white);
+      background: var(--sand-bg);
       font-size: 12px;
       color: var(--text-muted);
     }
@@ -1246,36 +1375,51 @@
     .article-intro {
       font-size: 13.5px;
       color: var(--text-sub);
-      margin-bottom: 20px;
+      margin: -16px auto 32px;
+      max-width: 720px;
+      text-align: center;
+      line-height: 2;
     }
 
     .article-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      gap: 20px;
       align-items: start;
-      margin-bottom: 56px;
+      margin-bottom: 96px;
     }
 
     .article-list + .article-note {
-      margin-top: -36px;
+      margin-top: -72px;
     }
+
+    /* 一般のコラムは色を順番に変えて、見分けやすくする */
+    .article-list.tone-mix .article-card:nth-child(4n+1) { --tone-bg: var(--sky-bg);  --tone-mid: var(--sky-mid);  --tone-deep: var(--sky-dark); }
+    .article-list.tone-mix .article-card:nth-child(4n+2) { --tone-bg: var(--sage-bg); --tone-mid: var(--sage-mid); --tone-deep: var(--sage-deep); }
+    .article-list.tone-mix .article-card:nth-child(4n+3) { --tone-bg: var(--sand-bg); --tone-mid: var(--sand-mid); --tone-deep: var(--sand-deep); }
+    .article-list.tone-mix .article-card:nth-child(4n+4) { --tone-bg: var(--rose-bg); --tone-mid: var(--rose-mid); --tone-deep: var(--rose-deep); }
 
     .article-card {
-      border: 1px solid var(--sky-border);
-      background: var(--white);
-      transition: border-color 0.25s ease;
+      border: 1px solid transparent;
+      border-radius: 24px;
+      background: var(--tone-bg, var(--white));
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      overflow: hidden;
     }
 
-    .article-card:hover,
+    .article-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(60, 74, 87, 0.08);
+    }
+
     .article-card[open] {
-      border-color: var(--sky);
+      border-color: var(--tone-mid, var(--sky));
     }
 
     .article-card summary {
       cursor: pointer;
       list-style: none;
-      padding: 22px 24px 18px;
+      padding: 26px 26px 22px;
     }
 
     .article-card summary::-webkit-details-marker {
@@ -1283,7 +1427,9 @@
     }
 
     .article-card summary h3 {
-      font-size: 15.5px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.7;
       font-weight: 500;
       margin-bottom: 6px;
       color: var(--text-main);
@@ -1296,10 +1442,23 @@
     }
 
     .article-more {
-      display: inline-block;
-      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 14px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--tone-mid, var(--sky-border));
       font-size: 12px;
-      color: var(--accent-dark);
+      letter-spacing: 0.08em;
+      color: var(--tone-deep, var(--accent-dark));
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .article-card summary:hover .article-more {
+      background: var(--tone-deep, var(--accent-dark));
+      border-color: var(--tone-deep, var(--accent-dark));
+      color: var(--white);
     }
 
     .article-more::after {
@@ -1311,8 +1470,10 @@
     }
 
     .article-body {
-      padding: 4px 24px 22px;
-      border-top: 1px dashed var(--sky-border);
+      margin: 0 12px 12px;
+      padding: 6px 20px 20px;
+      border-radius: 18px;
+      background: var(--white);
       font-size: 13.5px;
       color: var(--text-main);
       line-height: 1.95;
@@ -1333,7 +1494,8 @@
     .article-source {
       margin-top: 16px;
       padding: 10px 14px;
-      background: var(--sky-pale);
+      border-radius: 12px;
+      background: var(--tone-bg, var(--sky-pale));
       font-size: 12px;
       color: var(--text-sub);
     }
@@ -1346,8 +1508,12 @@
     .article-note {
       font-size: 12.5px;
       color: var(--text-sub);
-      margin-bottom: 56px;
+      margin-bottom: 96px;
       line-height: 1.9;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--sand-line);
     }
 
     .article-note a {
@@ -1366,6 +1532,42 @@
       }
       main {
         padding: 28px 18px 56px;
+      }
+      .hero-box {
+        padding: 56px 18px 52px;
+        border-radius: 24px;
+        margin-bottom: 64px;
+      }
+      .hero-box::before,
+      .hero-box::after {
+        width: 72px;
+        height: 72px;
+        left: auto;
+        opacity: 0.4;
+      }
+      .hero-box::before {
+        left: 10px;
+        bottom: 10px;
+      }
+      .hero-box::after {
+        right: 10px;
+        top: 10px;
+      }
+      .section-en {
+        font-size: 24px;
+        letter-spacing: 0.14em;
+      }
+      .grid-3,
+      .article-list,
+      .intro-movie,
+      .article-note {
+        margin-bottom: 64px;
+      }
+      .article-list + .article-note {
+        margin-top: -44px;
+      }
+      .article-list {
+        grid-template-columns: 1fr;
       }
       .status-badge-bar {
         padding: 10px 18px;
@@ -1429,27 +1631,30 @@
           <p class="intro-movie-note">音が出ます。ご都合のよいときにご覧ください。</p>
         </div>
 
-        <div class="section-head">
+        <div class="section-head tone-sage">
           <span class="section-en">BENEFITS</span>
           <span class="section-jp">休職期間と向き合う支援メニュー</span>
           <div class="section-line"></div>
         </div>
 
         <div class="grid-3">
-          <div class="card">
+          <div class="card tone-sage">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22c0-9 6-15 16-16 0 10-6 16-16 16z"/><path d="M6 22l9-9"/></svg></span>
             <span class="card-tag">心身のケア</span>
             <h3>回復・休養サポート</h3>
             <p>通院や療養中のリフレッシュ、睡眠や生活リズムを整えるためのサポートを、ご自身のペースでご利用いただけます。</p>
             <ul class="care-list" id="careListRecover"></ul>
             <p class="care-list-note">記録は、お使いの端末の中だけに保存されます。会社や人事に送られることはありません。</p>
           </div>
-          <div class="card">
+          <div class="card tone-sand">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l9-7 9 7"/><path d="M7.5 11.5V22h13V11.5"/><path d="M12 22v-5.5h4V22"/></svg></span>
             <span class="card-tag">暮らしの整え直し</span>
             <h3>日常・家事の補助</h3>
             <p>体調が万全でない時期や産前産後の負担を少しでも減らせるよう、日常の暮らしを整えるためのサービスを用意しています。</p>
             <ul class="care-list" id="careListHousework"></ul>
           </div>
-          <div class="card">
+          <div class="card tone-sky">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5c0-1.7 1.3-3 3-3h12c1.7 0 3 1.3 3 3v7c0 1.7-1.3 3-3 3h-7l-4.5 4v-4H8c-1.7 0-3-1.3-3-3z"/><path d="M10 12h8"/></svg></span>
             <span class="card-tag">対話・相談</span>
             <h3>専門窓口・相談支援</h3>
             <p>今の気持ちを整理したいときや、今後の働き方・復職に向けた不安があるときに、落ち着いて話せる窓口をご案内します。</p>
@@ -1458,7 +1663,7 @@
           </div>
         </div>
 
-        <div class="section-head">
+        <div class="section-head tone-sand">
           <span class="section-en">COLUMN</span>
           <span class="section-jp">休職中の過ごし方・復職のヒント</span>
           <div class="section-line"></div>
@@ -1466,7 +1671,7 @@
 
         <p class="article-intro">厚生労働省などの公的な情報をもとに、休職中や復職を考えるときに知っておくと安心なことをまとめました。気になるものから、読めるときにどうぞ。</p>
 
-        <div class="article-list">
+        <div class="article-list tone-mix">
           <details class="article-card">
             <summary>
               <span class="card-tag">休職のはじめに</span>
@@ -1586,7 +1791,7 @@
         </div>
 
 
-        <div class="section-head">
+        <div class="section-head tone-rose">
           <span class="section-en">MATERNITY &amp; CHILDCARE</span>
           <span class="section-jp">産休・育休のコラム</span>
           <div class="section-line"></div>
@@ -1594,7 +1799,7 @@
 
         <p class="article-intro">妊娠・出産から、育児休業、職場への復帰まで。知っておくと安心な制度をまとめました。</p>
 
-        <div class="article-list">
+        <div class="article-list tone-rose">
           <details class="article-card">
             <summary>
               <span class="card-tag">妊娠中</span>
@@ -1704,7 +1909,7 @@
           </details>
         </div>
 
-        <div class="section-head">
+        <div class="section-head tone-sage">
           <span class="section-en">ILLNESS &amp; RECOVERY</span>
           <span class="section-jp">病気・けが・こころの不調で休むときのコラム</span>
           <div class="section-line"></div>
@@ -1712,7 +1917,7 @@
 
         <p class="article-intro">治療に専念するためのお金の制度や、主治医・会社との相談、復職の準備についてまとめました。</p>
 
-        <div class="article-list">
+        <div class="article-list tone-sage">
           <details class="article-card">
             <summary>
               <span class="card-tag">お金と手続き</span>
@@ -1832,18 +2037,18 @@
         </div>
 
         <div class="grid-3">
-          <div class="card">
-            <span class="card-tag">STEP 01</span>
+          <div class="card tone-sky">
+            <span class="step-num">Step 01</span>
             <h3>メニューを確認する</h3>
             <p>ご自身の体調やその日の気分に合う支援内容をお選びください。迷ったときは「よくある質問」から始められます。</p>
           </div>
-          <div class="card">
-            <span class="card-tag">STEP 02</span>
+          <div class="card tone-sage">
+            <span class="step-num">Step 02</span>
             <h3>負担の少ない方法で申し込む</h3>
             <p>お手元の引き換えコードを入力し、カタログからお好きなギフトを1つお選びください。手続きはオンラインで完結します。</p>
           </div>
-          <div class="card">
-            <span class="card-tag">STEP 03</span>
+          <div class="card tone-sand">
+            <span class="step-num">Step 03</span>
             <h3>自分のペースで活用する</h3>
             <p>周囲と比べることなく、心と暮らしが少しずつ落ち着いていくための「間合い」の時間としてご活用ください。</p>
           </div>
