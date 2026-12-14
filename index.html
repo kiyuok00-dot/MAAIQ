@@ -2712,6 +2712,29 @@
           「${escapeHtml(gift.title)}（${escapeHtml(option.title)}）」に決めますか？<br>
           1つのコードで選べるのは1回だけです。申し込んだあとは変更できません。
         </div>
+        <div class="ship-form" id="shipForm">
+          <p style="font-size: 13px; margin-bottom: 4px; color: var(--accent-dark);">お届け先を入力してください</p>
+          <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 12px;">ギフトを発送するためだけに使います。会社（人事）には伝わりません。ご家族の名前や、受け取りやすい場所（ご実家など）でも大丈夫です。</p>
+          <div class="form-row" style="margin-bottom: 0;">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="shipName">お名前</label>
+              <input type="text" id="shipName" maxlength="50" autocomplete="name" placeholder="例：山田 花子" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="shipPostal">郵便番号</label>
+              <input type="text" id="shipPostal" maxlength="8" inputmode="numeric" autocomplete="postal-code" placeholder="例：123-4567" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="shipAddress">ご住所（建物名・部屋番号まで）</label>
+            <input type="text" id="shipAddress" maxlength="200" autocomplete="street-address" placeholder="例：東京都千代田区〇〇1-2-3 〇〇マンション101" />
+          </div>
+          <div class="form-group" style="margin-bottom: 12px; max-width: 280px;">
+            <label for="shipPhone">電話番号（配達のときだけ使います）</label>
+            <input type="tel" id="shipPhone" maxlength="15" autocomplete="tel" placeholder="例：090-1234-5678" />
+          </div>
+          <p class="code-msg error" id="shipMessage" style="margin-bottom: 8px;"></p>
+        </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <button class="btn-pill primary" id="giftFinalButton" onclick="redeemSelected()">この内容で申し込む</button>
           <button class="btn-pill" onclick="selectGiftOption(modalOptionId)">選びなおす</button>
@@ -3429,7 +3452,7 @@
             <strong>お申し込みを受け付けました</strong><br>
             ${escapeHtml(lastOrder.choice_title)}
             <div class="order-no">${escapeHtml(lastOrder.order_no)}</div>
-            上の申込番号を控えておいてください。お届けについては、会社の人事担当を通じてMAAIQ運営からご案内します。
+            上の申込番号を控えておいてください。ご入力いただいたお届け先へ、MAAIQ運営からお送りします。
           </div>
           <div class="code-form"><button class="btn-pill" onclick="resetCodeEntry()">別のコードを入力する</button></div>`;
         return;
@@ -3505,10 +3528,36 @@
       renderAll();
     }
 
+    // ---- お届け先（氏名・住所などは console やログに出さない）----
+    function toHalfDigits(str) {
+      return String(str || '').normalize('NFKC').replace(/[^0-9]/g, '');
+    }
+
+    function showShipMessage(text) {
+      const el = document.getElementById('shipMessage');
+      if (el) el.textContent = text;
+    }
+
+    function readShippingForm() {
+      const val = id => (document.getElementById(id) || {}).value || '';
+      const name = val('shipName').trim();
+      const postal = toHalfDigits(val('shipPostal'));
+      const address = val('shipAddress').trim();
+      const phone = toHalfDigits(val('shipPhone'));
+      if (!name) { showShipMessage('お名前を入力してください。'); return null; }
+      if (postal.length !== 7) { showShipMessage('郵便番号は7けたの数字で入力してください。'); return null; }
+      if (!address) { showShipMessage('ご住所を入力してください。'); return null; }
+      if (phone.length < 10 || phone.length > 11) { showShipMessage('電話番号は10〜11けたの数字で入力してください。'); return null; }
+      showShipMessage('');
+      return { name, postal, address, phone };
+    }
+
     async function redeemSelected() {
       const gift = gifts.find(g => g.id === modalGiftId);
       const option = gift && gift.options.find(o => o.id === modalOptionId);
       if (!currentCode || !gift || !option) return;
+      const ship = readShippingForm();
+      if (!ship) return;
       const finalBtn = document.getElementById('giftFinalButton');
       if (finalBtn) finalBtn.disabled = true;
       const choiceTitle = `${gift.title}（${option.title}）`;
@@ -3516,9 +3565,16 @@
 
       if (isSupabaseConnected && supabaseClient) {
         const { data, error } = await supabaseClient.rpc('maaiq_redeem_code', {
-          p_code: currentCode, p_gift_id: gift.id, p_option_id: option.id, p_choice_title: choiceTitle
+          p_code: currentCode, p_gift_id: gift.id, p_option_id: option.id, p_choice_title: choiceTitle,
+          p_ship_name: ship.name, p_ship_postal: ship.postal, p_ship_address: ship.address, p_ship_phone: ship.phone
         });
-        if (!error) orderNo = data;
+        if (error) {
+          // 入力の形がサーバー側で通らなかったときは、もう一度入力してもらう
+          showShipMessage('お届け先をもう一度ご確認ください。うまくいかないときは、少し時間をおいてお試しください。');
+          if (finalBtn) finalBtn.disabled = false;
+          return;
+        }
+        orderNo = data;
       } else {
         // お試し中：申し込みの流れだけを確認できる（どこにも保存しない）
         if (currentCode === DEMO_CODE) orderNo = generateOrderNo();

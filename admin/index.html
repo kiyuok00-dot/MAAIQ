@@ -113,7 +113,7 @@
         <!-- 申込・キー一覧 -->
         <div class="panel-box" id="codeListPanel">
           <h3>申込・キー一覧</h3>
-          <p class="panel-note">選ばれたギフトと申込番号を見て、ギフトを手配してください。まちがって送ったキーや、なくしたキーは「止める」で使えなくできます（使用済みのキーは止められません）。</p>
+          <p class="panel-note">選ばれたギフトとお届け先を見て、ギフトを手配してください。お届け先は運営だけが見られます（人事には見えません）。外に持ち出さず、発送に使う分だけコピーしてください。まちがって送ったキーや、なくしたキーは「止める」で使えなくできます（使用済みのキーは止められません）。</p>
           <div class="toolbar">
             <select id="filterCompany" aria-label="会社でしぼりこむ"></select>
             <select id="filterStatus" aria-label="状態でしぼりこむ">
@@ -129,8 +129,8 @@
           </div>
           <p id="codeSummary" style="font-size: 13px; margin-bottom: 10px;"></p>
           <div style="overflow-x: auto;">
-            <table style="min-width: 1180px;">
-              <thead><tr><th>ギフト交換キー</th><th>照合番号</th><th>会社</th><th>発行日</th><th>有効期限</th><th>状態</th><th>選ばれたギフト</th><th>申込番号</th><th>申込日</th><th>操作</th></tr></thead>
+            <table style="min-width: 1400px;">
+              <thead><tr><th>ギフト交換キー</th><th>照合番号</th><th>会社</th><th>発行日</th><th>有効期限</th><th>状態</th><th>選ばれたギフト</th><th>申込番号</th><th>申込日</th><th>お届け先</th><th>操作</th></tr></thead>
               <tbody id="adminCodeTableBody"></tbody>
             </table>
           </div>
@@ -332,9 +332,10 @@
             <td>${escapeHtml(r.choice_title || '')}</td>
             <td class="nowrap">${escapeHtml(r.order_no || '')}</td>
             <td class="nowrap">${escapeHtml(formatDate(r.used_at))}</td>
+            <td style="min-width: 220px; font-size: 12.5px;">${r.ship_name ? `${escapeHtml(r.ship_name)}<br>〒${escapeHtml(r.ship_postal)} ${escapeHtml(r.ship_address)}<br>${escapeHtml(r.ship_phone)}` : ''}</td>
             <td>${r.status === 'unused' ? `<button class="btn-pill small" type="button" data-revoke="${escapeHtml(r.code)}">止める</button>` : ''}</td>
           </tr>`).join('')
-          : '<tr><td colspan="10" style="color: var(--text-muted);">該当するキーはありません。</td></tr>';
+          : '<tr><td colspan="11" style="color: var(--text-muted);">該当するキーはありません。</td></tr>';
       }
 
       async function revoke(code) {
@@ -357,10 +358,11 @@
 
       function copyList() {
         const labels = { unused: '未使用', used: '使用済み', expired: '期限切れ', revoked: '停止' };
-        const head = ['ギフト交換キー', '照合番号', '会社', '発行日', '有効期限', '状態', '選ばれたギフト', '申込番号', '申込日'];
+        const head = ['ギフト交換キー', '照合番号', '会社', '発行日', '有効期限', '状態', '選ばれたギフト', '申込番号', '申込日', 'お名前', '郵便番号', 'ご住所', '電話番号'];
         const clean = v => String(v ?? '').replace(/[\t\r\n]+/g, ' ');
         const lines = filteredCodes().map(r => [r.code, r.ref_no, r.company_name, formatDate(r.created_at), formatDate(r.expires_at),
-          labels[r.status] || '', r.choice_title, r.order_no, formatDate(r.used_at)].map(clean).join('\t'));
+          labels[r.status] || '', r.choice_title, r.order_no, formatDate(r.used_at),
+          r.ship_name, r.ship_postal, r.ship_address, r.ship_phone].map(clean).join('\t'));
         copyText([head.join('\t'), ...lines].join('\n'));
       }
 
