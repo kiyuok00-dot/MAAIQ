@@ -10,7 +10,7 @@
 | hw-delivery.jpg | [Cooked food on tray](https://unsplash.com/photos/sosOqjx31Go) | Ella Olsson |
 | hw-grocery.jpg | [Apples and bananas in brown cardboard box](https://unsplash.com/photos/8RaUEd8zD-U) | Maria Lin Kim |
 | hw-baby.jpg | [Baby clothes hanging on a rack](https://unsplash.com/photos/5juo633uIEc) | jackson kondili |
-| hw-sweater.jpg | [A stack of folded towels sitting on top of a table](https://unsplash.com/photos/r0bEch5bMCs) | Meg MacDonald |
+| hw-laundry.jpg | [Stack of clean white towels on a surface](https://unsplash.com/photos/qPNgpYUCW0c) | Mads Leif Hansen |
 
 ## 回復・休養サポートのタイル
 lavender.jpg・mimosa.jpg は、持ち主からもらった参考資料の画像です。
