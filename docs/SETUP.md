@@ -30,11 +30,16 @@
    1. Supabase ダッシュボード → SQL Editor を開く
    2. まだなら、社員・ギフト用のテーブル（Claude のプロジェクトファイル `maaiq-portal/supabase_schema.sql`）を貼り付けて Run
    3. `supabase/supabase_faq.sql`（Q&A 用）を貼り付けて Run
-   4. Project Settings → API の「anon public」キーをコピーし、`index.html` の
+   4. `supabase/supabase_gift_options.sql`（ギフトの6つの選択肢・リンク・動画・写真の保存場所）を貼り付けて Run
+   5. Project Settings → API の「anon public」キーをコピーし、`index.html` の
       `const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';` の部分に貼り付ける
       （anon キーは公開して良いキーです。`service_role` キーは絶対に貼らないでください）
 4. **Q&A の中身を自社用に書き換える**
    初期の Q&A はサンプルです。人事管理ページで、自社の規程・問い合わせ先に合わせて編集してください。
+5. **ギフトの写真・選択肢を整える（MAAIQ 運営）**
+   ページ下の「MAAIQ運営」を開き、ギフトごとに写真・説明・リンク・動画と、6つの選択肢を編集して「変更を保存する」。
+   - Supabase 未設定：そのブラウザに保存されます（再読み込みしても消えません。ほかの人には見えません）
+   - Supabase 設定済み：写真は Supabase Storage、内容はデータベースに保存され、全員に同じ内容が表示されます
 
 ## 注意（本番運用の前に）
 - いまはログイン機能がないため、ページを開ける人なら誰でも Q&A を編集できます。

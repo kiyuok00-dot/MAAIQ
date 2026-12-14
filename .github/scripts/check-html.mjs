@@ -12,7 +12,7 @@ const errors = [];
 if (!/^\s*<!DOCTYPE html>/i.test(html)) errors.push("<!DOCTYPE html> がありません");
 if (!/<html[^>]*lang="ja"/.test(html)) errors.push('<html lang="ja"> がありません');
 
-const requiredIds = ["page-top", "page-gift", "page-chat", "page-hr", "faqSearchInput", "faqResults", "faqCrisisBox", "faqAdminPanel"];
+const requiredIds = ["page-top", "page-gift", "page-chat", "page-hr", "faqSearchInput", "faqResults", "faqCrisisBox", "faqAdminPanel", "page-admin", "giftEditorPanel", "giftModal"];
 for (const id of requiredIds) {
   if (!html.includes(`id="${id}"`)) errors.push(`必須要素 id="${id}" が見つかりません`);
 }
