@@ -397,6 +397,247 @@
       margin: 14px 0 16px;
     }
 
+    /* Exchange code */
+    .code-box {
+      max-width: 760px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .code-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .code-form input {
+      border: 1px solid var(--sky-border);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: min(100%, 320px);
+      text-align: center;
+      outline: none;
+    }
+
+    .code-form input:focus {
+      border-color: var(--sky);
+    }
+
+    .code-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .code-msg.error {
+      color: var(--danger);
+    }
+
+    .code-ok {
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .code-ok strong {
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    .order-no {
+      font-family: var(--font-en);
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: var(--accent-dark);
+      margin: 6px 0 10px;
+    }
+
+    .confirm-box {
+      border: 1px solid var(--sky);
+      background: var(--sky-pale);
+      padding: 18px 20px;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .status-used {
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    /* Gift options modal */
+    .gift-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .gift-links a {
+      color: var(--accent-dark);
+    }
+
+    .gift-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(60, 74, 87, 0.45);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px;
+      overflow-y: auto;
+      z-index: 200;
+    }
+
+    .gift-modal.open {
+      display: flex;
+    }
+
+    .gift-modal-box {
+      background: var(--white);
+      border: 1px solid var(--sky-border);
+      width: 100%;
+      max-width: 980px;
+      padding: 28px;
+    }
+
+    .gift-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .gift-modal-close {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .opt-card {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+    }
+
+    .opt-card.selected {
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 2px var(--sky);
+    }
+
+    .opt-thumb {
+      height: 150px;
+      background: linear-gradient(135deg, #EBF4FC 0%, #F8FBFF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sky);
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .opt-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .opt-body {
+      padding: 14px 16px 16px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .opt-body h4 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .video-box {
+      position: relative;
+      padding-top: 56.25%;
+      margin-top: 10px;
+      background: #000;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Gift editor (HR) */
+    .gift-editor-block {
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .gift-editor-block h4 {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .img-edit {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .img-edit .img-preview {
+      width: 120px;
+      height: 80px;
+      border: 1px solid var(--sky-border);
+      background: var(--sky-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-sub);
+      overflow: hidden;
+      flex: none;
+    }
+
+    .img-edit .img-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     /* Form Controls */
     .panel-box {
       border: 1px solid var(--sky-border);
@@ -684,13 +925,11 @@
 
     <!-- Active Employee & Sync Bar -->
     <div class="status-badge-bar">
-      <div class="emp-switcher">
-        <span>ご利用中の社員ID：</span>
-        <select id="activeEmployeeSelect" onchange="handleEmployeeChange()"></select>
+      <div>
         <span id="dbStatusText" style="color: var(--accent-dark);">● 接続確認中...</span>
       </div>
       <div>
-        保有ポイント：<span class="point-pill" id="headerPointBalance">0 pt</span>
+        引き換えコード：<span class="point-pill" id="codeStatusText">未入力</span>
       </div>
     </div>
 
@@ -750,7 +989,7 @@
           <div class="card">
             <span class="card-tag">STEP 02</span>
             <h3>負担の少ない方法で申し込む</h3>
-            <p>休職中でも無理のない形で手続きできるよう、付与されたポイントを使ってオンラインで完結する導線を整えています。</p>
+            <p>お手元の引き換えコードを入力し、カタログからお好きなギフトを1つお選びください。手続きはオンラインで完結します。</p>
           </div>
           <div class="card">
             <span class="card-tag">STEP 03</span>
@@ -764,66 +1003,13 @@
       <section id="page-gift" class="page-view">
         <div class="section-head">
           <span class="section-en">GIFT CATALOG</span>
-          <span class="section-jp">心と暮らしに寄り添うギフト交換</span>
+          <span class="section-jp">心と暮らしに寄り添うカタログギフト</span>
           <div class="section-line"></div>
         </div>
+
+        <div class="panel-box code-box" id="codeEntryPanel"></div>
 
         <div class="gift-grid" id="giftCatalogGrid"></div>
-
-        <!-- Add Gift Form -->
-        <div class="panel-box">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 14px; color: var(--accent-dark);">＋ 新しいギフトアイテムを追加（カタログ登録）</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>カテゴリー</label>
-              <select id="newGiftCategory">
-                <option value="心身のケア">心身のケア</option>
-                <option value="暮らしの整え直し">暮らしの整え直し</option>
-                <option value="産休・育休サポート">産休・育休サポート</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>ギフト名</label>
-              <input type="text" id="newGiftTitle" placeholder="例：国産有機ルイボスティー詰め合わせ" />
-            </div>
-            <div class="form-group">
-              <label>必要ポイント (pt)</label>
-              <input type="number" id="newGiftPoints" placeholder="3000" min="100" step="100" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>説明文</label>
-              <input type="text" id="newGiftDesc" placeholder="ギフトの特徴やおすすめの利用シーン" />
-            </div>
-            <div class="form-group">
-              <label>写真ファイル（任意）</label>
-              <input type="file" id="newGiftImageFile" accept="image/*" />
-            </div>
-          </div>
-          <button class="btn-pill primary" onclick="addNewGift()">カタログに追加して保存</button>
-        </div>
-
-        <!-- Transaction History -->
-        <div class="section-head" style="margin-top: 48px;">
-          <span class="section-en">HISTORY</span>
-          <span class="section-jp">ポイント付与・ギフト交換履歴</span>
-          <div class="section-line"></div>
-        </div>
-        <div style="overflow-x: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>日時</th>
-                <th>社員ID</th>
-                <th>種別</th>
-                <th>内容</th>
-                <th>ポイント</th>
-              </tr>
-            </thead>
-            <tbody id="transactionTableBody"></tbody>
-          </table>
-        </div>
       </section>
 
       <!-- ==================== 3. CHAT PAGE ==================== -->
@@ -836,7 +1022,7 @@
 
         <div class="faq-container">
           <div class="faq-search">
-            <input type="text" id="faqSearchInput" placeholder="知りたいことを入力してください（例：傷病手当金、復職、ポイント）" oninput="renderFaqs()" onkeydown="if(event.key==='Enter') renderFaqs()" />
+            <input type="text" id="faqSearchInput" placeholder="知りたいことを入力してください（例：傷病手当金、復職、ギフト）" oninput="renderFaqs()" onkeydown="if(event.key==='Enter') renderFaqs()" />
             <button class="btn-pill primary" style="padding: 10px 24px;" onclick="renderFaqs()">さがす</button>
           </div>
           <div class="faq-cats" id="faqCategoryChips"></div>
@@ -855,53 +1041,28 @@
       <section id="page-hr" class="page-view">
         <div class="section-head">
           <span class="section-en">HR MANAGEMENT</span>
-          <span class="section-jp">人事担当者向け：ポイント付与・月次利用状況・よくある質問の管理</span>
+          <span class="section-jp">人事担当者向け：引き換えコードの利用状況・よくある質問の管理</span>
           <div class="section-line"></div>
         </div>
 
-        <!-- Grant Points Box -->
+        <!-- Code usage (HR) -->
         <div class="panel-box">
-          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 14px; color: var(--accent-dark);">ポイント付与・新規従業員登録</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>社員ID</label>
-              <input type="text" id="hrEmpId" placeholder="例：EMP-003" />
-            </div>
-            <div class="form-group">
-              <label>氏名</label>
-              <input type="text" id="hrEmpName" placeholder="例：鈴木 美咲" />
-            </div>
-            <div class="form-group">
-              <label>区分</label>
-              <select id="hrLeaveType">
-                <option value="産休・育休">産休・育休</option>
-                <option value="治療・体調回復">治療・体調回復</option>
-                <option value="介護休業">介護休業</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>付与ポイント (pt)</label>
-              <input type="number" id="hrGrantPts" value="5000" min="500" step="500" />
-            </div>
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">引き換えコードの利用状況</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">配布したコードが使われたかどうかを確認できます。従業員のプライバシーを守るため、どのギフトを選んだかは人事には表示されません。</p>
+          <p style="font-size: 13px; margin-bottom: 12px;" id="hrCodeSummary"></p>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>コード</th>
+                  <th>配布メモ</th>
+                  <th>状態</th>
+                  <th>申込日</th>
+                </tr>
+              </thead>
+              <tbody id="hrCodeTableBody"></tbody>
+            </table>
           </div>
-          <button class="btn-pill primary" onclick="hrGrantPoints()">ポイントを付与する</button>
-        </div>
-
-        <!-- Employee List -->
-        <div style="overflow-x: auto; margin-bottom: 36px;">
-          <table>
-            <thead>
-              <tr>
-                <th>社員ID</th>
-                <th>氏名</th>
-                <th>休職区分</th>
-                <th>累計付与</th>
-                <th>現在残高</th>
-                <th>月次請求目安（1pt=1円）</th>
-              </tr>
-            </thead>
-            <tbody id="hrEmployeeTableBody"></tbody>
-          </table>
         </div>
 
         <!-- FAQ Admin -->
@@ -950,6 +1111,94 @@
           <button class="btn-pill" onclick="saveHrContact()">問い合わせ先を保存する</button>
         </div>
       </section>
+      <!-- ==================== 5. MAAIQ 運営管理 ==================== -->
+      <section id="page-admin" class="page-view">
+        <div class="section-head">
+          <span class="section-en">MAAIQ ADMIN</span>
+          <span class="section-jp">MAAIQ運営管理：ギフトカタログの編集</span>
+          <div class="section-line"></div>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 20px; text-align: center;">MAAIQ運営チーム向けのページです。ここで変更したギフトの写真・説明・リンク・動画が、ギフト交換ページに反映されます。</p>
+
+        <!-- Code issuing (MAAIQ admin) -->
+        <div class="panel-box" id="codeAdminPanel">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">引き換えコードの発行</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">1つのコードで、カタログからギフトを1つだけ選べます。配布メモには会社名や配布時期などを書いてください（従業員の氏名や病名は書かないでください）。</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>発行する数</label>
+              <input type="number" id="codeIssueCount" value="5" min="1" max="100" />
+            </div>
+            <div class="form-group" style="flex: 2;">
+              <label>配布メモ</label>
+              <input type="text" id="codeIssueMemo" placeholder="例：〇〇株式会社 2026年12月分" />
+            </div>
+          </div>
+          <button class="btn-pill primary" onclick="issueCodes()">コードを発行する</button>
+          <button class="btn-pill" onclick="copyUnusedCodes()">未使用のコードをコピー</button>
+
+          <h3 style="font-size: 14px; font-weight: 500; margin: 26px 0 10px; color: var(--accent-dark);">申込一覧</h3>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>コード</th>
+                  <th>配布メモ</th>
+                  <th>状態</th>
+                  <th>選ばれたギフト</th>
+                  <th>申込番号</th>
+                  <th>申込日</th>
+                </tr>
+              </thead>
+              <tbody id="adminCodeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Gift Editor -->
+        <div class="panel-box" id="giftEditorPanel">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">ギフトの編集（写真・リンク・動画・6つの選択肢）</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">写真を選ぶと自動で小さくしてから保存します。リンクと動画には https:// から始まるURLを入れてください（動画は YouTube / Vimeo なら画面の中で再生できます）。</p>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>編集するギフト</label>
+            <select id="giftEditSelect" onchange="renderGiftEditor()"></select>
+          </div>
+          <div id="giftEditorFields"></div>
+          <button class="btn-pill primary" onclick="saveGiftEdits()">変更を保存する</button>
+          <button class="btn-pill" onclick="deleteGift()">このギフトを削除する</button>
+        </div>
+
+        <!-- Add Gift Form -->
+        <div class="panel-box">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 14px; color: var(--accent-dark);">＋ 新しいギフトを追加</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>カテゴリー</label>
+              <select id="newGiftCategory">
+                <option value="心身のケア">心身のケア</option>
+                <option value="暮らしの整え直し">暮らしの整え直し</option>
+                <option value="産休・育休サポート">産休・育休サポート</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ギフト名</label>
+              <input type="text" id="newGiftTitle" placeholder="例：国産有機ルイボスティー詰め合わせ" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>説明文</label>
+              <input type="text" id="newGiftDesc" placeholder="ギフトの特徴やおすすめの利用シーン" />
+            </div>
+            <div class="form-group">
+              <label>写真ファイル（任意）</label>
+              <input type="file" id="newGiftImageFile" accept="image/*" />
+            </div>
+          </div>
+          <button class="btn-pill primary" onclick="addNewGift()">カタログに追加する</button>
+        </div>
+
+      </section>
     </main>
 
     <footer>
@@ -958,9 +1207,33 @@
         <a onclick="navigateTo('gift')">ギフト交換</a>
         <a onclick="navigateTo('chat')">よくある質問</a>
         <a onclick="navigateTo('hr')">人事管理</a>
+        <a onclick="navigateTo('admin')">MAAIQ運営</a>
       </div>
       <div>MAAIQ（マアイク）— 「間合い」×I ×Quality of life｜個人情報保護方針・秘密厳守</div>
     </footer>
+  </div>
+
+  <!-- ギフトの選択肢（6つの中から選ぶ） -->
+  <div class="gift-modal" id="giftModal" onclick="if(event.target === this) closeGiftModal()">
+    <div class="gift-modal-box" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+      <div class="gift-modal-head">
+        <div>
+          <span class="card-tag" id="giftModalCategory"></span>
+          <h3 id="giftModalTitle" style="font-size: 18px; font-weight: 500; margin: 6px 0;"></h3>
+          <p id="giftModalDesc" style="font-size: 13px; color: var(--text-sub);"></p>
+          <div class="gift-links" id="giftModalLinks"></div>
+        </div>
+        <button class="gift-modal-close" onclick="closeGiftModal()" aria-label="閉じる">×</button>
+      </div>
+      <div id="giftModalVideo"></div>
+      <p style="font-size: 13px; margin: 16px 0 10px;">お好きなものを1つ選んでください。</p>
+      <div class="opt-grid" id="giftOptionGrid"></div>
+      <div id="giftConfirmArea"></div>
+      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;" id="giftModalActions">
+        <button class="btn-pill primary" id="giftRedeemButton" onclick="confirmRedeem()">このギフトに決める</button>
+        <span style="font-size: 12.5px; color: var(--text-sub);" id="giftModalHint"></span>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -979,22 +1252,12 @@
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     }
 
-    // 初期フォールバックデータ
-    let employees = [
-      { emp_id: 'EMP-001', name: '山田 花子', leave_type: '産休・育休', balance_pt: 15000, granted_total_pt: 15000 },
-      { emp_id: 'EMP-002', name: '佐藤 健太', leave_type: '治療・体調回復', balance_pt: 10000, granted_total_pt: 10000 }
-    ];
-
+    // 初期データ（ギフトカタログ）
     let gifts = [
       { id: 'gift-1', category: '心身のケア', title: '国産ハーブティー＆マヌカハニーセット', description: '体調や気分に合わせて選べる、カフェインレスの有機ハーブティーとマヌカハニーの詰め合わせ。', points: 3500, image_url: '' },
       { id: 'gift-2', category: '暮らしの整え直し', title: '無添加スープ・お粥のやさしい食卓便（6食）', description: '温めるだけで食べられる、素材本来の味わいを大切にした栄養バランスのよいレトルトセット。', points: 5000, image_url: '' },
       { id: 'gift-3', category: '心身のケア', title: 'オーガニックコットン アイピロー＆入浴剤', description: '深い休息と睡眠リズムの整え直しをサポートする、ラベンダー香る温熱アイピロー。', points: 4000, image_url: '' },
       { id: 'gift-4', category: '暮らしの整え直し', title: '家事代行・ハウスクリーニング体験チケット', description: '水回りやお部屋の掃除をプロに任せて、安心して休養に専念できる2時間チケット。', points: 10000, image_url: '' }
-    ];
-
-    let transactions = [
-      { created_at: new Date().toLocaleString('ja-JP'), emp_id: 'EMP-001', tx_type: 'grant', title: '休職サポート初回ポイント付与', points: 15000 },
-      { created_at: new Date().toLocaleString('ja-JP'), emp_id: 'EMP-002', tx_type: 'grant', title: '休職サポート初回ポイント付与', points: 10000 }
     ];
 
     // よくある質問（人事が編集。以下は初期サンプルです。自社の規程に合わせて書き換えてください）
@@ -1007,13 +1270,16 @@
       { id: 'faq-4', category: 'お金・給付', question: '休職中の社会保険料や住民税はどうなりますか？', answer: '休職中も社会保険料（健康保険・厚生年金）や住民税の支払いは続きます。給与から差し引けない期間の支払い方法（会社への振込など）は会社によって異なりますので、人事の問い合わせ先にご確認ください。産休・育休中は、申し出により社会保険料が免除されます。', keywords: '社会保険料、住民税、税金、保険料、支払い、免除', sort_order: 4 },
       { id: 'faq-5', category: '産休・育休', question: '産休・育休中にもらえるお金はありますか？', answer: '産休中は健康保険の「出産手当金」（給与のおよそ3分の2）、育休中は雇用保険の「育児休業給付金」（休業開始から180日目まではおよそ67%、それ以降はおよそ50%）があります。条件や申請の流れは人事部がご案内します。', keywords: '出産手当金、育児休業給付金、給付金、産休、育休、お金', sort_order: 5 },
       { id: 'faq-6', category: '復職', question: '復職するときはどんな流れになりますか？', answer: '主治医に「復職可能」と判断してもらったあと、診断書を提出し、人事・上司・産業医との面談を経て復職日を決めるのが一般的な流れです。短時間勤務から始める「慣らし勤務」ができる場合もあります。焦らず、ご自身のペースで相談してください。', keywords: '復職、復帰、職場復帰、面談、産業医、慣らし勤務、時短', sort_order: 6 },
-      { id: 'faq-7', category: 'MAAIQの使い方', question: 'ポイントはどうやって使いますか？', answer: '「ギフト交換」ページで、ご自身の社員IDを選び、気になるギフトの「交換する」ボタンを押すと、残っているポイントで交換できます。ポイントは人事部から付与されます。', keywords: 'ポイント、ギフト、交換、使い方、残高', sort_order: 7 },
+      { id: 'faq-7', category: 'MAAIQの使い方', question: 'ギフトはどうやって選びますか？', answer: '「ギフト交換」ページで、お手元のカードに書かれた引き換えコードを入力してください。カタログの中からお好きなギフトを1つ選んで申し込めます。1つのコードで選べるのは1回だけです。コードが見つからないときは、人事の問い合わせ先にご連絡ください。', keywords: 'ギフト、引き換えコード、コード、カタログ、選び方、使い方、交換', sort_order: 7 },
       { id: 'faq-8', category: 'MAAIQの使い方', question: 'このページで検索した内容は会社に伝わりますか？', answer: 'このページで入力した言葉は保存されず、会社や人事に送られることもありません。安心してお使いください。', keywords: '秘密、プライバシー、個人情報、検索、会社に伝わる', sort_order: 8 }
     ];
 
     let hrContact = '人事部 休職サポート担当\n（問い合わせ先は「人事管理」ページで設定できます）';
 
-    let activeEmpId = 'EMP-001';
+    // 引き換えコード（Supabase 未設定時はブラウザ内に保存。設定時はデータベース側で照合する）
+    let codes = [];
+    let currentCode = null;      // 入力済みで未使用のコード
+    let lastOrder = null;        // 直前の申込結果
 
     // =========================================================
     // 2. データ同期（Supabase優先 / 未設定時は自動ローカル保存）
@@ -1022,35 +1288,21 @@
       const statusEl = document.getElementById('dbStatusText');
       if (supabaseClient) {
         try {
-          const [empRes, giftRes, txRes, faqRes, settingRes] = await Promise.all([
-            supabaseClient.from('maaiq_employees').select('*').order('emp_id'),
+          const [giftRes, faqRes, settingRes] = await Promise.all([
             supabaseClient.from('maaiq_gifts').select('*').order('created_at', { ascending: true }),
-            supabaseClient.from('maaiq_transactions').select('*').order('id', { ascending: false }).limit(30),
             supabaseClient.from('maaiq_faqs').select('*').order('sort_order', { ascending: true }),
             supabaseClient.from('maaiq_settings').select('*').eq('key', 'hr_contact')
           ]);
 
-          if (!empRes.error && empRes.data && empRes.data.length > 0) {
-            employees = empRes.data;
+          if (!giftRes.error && giftRes.data) {
             isSupabaseConnected = true;
-          }
-          if (!giftRes.error && giftRes.data && giftRes.data.length > 0) {
-            gifts = giftRes.data;
+            if (giftRes.data.length > 0) gifts = giftRes.data;
           }
           if (!faqRes.error && faqRes.data && faqRes.data.length > 0) {
             faqs = faqRes.data;
           }
           if (!settingRes.error && settingRes.data && settingRes.data.length > 0) {
             hrContact = settingRes.data[0].value;
-          }
-          if (!txRes.error && txRes.data) {
-            transactions = txRes.data.map(t => ({
-              created_at: new Date(t.created_at).toLocaleString('ja-JP'),
-              emp_id: t.emp_id,
-              tx_type: t.tx_type,
-              title: t.title,
-              points: t.points
-            }));
           }
         } catch (e) {
           console.warn('Supabase fallback:', e);
@@ -1060,24 +1312,69 @@
       if (isSupabaseConnected) {
         statusEl.textContent = '● Supabase DB 同期中';
       } else {
-        const saved = localStorage.getItem('maaiq_portal_state_v1');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          employees = parsed.employees || employees;
+        const parsed = await loadLocalState();
+        if (parsed) {
           gifts = parsed.gifts || gifts;
-          transactions = parsed.transactions || transactions;
+          codes = parsed.codes || codes;
           faqs = parsed.faqs || faqs;
           hrContact = parsed.hrContact || hrContact;
         }
         statusEl.textContent = '● スタンドアロン稼働中（ANON_KEY設定でDB永続化）';
       }
 
+      gifts.forEach(ensureGiftOptions);
+      if (isSupabaseConnected) await refreshCodeLists();
       renderAll();
     }
 
-    function saveLocalFallback() {
-      if (!isSupabaseConnected) {
-        localStorage.setItem('maaiq_portal_state_v1', JSON.stringify({ employees, gifts, transactions, faqs, hrContact }));
+    // ブラウザ内の保存（Supabase 未設定時）。写真も入るので容量の大きい IndexedDB を使う
+    const LOCAL_KEY = 'maaiq_portal_state_v1';
+
+    function openLocalDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('maaiq', 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('kv');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadLocalState() {
+      try {
+        const db = await openLocalDb();
+        const value = await new Promise((resolve, reject) => {
+          const req = db.transaction('kv', 'readonly').objectStore('kv').get(LOCAL_KEY);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (value) return value;
+      } catch (e) { /* IndexedDB が使えない環境では下の localStorage を使う */ }
+      try {
+        const old = localStorage.getItem(LOCAL_KEY);
+        return old ? JSON.parse(old) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function saveLocalFallback() {
+      if (isSupabaseConnected) return;
+      const state = JSON.parse(JSON.stringify({ gifts, codes, faqs, hrContact }));
+      try {
+        const db = await openLocalDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(state, LOCAL_KEY);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        try { localStorage.removeItem(LOCAL_KEY); } catch (e) { /* 古い保存は無くても良い */ }
+      } catch (e) {
+        try {
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+        } catch (e2) {
+          showToast('保存できませんでした。写真の枚数を減らすか、Supabase を設定してください。');
+        }
       }
     }
 
@@ -1085,7 +1382,7 @@
     // 3. ページ切り替え（全4ページ連動）
     // =========================================================
     function navigateTo(pageId) {
-      const validPages = ['top', 'gift', 'chat', 'hr'];
+      const validPages = ['top', 'gift', 'chat', 'hr', 'admin'];
       const target = validPages.includes(pageId) ? pageId : 'top';
 
       document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
@@ -1105,144 +1402,72 @@
     });
 
     // =========================================================
-    // 4. 画面描画・ポイント連動
+    // 4. 画面描画
     // =========================================================
     function renderAll() {
       renderFaqs();
       renderFaqAdmin();
+      renderGiftEditor();
 
-      const select = document.getElementById('activeEmployeeSelect');
-      select.innerHTML = employees.map(e =>
-        `<option value="${e.emp_id}" ${e.emp_id === activeEmpId ? 'selected' : ''}>${e.emp_id}（${e.name}）</option>`
-      ).join('');
-
-      const currentEmp = employees.find(e => e.emp_id === activeEmpId) || employees[0];
-      if (currentEmp) {
-        activeEmpId = currentEmp.emp_id;
-        document.getElementById('headerPointBalance').textContent = `${currentEmp.balance_pt.toLocaleString()} pt`;
-      }
+      renderCodeArea();
+      renderCodeTables();
 
       // Gift Catalog
       const giftGrid = document.getElementById('giftCatalogGrid');
       giftGrid.innerHTML = gifts.map(g => `
         <div class="gift-card">
           <div class="gift-thumb">
-            ${g.image_url ? `<img src="${g.image_url}" alt="${g.title}">` : `<span>MAAIQ GIFT</span>`}
+            ${safeImage(g.image_url) ? `<img src="${escapeHtml(safeImage(g.image_url))}" alt="${escapeHtml(g.title)}">` : `<span>MAAIQ GIFT</span>`}
           </div>
           <div class="gift-body">
             <div>
-              <span class="card-tag">${g.category}</span>
-              <h3 style="font-size:15px; font-weight:500; margin-bottom:8px;">${g.title}</h3>
-              <p style="font-size:13px; color:var(--text-sub);">${g.description}</p>
+              <span class="card-tag">${escapeHtml(g.category)}</span>
+              <h3 style="font-size:15px; font-weight:500; margin-bottom:8px;">${escapeHtml(g.title)}</h3>
+              <p style="font-size:13px; color:var(--text-sub);">${escapeHtml(g.description)}</p>
+              ${giftLinksHtml(g)}
             </div>
             <div>
-              <div class="gift-pts">${Number(g.points).toLocaleString()} pt</div>
-              <button class="btn-pill" style="width:100%;" onclick="redeemGift('${g.id}')">このギフトと交換する</button>
+              <button class="btn-pill" style="width:100%;" onclick="openGiftModal('${escapeHtml(g.id)}')">${(g.options || []).length}つの中から選ぶ</button>
             </div>
           </div>
         </div>
       `).join('');
 
-      // Transactions
-      const txBody = document.getElementById('transactionTableBody');
-      txBody.innerHTML = transactions.map(t => `
-        <tr>
-          <td>${t.created_at}</td>
-          <td>${t.emp_id}</td>
-          <td>${t.tx_type === 'grant' ? '付与' : 'ギフト交換'}</td>
-          <td>${t.title}</td>
-          <td style="color:${t.tx_type === 'grant' ? 'var(--accent-dark)' : 'var(--danger)'}; font-weight:500;">
-            ${t.tx_type === 'grant' ? '+' : '-'}${Number(t.points).toLocaleString()} pt
-          </td>
-        </tr>
-      `).join('');
-
-      // HR Table
-      const hrBody = document.getElementById('hrEmployeeTableBody');
-      hrBody.innerHTML = employees.map(e => `
-        <tr>
-          <td>${e.emp_id}</td>
-          <td>${e.name}</td>
-          <td>${e.leave_type}</td>
-          <td>${Number(e.granted_total_pt).toLocaleString()} pt</td>
-          <td style="font-weight:600; color:var(--accent-dark);">${Number(e.balance_pt).toLocaleString()} pt</td>
-          <td>¥${Number(e.granted_total_pt).toLocaleString()}</td>
-        </tr>
-      `).join('');
-    }
-
-    function handleEmployeeChange() {
-      activeEmpId = document.getElementById('activeEmployeeSelect').value;
-      renderAll();
     }
 
     // =========================================================
-    // 5. ギフト交換・追加・人事ポイント付与
+    // 5. ギフトの追加
     // =========================================================
-    async function redeemGift(giftId) {
-      const emp = employees.find(e => e.emp_id === activeEmpId);
-      const gift = gifts.find(g => g.id === giftId);
-      if (!emp || !gift) return;
-
-      if (emp.balance_pt < gift.points) {
-        showToast('保有ポイントが不足しています。人事管理画面からポイントを付与できます。');
-        return;
-      }
-
-      emp.balance_pt -= gift.points;
-      const newTx = {
-        created_at: new Date().toLocaleString('ja-JP'),
-        emp_id: emp.emp_id,
-        tx_type: 'redeem',
-        title: gift.title,
-        points: gift.points
-      };
-      transactions.unshift(newTx);
-
-      if (isSupabaseConnected && supabaseClient) {
-        await supabaseClient.from('maaiq_employees').update({ balance_pt: emp.balance_pt }).eq('emp_id', emp.emp_id);
-        await supabaseClient.from('maaiq_transactions').insert({
-          emp_id: emp.emp_id,
-          tx_type: 'redeem',
-          title: gift.title,
-          points: gift.points
-        });
-      }
-
-      saveLocalFallback();
-      renderAll();
-      showToast(`「${gift.title}」の交換を受け付けました！`);
-    }
-
     async function addNewGift() {
       const category = document.getElementById('newGiftCategory').value;
       const title = document.getElementById('newGiftTitle').value.trim();
-      const points = parseInt(document.getElementById('newGiftPoints').value, 10);
       const description = document.getElementById('newGiftDesc').value.trim();
       const fileInput = document.getElementById('newGiftImageFile');
 
-      if (!title || !points || points <= 0) {
-        showToast('ギフト名と必要ポイントを入力してください。');
+      if (!title) {
+        showToast('ギフト名を入力してください。');
         return;
       }
 
+      const newId = 'gift-' + Date.now();
       let image_url = '';
       if (fileInput.files && fileInput.files[0]) {
-        image_url = await new Promise(resolve => {
-          const reader = new FileReader();
-          reader.onload = e => resolve(e.target.result);
-          reader.readAsDataURL(fileInput.files[0]);
-        });
+        image_url = await storeImage(fileInput.files[0], `${newId}/main`);
+        if (!image_url) return;
       }
 
       const newGift = {
-        id: 'gift-' + Date.now(),
+        id: newId,
         category,
         title,
         description: description || '休職期間中の心と暮らしに寄り添うサポートギフトです。',
-        points,
-        image_url
+        points: 0,
+        image_url,
+        link_url: '',
+        video_url: '',
+        options: []
       };
+      ensureGiftOptions(newGift);
 
       gifts.push(newGift);
 
@@ -1251,66 +1476,12 @@
       }
 
       document.getElementById('newGiftTitle').value = '';
-      document.getElementById('newGiftPoints').value = '';
       document.getElementById('newGiftDesc').value = '';
       fileInput.value = '';
 
       saveLocalFallback();
       renderAll();
       showToast('新しいギフトをカタログに追加しました。');
-    }
-
-    async function hrGrantPoints() {
-      const empId = document.getElementById('hrEmpId').value.trim().toUpperCase();
-      const name = document.getElementById('hrEmpName').value.trim();
-      const leaveType = document.getElementById('hrLeaveType').value;
-      const pts = parseInt(document.getElementById('hrGrantPts').value, 10);
-
-      if (!empId || !pts || pts <= 0) {
-        showToast('社員IDと付与ポイントを入力してください。');
-        return;
-      }
-
-      let emp = employees.find(e => e.emp_id === empId);
-      if (emp) {
-        emp.balance_pt += pts;
-        emp.granted_total_pt += pts;
-        if (name) emp.name = name;
-        emp.leave_type = leaveType;
-      } else {
-        emp = {
-          emp_id: empId,
-          name: name || '新規対象社員',
-          leave_type: leaveType,
-          balance_pt: pts,
-          granted_total_pt: pts
-        };
-        employees.push(emp);
-      }
-
-      const newTx = {
-        created_at: new Date().toLocaleString('ja-JP'),
-        emp_id: emp.emp_id,
-        tx_type: 'grant',
-        title: `人事ポイント付与（${leaveType}）`,
-        points: pts
-      };
-      transactions.unshift(newTx);
-
-      if (isSupabaseConnected && supabaseClient) {
-        await supabaseClient.from('maaiq_employees').upsert(emp);
-        await supabaseClient.from('maaiq_transactions').insert({
-          emp_id: emp.emp_id,
-          tx_type: 'grant',
-          title: newTx.title,
-          points: pts
-        });
-      }
-
-      activeEmpId = emp.emp_id;
-      saveLocalFallback();
-      renderAll();
-      showToast(`${emp.emp_id}（${emp.name}）に ${pts.toLocaleString()} pt を付与しました。`);
     }
 
     // =========================================================
@@ -1509,6 +1680,617 @@
       saveLocalFallback();
       renderAll();
       showToast('問い合わせ先を保存しました。');
+    }
+
+    // =========================================================
+    // 7. ギフトの選択肢（各ギフト6つ）・写真・リンク・動画
+    // =========================================================
+    const OPTION_COUNT = 6;
+
+    // 初期サンプル（人事管理ページで写真・文言・リンク・動画を変更できます）
+    const DEFAULT_GIFT_OPTIONS = {
+      'gift-1': [
+        ['カモミール＆マヌカハニー', '寝る前にほっとできる、やさしい香りの組み合わせ。'],
+        ['ルイボス＆マヌカハニー', 'ノンカフェインで、時間を気にせず飲めます。'],
+        ['ペパーミント＆レモングラス', 'すっきりした香りで気分転換したいときに。'],
+        ['ジンジャー＆はちみつ', '体を内側から温めたいときに。'],
+        ['ラベンダーブレンド', '落ち着いた時間を過ごしたいときに。'],
+        ['6種アソート', 'その日の気分で選べる詰め合わせ。']
+      ],
+      'gift-2': [
+        ['和風お粥セット', '白粥・鮭粥・梅粥など、胃にやさしいお粥。'],
+        ['洋風ポタージュセット', 'かぼちゃ・じゃがいも・とうもろこしのポタージュ。'],
+        ['野菜たっぷりスープ', 'ミネストローネなど、具だくさんのスープ。'],
+        ['薬膳スープ', '生姜やなつめを使った、体を温めるスープ。'],
+        ['雑炊・おじやセット', 'ごはんを入れて温めるだけの雑炊の素。'],
+        ['和洋ミックス', 'お粥とスープを少しずつ楽しめるセット。']
+      ],
+      'gift-3': [
+        ['ラベンダー', '定番の落ち着く香り。'],
+        ['カモミール', 'やさしく甘い香り。'],
+        ['無香料', '香りが苦手な方や、つわりの時期にも。'],
+        ['ゆず', 'さわやかな和の香り。'],
+        ['ヒノキ', '森林浴のような落ち着く香り。'],
+        ['ローズ', '華やかでやさしい香り。']
+      ],
+      'gift-4': [
+        ['水回りの掃除（2時間）', 'キッチン・お風呂・トイレなどをまとめて。'],
+        ['リビング・寝室の掃除（2時間）', '掃除機がけや拭き掃除をおまかせ。'],
+        ['作り置き料理（2時間）', '数日分のおかずを作り置き。'],
+        ['洗濯・衣替え（2時間）', '洗濯物の片付けや衣替えのお手伝い。'],
+        ['買い物代行', '日用品や食材の買い物をおまかせ。'],
+        ['整理収納サポート（2時間）', '散らかりがちな場所を一緒に整えます。']
+      ]
+    };
+
+    function ensureGiftOptions(gift) {
+      if (!Array.isArray(gift.options)) gift.options = [];
+      const defaults = DEFAULT_GIFT_OPTIONS[gift.id] || [];
+      for (let i = gift.options.length; i < OPTION_COUNT; i++) {
+        const d = defaults[i] || [`${gift.title}（タイプ${i + 1}）`, ''];
+        gift.options.push({ id: `${gift.id}-opt${i + 1}`, title: d[0], description: d[1], image_url: '', link_url: '', video_url: '' });
+      }
+      gift.link_url = gift.link_url || '';
+      gift.video_url = gift.video_url || '';
+      return gift;
+    }
+
+    gifts.forEach(ensureGiftOptions);
+
+    // https:// のURLだけを使う（それ以外は無視）
+    function safeUrl(url) {
+      const u = String(url || '').trim();
+      return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : '';
+    }
+
+    function safeImage(url) {
+      const u = String(url || '').trim();
+      if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u)) return u;
+      return safeUrl(u);
+    }
+
+    // YouTube / Vimeo は画面内で再生できる埋め込みURLに変換する
+    function videoEmbedUrl(url) {
+      const u = safeUrl(url);
+      if (!u) return '';
+      let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}`;
+      m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (m) return `https://player.vimeo.com/video/${m[1]}`;
+      return '';
+    }
+
+    function videoHtml(url) {
+      const embed = videoEmbedUrl(url);
+      if (embed) {
+        return `<div class="video-box"><iframe src="${escapeHtml(embed)}" title="動画" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+      }
+      const u = safeUrl(url);
+      return u ? `<div class="gift-links"><a href="${escapeHtml(u)}" target="_blank" rel="noopener">動画を見る</a></div>` : '';
+    }
+
+    function giftLinksHtml(item) {
+      const links = [];
+      const link = safeUrl(item.link_url);
+      const video = safeUrl(item.video_url);
+      if (link) links.push(`<a href="${escapeHtml(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">詳しく見る</a>`);
+      if (video) links.push(`<a href="${escapeHtml(video)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">動画を見る</a>`);
+      return links.length ? `<div class="gift-links">${links.join('')}</div>` : '';
+    }
+
+    // ---- 従業員向け：6つの中から選んで交換 ----
+    let modalGiftId = null;
+    let modalOptionId = null;
+
+    function openGiftModal(giftId) {
+      const gift = gifts.find(g => g.id === giftId);
+      if (!gift) return;
+      modalGiftId = giftId;
+      modalOptionId = null;
+      document.getElementById('giftModalCategory').textContent = gift.category;
+      document.getElementById('giftModalTitle').textContent = gift.title;
+      document.getElementById('giftModalDesc').textContent = gift.description;
+      document.getElementById('giftConfirmArea').innerHTML = '';
+      document.getElementById('giftModalLinks').innerHTML = safeUrl(gift.link_url)
+        ? `<a href="${escapeHtml(safeUrl(gift.link_url))}" target="_blank" rel="noopener">詳しく見る</a>` : '';
+      document.getElementById('giftModalVideo').innerHTML = videoHtml(gift.video_url);
+      renderGiftOptions();
+      document.getElementById('giftModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderGiftOptions() {
+      const gift = gifts.find(g => g.id === modalGiftId);
+      if (!gift) return;
+      document.getElementById('giftOptionGrid').innerHTML = gift.options.map(o => `
+        <div class="opt-card ${o.id === modalOptionId ? 'selected' : ''}" role="button" tabindex="0"
+             aria-pressed="${o.id === modalOptionId}" onclick="selectGiftOption('${escapeHtml(o.id)}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGiftOption('${escapeHtml(o.id)}')}">
+          <div class="opt-thumb">
+            ${safeImage(o.image_url) ? `<img src="${escapeHtml(safeImage(o.image_url))}" alt="${escapeHtml(o.title)}">` : `<span>${escapeHtml(o.title)}</span>`}
+          </div>
+          <div class="opt-body">
+            <h4>${o.id === modalOptionId ? '✓ ' : ''}${escapeHtml(o.title)}</h4>
+            <p style="color: var(--text-sub);">${escapeHtml(o.description)}</p>
+            ${giftLinksHtml(o)}
+          </div>
+        </div>`).join('');
+      const btn = document.getElementById('giftRedeemButton');
+      const canChoose = !!currentCode && !!modalOptionId;
+      btn.disabled = !canChoose;
+      btn.style.opacity = canChoose ? '1' : '0.5';
+      document.getElementById('giftModalHint').textContent = !currentCode
+        ? 'ギフトを選ぶには、先に「ギフト交換」ページで引き換えコードを入力してください。'
+        : (modalOptionId ? '' : 'お好きなものを1つ選んでください。');
+    }
+
+    function selectGiftOption(optionId) {
+      modalOptionId = optionId;
+      document.getElementById('giftConfirmArea').innerHTML = '';
+      document.getElementById('giftModalActions').style.display = 'flex';
+      renderGiftOptions();
+    }
+
+    function closeGiftModal() {
+      document.getElementById('giftModal').classList.remove('open');
+      document.getElementById('giftModalVideo').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    // 「このギフトに決める」→ 確認 →「申し込む」の2段階にする（1つのコードで1回だけ）
+    function confirmRedeem() {
+      if (!currentCode) {
+        showToast('先に引き換えコードを入力してください。');
+        return;
+      }
+      if (!modalGiftId || !modalOptionId) {
+        showToast('ギフトを1つ選んでください。');
+        return;
+      }
+      const gift = gifts.find(g => g.id === modalGiftId);
+      const option = gift && gift.options.find(o => o.id === modalOptionId);
+      if (!gift || !option) return;
+      document.getElementById('giftModalActions').style.display = 'none';
+      document.getElementById('giftConfirmArea').innerHTML = `
+        <div class="confirm-box">
+          「${escapeHtml(gift.title)}（${escapeHtml(option.title)}）」に決めますか？<br>
+          1つのコードで選べるのは1回だけです。申し込んだあとは変更できません。
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button class="btn-pill primary" id="giftFinalButton" onclick="redeemSelected()">この内容で申し込む</button>
+          <button class="btn-pill" onclick="selectGiftOption(modalOptionId)">選びなおす</button>
+        </div>`;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeGiftModal();
+    });
+
+    // =========================================================
+    // 8. 引き換えコード
+    // =========================================================
+    const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // 見まちがえやすい 0/O・1/I/L を除く
+
+    function normalizeCode(input) {
+      const raw = String(input || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^MAAIQ/, '');
+      if (raw.length !== 8) return '';
+      return `MAAIQ-${raw.slice(0, 4)}-${raw.slice(4)}`;
+    }
+
+    function generateCode() {
+      const bytes = new Uint8Array(8);
+      crypto.getRandomValues(bytes);
+      const body = Array.from(bytes, b => CODE_CHARS[b % CODE_CHARS.length]).join('');
+      return `MAAIQ-${body.slice(0, 4)}-${body.slice(4)}`;
+    }
+
+    function generateOrderNo() {
+      const d = new Date();
+      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      const n = new Uint16Array(1);
+      crypto.getRandomValues(n);
+      return `M${ymd}-${String(n[0] % 10000).padStart(4, '0')}`;
+    }
+
+    function formatDate(value) {
+      return value ? new Date(value).toLocaleString('ja-JP') : '';
+    }
+
+    // ---- 従業員向け：コード入力 ----
+    function renderCodeArea() {
+      const box = document.getElementById('codeEntryPanel');
+      const status = document.getElementById('codeStatusText');
+      if (!box) return;
+      if (lastOrder) {
+        status.textContent = '申込済み';
+        box.innerHTML = `
+          <div class="code-ok">
+            <strong>お申し込みを受け付けました</strong><br>
+            ${escapeHtml(lastOrder.choice_title)}
+            <div class="order-no">${escapeHtml(lastOrder.order_no)}</div>
+            上の申込番号を控えておいてください。お届けについては、会社の人事担当を通じてMAAIQ運営からご案内します。
+          </div>
+          <div class="code-form"><button class="btn-pill" onclick="resetCodeEntry()">別のコードを入力する</button></div>`;
+        return;
+      }
+      if (currentCode) {
+        status.textContent = currentCode;
+        box.innerHTML = `
+          <div class="code-ok">
+            <strong>コード ${escapeHtml(currentCode)} が使えます</strong><br>
+            下のカタログから、お好きなギフトを1つお選びください。
+          </div>
+          <div class="code-form"><button class="btn-pill" onclick="resetCodeEntry()">別のコードを入力する</button></div>`;
+        return;
+      }
+      status.textContent = '未入力';
+      box.innerHTML = `
+        <h3 style="font-size: 16px; font-weight: 500; color: var(--accent-dark);">引き換えコードを入力してください</h3>
+        <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">お手元のカードに書かれたコードを入力すると、カタログからギフトを1つ選べます。</p>
+        <div class="code-form">
+          <input type="text" id="codeInput" placeholder="MAAIQ-XXXX-XXXX" autocomplete="off" onkeydown="if(event.key==='Enter') enterCode()" />
+          <button class="btn-pill primary" onclick="enterCode()">確認する</button>
+        </div>
+        <div class="code-msg" id="codeMessage"></div>`;
+    }
+
+    function showCodeMessage(text, isError) {
+      const el = document.getElementById('codeMessage');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'code-msg' + (isError ? ' error' : '');
+    }
+
+    async function checkCodeStatus(code) {
+      if (isSupabaseConnected && supabaseClient) {
+        const { data, error } = await supabaseClient.rpc('maaiq_check_code', { p_code: code });
+        if (error) return 'error';
+        return data;
+      }
+      const c = codes.find(x => x.code === code);
+      if (!c) return 'not_found';
+      return c.used_at ? 'used' : 'unused';
+    }
+
+    async function enterCode() {
+      const code = normalizeCode(document.getElementById('codeInput').value);
+      if (!code) {
+        showCodeMessage('コードは「MAAIQ-」のあとに英数字8文字です。もう一度ご確認ください。', true);
+        return;
+      }
+      const status = await checkCodeStatus(code);
+      if (status === 'unused') {
+        currentCode = code;
+        lastOrder = null;
+        renderAll();
+        showToast('コードを確認しました。ギフトを1つお選びください。');
+      } else if (status === 'used') {
+        showCodeMessage('このコードはすでに使われています。お心当たりがないときは、人事の問い合わせ先にご連絡ください。', true);
+      } else if (status === 'not_found') {
+        showCodeMessage('このコードは見つかりませんでした。入力まちがいがないか、もう一度ご確認ください。', true);
+      } else {
+        showCodeMessage('いま確認できませんでした。少し時間をおいてお試しください。', true);
+      }
+    }
+
+    function resetCodeEntry() {
+      currentCode = null;
+      lastOrder = null;
+      renderAll();
+    }
+
+    async function redeemSelected() {
+      const gift = gifts.find(g => g.id === modalGiftId);
+      const option = gift && gift.options.find(o => o.id === modalOptionId);
+      if (!currentCode || !gift || !option) return;
+      const finalBtn = document.getElementById('giftFinalButton');
+      if (finalBtn) finalBtn.disabled = true;
+      const choiceTitle = `${gift.title}（${option.title}）`;
+      let orderNo = null;
+
+      if (isSupabaseConnected && supabaseClient) {
+        const { data, error } = await supabaseClient.rpc('maaiq_redeem_code', {
+          p_code: currentCode, p_gift_id: gift.id, p_option_id: option.id, p_choice_title: choiceTitle
+        });
+        if (!error) orderNo = data;
+      } else {
+        const c = codes.find(x => x.code === currentCode);
+        if (c && !c.used_at) {
+          orderNo = generateOrderNo();
+          Object.assign(c, { used_at: new Date().toISOString(), gift_id: gift.id, option_id: option.id, choice_title: choiceTitle, order_no: orderNo });
+          await saveLocalFallback();
+        }
+      }
+
+      if (!orderNo) {
+        showToast('申し込みできませんでした。コードがすでに使われている可能性があります。');
+        currentCode = null;
+        closeGiftModal();
+        renderAll();
+        return;
+      }
+      lastOrder = { order_no: orderNo, choice_title: choiceTitle };
+      currentCode = null;
+      closeGiftModal();
+      if (isSupabaseConnected) await refreshCodeLists();
+      renderAll();
+      navigateTo('gift');
+      showToast('お申し込みを受け付けました。');
+    }
+
+    // ---- 運営・人事向け：コードの発行と一覧 ----
+    let adminCodeRows = null; // Supabase 設定時に読み込んだ一覧
+    let hrCodeRows = null;
+
+    async function refreshCodeLists() {
+      if (!isSupabaseConnected || !supabaseClient) return;
+      const [adminRes, hrRes] = await Promise.all([
+        supabaseClient.rpc('maaiq_list_codes'),
+        supabaseClient.rpc('maaiq_list_code_status')
+      ]);
+      adminCodeRows = adminRes.error ? [] : adminRes.data;
+      hrCodeRows = hrRes.error ? [] : hrRes.data;
+    }
+
+    function sortedCodes(rows) {
+      return rows.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || a.code.localeCompare(b.code));
+    }
+
+    function renderCodeTables() {
+      const adminRows = sortedCodes(isSupabaseConnected ? (adminCodeRows || []) : codes);
+      const hrRows = sortedCodes(isSupabaseConnected ? (hrCodeRows || []) : codes);
+      const statusLabel = r => r.used_at ? '<span class="status-used">申込済み</span>' : '未使用';
+
+      const adminBody = document.getElementById('adminCodeTableBody');
+      if (adminBody) {
+        adminBody.innerHTML = adminRows.length ? adminRows.map(r => `
+          <tr>
+            <td style="white-space: nowrap;">${escapeHtml(r.code)}</td>
+            <td>${escapeHtml(r.memo)}</td>
+            <td>${statusLabel(r)}</td>
+            <td>${escapeHtml(r.choice_title || '')}</td>
+            <td style="white-space: nowrap;">${escapeHtml(r.order_no || '')}</td>
+            <td>${escapeHtml(formatDate(r.used_at))}</td>
+          </tr>`).join('') : '<tr><td colspan="6">まだコードを発行していません。</td></tr>';
+      }
+
+      const hrBody = document.getElementById('hrCodeTableBody');
+      if (hrBody) {
+        hrBody.innerHTML = hrRows.length ? hrRows.map(r => `
+          <tr>
+            <td style="white-space: nowrap;">${escapeHtml(r.code)}</td>
+            <td>${escapeHtml(r.memo)}</td>
+            <td>${statusLabel(r)}</td>
+            <td>${escapeHtml(formatDate(r.used_at))}</td>
+          </tr>`).join('') : '<tr><td colspan="4">配布されたコードはまだありません。</td></tr>';
+        const used = hrRows.filter(r => r.used_at).length;
+        document.getElementById('hrCodeSummary').textContent = `配布 ${hrRows.length} 件／申込済み ${used} 件／未使用 ${hrRows.length - used} 件`;
+      }
+    }
+
+    async function issueCodes() {
+      const count = parseInt(document.getElementById('codeIssueCount').value, 10);
+      const memo = document.getElementById('codeIssueMemo').value.trim();
+      if (!count || count < 1 || count > 100) {
+        showToast('発行する数は1〜100で入力してください。');
+        return;
+      }
+      const existing = new Set(codes.map(c => c.code));
+      const newCodes = [];
+      while (newCodes.length < count) {
+        const c = generateCode();
+        if (!existing.has(c)) { existing.add(c); newCodes.push(c); }
+      }
+      if (isSupabaseConnected && supabaseClient) {
+        const { error } = await supabaseClient.rpc('maaiq_add_codes', { p_codes: newCodes, p_memo: memo });
+        if (error) {
+          showToast('コードを発行できませんでした。supabase_exchange_codes.sql を実行したか確認してください。');
+          return;
+        }
+        await refreshCodeLists();
+      } else {
+        const now = new Date().toISOString();
+        newCodes.forEach(code => codes.push({ code, memo, created_at: now, used_at: null, gift_id: null, option_id: null, choice_title: null, order_no: null }));
+        await saveLocalFallback();
+      }
+      renderAll();
+      showToast(`コードを${count}件発行しました。`);
+    }
+
+    async function copyUnusedCodes() {
+      const rows = sortedCodes(isSupabaseConnected ? (adminCodeRows || []) : codes).filter(r => !r.used_at);
+      if (!rows.length) {
+        showToast('未使用のコードはありません。');
+        return;
+      }
+      const text = rows.map(r => `${r.code}\t${r.memo || ''}`).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`未使用のコード${rows.length}件をコピーしました。表計算ソフトに貼り付けられます。`);
+      } catch (e) {
+        showToast('コピーできませんでした。申込一覧の表から直接コピーしてください。');
+      }
+    }
+
+    // ---- 写真：小さくしてから保存（Supabase 設定時はストレージへ）----
+    function compressImage(file, maxSize = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(reader.error);
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('画像を読み込めませんでした'));
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function storeImage(file, path) {
+      let dataUrl;
+      try {
+        dataUrl = await compressImage(file);
+      } catch (e) {
+        showToast('写真を読み込めませんでした。JPEG か PNG の写真を選んでください。');
+        return '';
+      }
+      if (isSupabaseConnected && supabaseClient) {
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const objectPath = `${path}-${Date.now()}.jpg`;
+          const { error } = await supabaseClient.storage.from('gift-images').upload(objectPath, blob, { contentType: 'image/jpeg', upsert: true });
+          if (!error) {
+            return supabaseClient.storage.from('gift-images').getPublicUrl(objectPath).data.publicUrl;
+          }
+        } catch (e) { /* 失敗したら下の data URL で保存する */ }
+      }
+      return dataUrl;
+    }
+
+    // ---- 人事向け：ギフトの編集 ----
+    function giftFieldsHtml(prefix, item, heading) {
+      const img = safeImage(item.image_url);
+      return `
+        <div class="gift-editor-block">
+          <h4>${heading}</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>名前</label>
+              <input type="text" id="${prefix}-title" value="${escapeHtml(item.title)}" />
+            </div>
+            <div class="form-group" style="flex: 2;">
+              <label>説明</label>
+              <input type="text" id="${prefix}-description" value="${escapeHtml(item.description)}" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>リンク（商品ページなど）</label>
+              <input type="url" id="${prefix}-link" placeholder="https://" value="${escapeHtml(item.link_url || '')}" />
+            </div>
+            <div class="form-group">
+              <label>動画のURL（YouTube など）</label>
+              <input type="url" id="${prefix}-video" placeholder="https://www.youtube.com/watch?v=..." value="${escapeHtml(item.video_url || '')}" />
+            </div>
+          </div>
+          <div class="img-edit">
+            <div class="img-preview" id="${prefix}-preview">${img ? `<img src="${escapeHtml(img)}" alt="">` : '写真なし'}</div>
+            <div class="form-group">
+              <label>写真を変更</label>
+              <input type="file" accept="image/*" id="${prefix}-file" onchange="previewGiftImage('${prefix}')" />
+            </div>
+            <button class="btn-pill" style="padding: 6px 16px; font-size: 12px;" onclick="clearGiftImage('${prefix}')">写真を外す</button>
+          </div>
+        </div>`;
+    }
+
+    // 編集中の写真（保存ボタンを押すまで確定しない）
+    let pendingImages = {};
+
+    function renderGiftEditor() {
+      const select = document.getElementById('giftEditSelect');
+      if (!select) return;
+      const current = select.value || (gifts[0] && gifts[0].id);
+      select.innerHTML = gifts.map(g => `<option value="${escapeHtml(g.id)}" ${g.id === current ? 'selected' : ''}>${escapeHtml(g.title)}</option>`).join('');
+      const gift = gifts.find(g => g.id === select.value);
+      const box = document.getElementById('giftEditorFields');
+      pendingImages = {};
+      if (!gift) {
+        box.innerHTML = '<p style="font-size: 13px;">ギフトがありません。</p>';
+        return;
+      }
+      box.innerHTML = `
+        ${giftFieldsHtml('ge-main', gift, 'ギフト全体（カタログに表示される写真・説明）')}
+        ${gift.options.map((o, i) => giftFieldsHtml(`ge-opt${i}`, o, `選択肢 ${i + 1}`)).join('')}`;
+    }
+
+    async function previewGiftImage(prefix) {
+      const input = document.getElementById(`${prefix}-file`);
+      if (!input.files || !input.files[0]) return;
+      try {
+        const dataUrl = await compressImage(input.files[0]);
+        pendingImages[prefix] = { file: input.files[0], preview: dataUrl };
+        document.getElementById(`${prefix}-preview`).innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="">`;
+      } catch (e) {
+        showToast('写真を読み込めませんでした。JPEG か PNG の写真を選んでください。');
+      }
+    }
+
+    function clearGiftImage(prefix) {
+      pendingImages[prefix] = { clear: true };
+      document.getElementById(`${prefix}-file`).value = '';
+      document.getElementById(`${prefix}-preview`).textContent = '写真なし';
+    }
+
+    async function applyFields(prefix, item, pathPrefix) {
+      const val = id => document.getElementById(`${prefix}-${id}`).value.trim();
+      item.title = val('title') || item.title;
+      item.description = val('description');
+      const link = val('link');
+      const video = val('video');
+      if ((link && !safeUrl(link)) || (video && !safeUrl(video))) {
+        throw new Error('リンクと動画は https:// から始まるURLを入れてください。');
+      }
+      item.link_url = link;
+      item.video_url = video;
+      const pending = pendingImages[prefix];
+      if (pending && pending.clear) item.image_url = '';
+      if (pending && pending.file) {
+        const url = await storeImage(pending.file, pathPrefix);
+        if (url) item.image_url = url;
+      }
+    }
+
+    async function saveGiftEdits() {
+      const gift = gifts.find(g => g.id === document.getElementById('giftEditSelect').value);
+      if (!gift) return;
+      try {
+        await applyFields('ge-main', gift, `${gift.id}/main`);
+        for (let i = 0; i < gift.options.length; i++) {
+          await applyFields(`ge-opt${i}`, gift.options[i], `${gift.id}/opt${i + 1}`);
+        }
+      } catch (e) {
+        showToast(e.message);
+        return;
+      }
+
+      if (isSupabaseConnected && supabaseClient) {
+        const { error } = await supabaseClient.from('maaiq_gifts').upsert({
+          id: gift.id, category: gift.category, title: gift.title, description: gift.description,
+          points: gift.points, image_url: gift.image_url, link_url: gift.link_url, video_url: gift.video_url, options: gift.options
+        });
+        if (error) {
+          showToast('データベースに保存できませんでした。supabase_gift_options.sql を実行したか確認してください。');
+          return;
+        }
+      }
+      await saveLocalFallback();
+      renderAll();
+      showToast('ギフトの変更を保存しました。');
+    }
+
+    async function deleteGift() {
+      const gift = gifts.find(g => g.id === document.getElementById('giftEditSelect').value);
+      if (!gift || !confirm(`「${gift.title}」をカタログから削除しますか？`)) return;
+      gifts = gifts.filter(g => g.id !== gift.id);
+      if (isSupabaseConnected && supabaseClient) {
+        await supabaseClient.from('maaiq_gifts').delete().eq('id', gift.id);
+      }
+      document.getElementById('giftEditSelect').value = '';
+      await saveLocalFallback();
+      renderAll();
+      showToast('ギフトを削除しました。');
     }
 
     function showToast(msg) {
