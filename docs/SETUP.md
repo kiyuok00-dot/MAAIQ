@@ -35,8 +35,9 @@
    6. `supabase/supabase_hr_issue.sql`（人事の1名分発行・照合番号・発行記録）を貼り付けて Run
    7. `supabase/supabase_accounts_codes.sql`（人事・運営のログインと、キーをサーバー側で発行するしくみ）を貼り付けて Run
    8. `supabase/supabase_admin_revoke.sql`（運営がキーを止めるしくみ）を貼り付けて Run
+   9. `supabase/supabase_lockdown.sql`（ギフト・よくある質問の編集を運営だけにする）を貼り付けて Run
       → 続けて下の「ログインの準備」を行ってください
-   9. Project Settings → API の「anon public」キーをコピーし、`config.js` の
+   10. Project Settings → API の「anon public」キー（または publishable キー）をコピーし、`config.js` の
       `SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY'` の部分に貼り付ける（利用者・人事・運営の3つのサイトで共通）
       （anon キーは公開して良いキーです。`service_role` キーは絶対に貼らないでください）
 4. **Q&A の中身を自社用に書き換える**
@@ -86,8 +87,13 @@
    パスワードはチャットや README に書かず、本人が招待メールから設定します（招待メールのリンクを開くと、人事サイトでパスワードを決める画面が出ます）。
    人事の方は `https://kiyuok00-dot.github.io/MAAIQ/hr/` からログインして、キーを発行します。
 
+## ギフト・よくある質問の編集について
+`supabase_lockdown.sql` を実行すると、ギフト・よくある質問・問い合わせ先の編集は、運営のアカウントでログインしている人だけができます。
+運営サイト（`/admin/`）でログインしたあと、同じブラウザで利用者サイトの「MAAIQ運営」「人事管理」ページを開いて編集してください。
+
 ## 注意（本番運用の前に）
-- いまはログイン機能がないため、ページを開ける人なら誰でも Q&A を編集できます。
-  社外に公開する前に、Supabase Auth でログインを入れ、編集を人事だけに絞る必要があります。
+- Supabase につながっている間は、Q&A・ギフトの編集は運営のログインが必要です（`supabase_lockdown.sql`）。
+  Supabase 未設定のお試し中は、ブラウザの中だけに保存されます。
+- 人事の方が Q&A を編集できるようにする（会社ごとの Q&A）のは、これからの作業です。
 - 相談窓口の電話番号は厚生労働省「まもろうよ こころ」
   （https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/index.html）で 2026 年 12 月に確認したものです。
