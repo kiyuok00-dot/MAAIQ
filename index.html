@@ -452,8 +452,8 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      gap: 2px;
-      padding: 12px 12px 11px;
+      gap: 3px;
+      padding: 12px 13px 12px;
       border: none;
       overflow: hidden;
       text-align: left;
@@ -476,17 +476,27 @@
       outline-offset: 2px;
     }
 
+    /* タイルの文字：英語名は1行、日本語は2行分の高さにそろえて、どのタイルも同じ位置に並べる */
     .care-tile .tile-en {
       font-family: var(--font-en);
-      font-size: 21px;
-      line-height: 1.1;
-      letter-spacing: 0.02em;
+      font-size: 17px;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .care-tile .tile-jp {
-      font-size: 11px;
-      line-height: 1.5;
-      opacity: 0.85;
+      font-size: 10.5px;
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+      min-height: 3.1em;
+      opacity: 0.9;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .care-tile.on-photo {
@@ -498,7 +508,7 @@
       content: '';
       position: absolute;
       inset: 40% 0 0;
-      background: linear-gradient(to bottom, rgba(40, 36, 32, 0), rgba(40, 36, 32, 0.5));
+      background: linear-gradient(to bottom, rgba(40, 36, 32, 0), rgba(40, 36, 32, 0.6));
       pointer-events: none;
     }
 
@@ -519,7 +529,6 @@
       right: 22%;
       border-top: 1px solid rgba(90, 70, 70, 0.18);
     }
-    .tile-checklist .tile-en { font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
     .tile-breath { background-image: url('assets/care/lavender.jpg'); background-color: #7B5BA6; }
     .tile-good { background-image: url('assets/care/mimosa.jpg'); background-color: #C9C94A; background-position: 30% 40%; }
 
@@ -556,7 +565,7 @@
     .tile-hl-kids8000 { background: linear-gradient(160deg, #FAF0D4 0%, #F3E2B4 100%); color: #5A4B2C; }
 
     .care-tile .tile-note {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.04em;
       margin-top: 2px;
@@ -564,9 +573,12 @@
 
     .care-tile .care-badge {
       position: absolute;
-      top: 9px;
-      right: 9px;
+      top: 8px;
+      right: 8px;
       margin: 0;
+      font-size: 9.5px;
+      padding: 0 7px;
+      text-shadow: none;
     }
 
     .care-tiles > li.wide {
@@ -586,17 +598,15 @@
     }
 
     .care-hero[hidden] { display: none; }
-    .care-hero .tile-en { font-size: 30px; }
-    .care-hero.tile-checklist .tile-en { font-size: 17px; }
+    .care-hero .tile-en { font-size: 26px; }
     .care-hero .tile-jp,
     .care-hero .tile-note,
     .care-hero .care-badge { display: none; }
 
     @media (max-width: 720px) {
       .care-hero { padding: 16px 24px; height: 104px; }
-      .care-tile .tile-en { font-size: 19px; }
-      .care-tile.tile-checklist .tile-en { font-size: 13px; }
-      .care-hero.tile-checklist .tile-en { font-size: 16px; }
+      .care-tile .tile-en { font-size: 16px; }
+      .care-hero .tile-en { font-size: 22px; }
     }
 
     .card p.care-list-note {
@@ -2902,7 +2912,7 @@
       { id: 'calendar', en: 'Calendar', title: '通院の予定をGoogleカレンダーへ', sub: '病院の予定とメモを、自分のカレンダーに' },
       { id: 'daily', en: 'Care Note', title: 'まいにちの体調メモ', sub: '体調・気分・睡眠を、ひとことで記録' },
       { id: 'doctor', en: 'Talk Memo', title: '先生との面談メモ', sub: '主治医・産業医に伝えたいことを整理' },
-      { id: 'checklist', en: '通院・面談の持ちものチェック', title: '通院・面談の持ちものチェック', sub: '忘れものをしないための自分用リスト' },
+      { id: 'checklist', en: 'Check List', title: '通院・面談の持ちものチェック', sub: '忘れものをしないための自分用リスト' },
       { id: 'breath', en: 'Breathe', title: 'ひと息つく呼吸ガイド', sub: '円に合わせて、ゆっくり呼吸する1〜3分', photo: true },
       { id: 'good', en: 'Little Wins', title: 'できたことメモ', sub: '小さな「できた」を残しておく場所', photo: true }
     ];
@@ -2944,7 +2954,9 @@
     }
 
     function hotlineTile(h) {
-      return { en: h.en, title: h.title, sub: h.sub, look: `hl-${h.id}`, note: h.title.includes(h.tel) ? '' : h.tel };
+      // 電話番号はタイルの下にそろえて出す（名前に番号が入っている窓口は、名前から番号を外す）
+      const title = h.tel && h.title.includes(h.tel) ? h.title.replace(h.tel, '').trim() : h.title;
+      return { en: h.en, title, sub: h.sub, look: `hl-${h.id}`, note: h.tel || '電話番号は地域ごと' };
     }
 
     const HOTLINES = [
