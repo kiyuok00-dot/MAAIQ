@@ -31,7 +31,11 @@ jobs:
           node-version: 22
 
       - name: HTML と JavaScript の基本チェック
-        run: node .github/scripts/check-html.mjs index.html
+        run: |
+          node .github/scripts/check-html.mjs index.html
+          node .github/scripts/check-html.mjs hr/index.html
+          node --check staff.js
+          node --check config.js
 
       - name: 秘密情報のスキャン
         uses: gitleaks/gitleaks-action@v2

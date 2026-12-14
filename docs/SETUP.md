@@ -69,14 +69,21 @@
 
 1. **知らない人が勝手にアカウントを作れないようにする**
    Supabase ダッシュボード → Authentication → Sign In / Providers →「Allow new users to sign up」をオフにして保存。
-2. **運営のアカウントを作る（1回だけ）**
+2. **招待メールのリンク先を人事サイトにする**
+   Authentication → URL Configuration で
+   - Site URL：`https://kiyuok00-dot.github.io/MAAIQ/hr/`
+   - Redirect URLs に `https://kiyuok00-dot.github.io/MAAIQ/hr/` と `https://kiyuok00-dot.github.io/MAAIQ/admin/` を追加
+3. **anon キーを `config.js` に貼る**
+   Project Settings → API の「anon public」キーを、`config.js` の `YOUR_SUPABASE_ANON_KEY` の部分に貼り付けます（3つのサイトで共通）。
+4. **運営のアカウントを作る（1回だけ）**
    Authentication → Users →「Add user」→「Create new user」で、運営のメールアドレスとパスワードを登録。
    続けて SQL Editor で `supabase_accounts_codes.sql` の一番下の `insert into public.maaiq_staff …` の行の先頭の `-- ` を消し、
    メールアドレスを書き換えて、その行だけを選んで Run。
-3. **人事のアカウントを作る（会社ごと）**
+5. **人事のアカウントを作る（会社ごと）**
    Authentication → Users →「Add user」→「Send invitation」で人事のメールアドレスに招待を送り、
    運営サイトで会社を登録して、そのメールアドレスを会社にひも付けます。
-   パスワードはチャットや README に書かず、本人が招待メールから設定します。
+   パスワードはチャットや README に書かず、本人が招待メールから設定します（招待メールのリンクを開くと、人事サイトでパスワードを決める画面が出ます）。
+   人事の方は `https://kiyuok00-dot.github.io/MAAIQ/hr/` からログインして、キーを発行します。
 
 ## 注意（本番運用の前に）
 - いまはログイン機能がないため、ページを開ける人なら誰でも Q&A を編集できます。
