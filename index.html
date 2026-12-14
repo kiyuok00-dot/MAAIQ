@@ -438,52 +438,37 @@
       border-color: var(--sky);
     }
 
-    /* Chat Box */
-    .chat-container {
+    /* FAQ Corner */
+    .faq-container {
       max-width: 760px;
       margin: 0 auto;
-      border: 1px solid var(--sky-border);
-      background: var(--white);
     }
 
-    .chat-messages {
-      height: 380px;
-      overflow-y: auto;
-      padding: 24px;
-      background: #FAFCFF;
+    .faq-search {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .msg {
-      max-width: 80%;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      line-height: 1.8;
+    .faq-search input {
+      flex: 1;
       border: 1px solid var(--sky-border);
-    }
-
-    .msg.ai {
-      align-self: flex-start;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      outline: none;
       background: var(--white);
-      color: var(--text-main);
     }
 
-    .msg.user {
-      align-self: flex-end;
-      background: var(--sky-pale);
+    .faq-search input:focus {
       border-color: var(--sky);
-      color: var(--text-main);
     }
 
-    .chat-quick {
-      padding: 12px 20px;
-      border-top: 1px solid var(--sky-border);
+    .faq-cats {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      background: var(--white);
+      margin-bottom: 20px;
     }
 
     .chip-btn {
@@ -496,25 +481,100 @@
       cursor: pointer;
     }
 
-    .chip-btn:hover {
+    .chip-btn:hover,
+    .chip-btn.active {
       border-color: var(--sky);
-    }
-
-    .chat-input-bar {
-      display: flex;
-      border-top: 1px solid var(--sky-border);
-      padding: 14px;
-      gap: 10px;
       background: var(--white);
     }
 
-    .chat-input-bar input {
-      flex: 1;
+    .faq-result-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .faq-item {
       border: 1px solid var(--sky-border);
-      padding: 10px 16px;
+      background: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::before {
+      content: "Q";
+      color: var(--sky);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+    }
+
+    .faq-item[open] summary {
+      border-bottom: 1px dashed var(--sky-border);
+    }
+
+    .faq-cat-tag {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .faq-answer {
+      padding: 16px 20px 18px 46px;
+      font-size: 13.5px;
+      line-height: 1.9;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      background: #FAFCFF;
+    }
+
+    .faq-empty,
+    .faq-contact,
+    .faq-crisis {
+      border: 1px solid var(--sky-border);
+      background: var(--sky-pale);
+      padding: 18px 20px;
+      font-size: 13.5px;
+      line-height: 1.9;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    .faq-crisis {
+      background: #FFF8F2;
+      border-color: #F2D4BC;
+    }
+
+    .faq-crisis strong,
+    .faq-contact strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    .faq-admin-actions button {
+      font-size: 12px;
+      padding: 4px 12px;
+      margin-right: 6px;
       border-radius: 999px;
-      font-size: 13px;
-      outline: none;
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+      color: var(--accent-dark);
+      cursor: pointer;
     }
 
     /* Tables */
@@ -617,7 +677,7 @@
       <nav class="nav-links" aria-label="メインナビゲーション">
         <button class="nav-btn active" data-page="top" onclick="navigateTo('top')">トップ</button>
         <button class="nav-btn" data-page="gift" onclick="navigateTo('gift')">ギフト交換</button>
-        <button class="nav-btn" data-page="chat" onclick="navigateTo('chat')">チャット相談</button>
+        <button class="nav-btn" data-page="chat" onclick="navigateTo('chat')">よくある質問</button>
         <button class="nav-btn" data-page="hr" onclick="navigateTo('hr')">人事管理</button>
       </nav>
     </header>
@@ -647,7 +707,7 @@
           </p>
           <div class="hero-actions">
             <button class="btn-pill primary" onclick="navigateTo('gift')">ギフト交換を見る</button>
-            <button class="btn-pill" onclick="navigateTo('chat')">チャットで相談する（秘密厳守）</button>
+            <button class="btn-pill" onclick="navigateTo('chat')">よくある質問を見る</button>
           </div>
         </div>
 
@@ -685,7 +745,7 @@
           <div class="card">
             <span class="card-tag">STEP 01</span>
             <h3>メニューを確認する</h3>
-            <p>ご自身の体調やその日の気分に合う支援内容をお選びください。迷ったときはチャット相談窓口から始められます。</p>
+            <p>ご自身の体調やその日の気分に合う支援内容をお選びください。迷ったときは「よくある質問」から始められます。</p>
           </div>
           <div class="card">
             <span class="card-tag">STEP 02</span>
@@ -769,28 +829,25 @@
       <!-- ==================== 3. CHAT PAGE ==================== -->
       <section id="page-chat" class="page-view">
         <div class="section-head">
-          <span class="section-en">CONFIDENTIAL CHAT</span>
-          <span class="section-jp">休職・復職・産育休のAIチャット相談（秘密厳守）</span>
+          <span class="section-en">Q&amp;A</span>
+          <span class="section-jp">休職・復職・産育休のよくある質問（人事部がお答えします）</span>
           <div class="section-line"></div>
         </div>
 
-        <div class="chat-container">
-          <div class="chat-messages" id="chatMessages">
-            <div class="msg ai">
-              こんにちは。MAAIQ相談窓口です。<br>
-              産休・育休の準備や、治療・体調回復に向けた休職期間中の過ごし方、制度の使い方など、どのようなことでも安心してお話しください。会社の人事担当者へ個別の会話内容がそのまま共有されることはありません。
-            </div>
+        <div class="faq-container">
+          <div class="faq-search">
+            <input type="text" id="faqSearchInput" placeholder="知りたいことを入力してください（例：傷病手当金、復職、ポイント）" oninput="renderFaqs()" onkeydown="if(event.key==='Enter') renderFaqs()" />
+            <button class="btn-pill primary" style="padding: 10px 24px;" onclick="renderFaqs()">さがす</button>
           </div>
-          <div class="chat-quick">
-            <button class="chip-btn" onclick="sendQuickPrompt('休職中の生活リズムの整え方を相談したい')">生活リズムの整え方</button>
-            <button class="chip-btn" onclick="sendQuickPrompt('復職に向けた準備はいつ頃から始めればよいですか？')">復職準備の目安</button>
-            <button class="chip-btn" onclick="sendQuickPrompt('産休・育休中に使えるおすすめのサポートを知りたい')">産休・育休中の支援</button>
-          </div>
-          <p style="font-size: 12px; color: #6B7A88; margin: 8px 16px 0; line-height: 1.6;">※AI相談員がお返事します。医療的な診断や判断はできません。体調や治療のことは主治医・産業医にご相談ください。つらい気持ちが強いときは、よりそいホットライン 0120-279-338（24時間・無料）へ。</p>
-          <div class="chat-input-bar">
-            <input type="text" id="chatInput" placeholder="いま気になっていることや不安なことを入力してください..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
-            <button class="btn-pill primary" style="padding: 10px 24px;" onclick="sendChatMessage()">送信</button>
-          </div>
+          <div class="faq-cats" id="faqCategoryChips"></div>
+          <p class="faq-result-note">入力した言葉は保存されず、会社や人事に送られることもありません。</p>
+          <div id="faqResults"></div>
+          <div class="faq-contact" id="faqContactBox"></div>
+          <div class="faq-crisis" id="faqCrisisBox"><strong>つらい気持ちが強いときは</strong>ひとりで抱えなくて大丈夫です。今すぐ話を聞いてもらえる窓口があります。
+・よりそいホットライン 0120-279-338（24時間・無料）
+・#いのちSOS 0120-061-338（24時間・無料）
+・こころの健康相談統一ダイヤル 0570-064-556
+命の危険が迫っているときは、迷わず119番に電話してください。</div>
         </div>
       </section>
 
@@ -798,7 +855,7 @@
       <section id="page-hr" class="page-view">
         <div class="section-head">
           <span class="section-en">HR MANAGEMENT</span>
-          <span class="section-jp">人事担当者向け：従業員ポイント付与・月次利用状況</span>
+          <span class="section-jp">人事担当者向け：ポイント付与・月次利用状況・よくある質問の管理</span>
           <div class="section-line"></div>
         </div>
 
@@ -846,6 +903,52 @@
             <tbody id="hrEmployeeTableBody"></tbody>
           </table>
         </div>
+
+        <!-- FAQ Admin -->
+        <div class="panel-box" id="faqAdminPanel">
+          <h3 style="font-size: 15px; font-weight: 500; margin-bottom: 6px; color: var(--accent-dark);">よくある質問の登録・編集</h3>
+          <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">ここで登録した内容が「よくある質問」ページに表示されます。キーワードを入れておくと、従業員が検索したときに見つかりやすくなります。</p>
+          <input type="hidden" id="faqEditId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>カテゴリ</label>
+              <select id="faqCategory"></select>
+            </div>
+            <div class="form-group" style="flex: 2;">
+              <label>質問</label>
+              <input type="text" id="faqQuestion" placeholder="例：休職中の給与はどうなりますか？" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>回答</label>
+            <textarea id="faqAnswer" rows="5" placeholder="従業員にわかりやすい言葉で回答を書いてください。"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label>キーワード（読点「、」区切り）</label>
+            <input type="text" id="faqKeywords" placeholder="例：給与、給料、お金、手当" />
+          </div>
+          <button class="btn-pill primary" id="faqSaveButton" onclick="saveFaq()">質問を追加する</button>
+          <button class="btn-pill" id="faqCancelButton" style="display: none;" onclick="resetFaqForm()">編集をやめる</button>
+
+          <div style="overflow-x: auto; margin-top: 22px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>カテゴリ</th>
+                  <th>質問</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="faqAdminTableBody"></tbody>
+            </table>
+          </div>
+
+          <h3 style="font-size: 14px; font-weight: 500; margin: 26px 0 10px; color: var(--accent-dark);">人事の問い合わせ先</h3>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <textarea id="hrContactInput" rows="3" placeholder="例：人事部 休職サポート担当（平日 9:00〜17:00）&#10;メール：jinji@example.co.jp"></textarea>
+          </div>
+          <button class="btn-pill" onclick="saveHrContact()">問い合わせ先を保存する</button>
+        </div>
       </section>
     </main>
 
@@ -853,7 +956,7 @@
       <div class="footer-links">
         <a onclick="navigateTo('top')">トップ</a>
         <a onclick="navigateTo('gift')">ギフト交換</a>
-        <a onclick="navigateTo('chat')">チャット相談</a>
+        <a onclick="navigateTo('chat')">よくある質問</a>
         <a onclick="navigateTo('hr')">人事管理</a>
       </div>
       <div>MAAIQ（マアイク）— 「間合い」×I ×Quality of life｜個人情報保護方針・秘密厳守</div>
@@ -868,7 +971,6 @@
     // =========================================================
     const SUPABASE_URL = 'https://uiqdqtawhwihbazzwqgx.supabase.co';
     const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-    const SUPABASE_FUNCTION_URL = 'https://uiqdqtawhwihbazzwqgx.supabase.co/functions/v1/bright-function';
 
     let supabaseClient = null;
     let isSupabaseConnected = false;
@@ -895,6 +997,22 @@
       { created_at: new Date().toLocaleString('ja-JP'), emp_id: 'EMP-002', tx_type: 'grant', title: '休職サポート初回ポイント付与', points: 10000 }
     ];
 
+    // よくある質問（人事が編集。以下は初期サンプルです。自社の規程に合わせて書き換えてください）
+    const FAQ_CATEGORIES = ['休職の手続き', 'お金・給付', '産休・育休', '復職', 'MAAIQの使い方'];
+
+    let faqs = [
+      { id: 'faq-1', category: '休職の手続き', question: '休職を始めるとき、会社に何を提出すればよいですか？', answer: '一般的には、主治医の診断書と休職届を人事部へ提出します。必要な書類や提出方法は会社の規程によって異なりますので、詳しくは人事の問い合わせ先までご連絡ください。', keywords: '診断書、休職届、書類、手続き、提出', sort_order: 1 },
+      { id: 'faq-2', category: '休職の手続き', question: '休職中、会社とはどのくらい連絡を取ればよいですか？', answer: '体調を優先していただくため、連絡は必要最小限で大丈夫です。月に1回程度、メールなど負担の少ない方法で近況をお知らせいただく形が一般的です。連絡の頻度や方法は、人事担当と相談して決められます。', keywords: '連絡、報告、メール、頻度、上司', sort_order: 2 },
+      { id: 'faq-3', category: 'お金・給付', question: '病気やけがで休職中、お給料はどうなりますか？', answer: '休職中は会社からの給与が出ない場合が多いですが、健康保険の「傷病手当金」を受け取れることがあります。連続して3日休んだあと、4日目以降の休みについて、給与のおよそ3分の2が、通算で最長1年6か月まで支給されます。申請書は人事部経由で健康保険組合に提出します。', keywords: '給与、給料、お金、傷病手当金、手当、収入', sort_order: 3 },
+      { id: 'faq-4', category: 'お金・給付', question: '休職中の社会保険料や住民税はどうなりますか？', answer: '休職中も社会保険料（健康保険・厚生年金）や住民税の支払いは続きます。給与から差し引けない期間の支払い方法（会社への振込など）は会社によって異なりますので、人事の問い合わせ先にご確認ください。産休・育休中は、申し出により社会保険料が免除されます。', keywords: '社会保険料、住民税、税金、保険料、支払い、免除', sort_order: 4 },
+      { id: 'faq-5', category: '産休・育休', question: '産休・育休中にもらえるお金はありますか？', answer: '産休中は健康保険の「出産手当金」（給与のおよそ3分の2）、育休中は雇用保険の「育児休業給付金」（休業開始から180日目まではおよそ67%、それ以降はおよそ50%）があります。条件や申請の流れは人事部がご案内します。', keywords: '出産手当金、育児休業給付金、給付金、産休、育休、お金', sort_order: 5 },
+      { id: 'faq-6', category: '復職', question: '復職するときはどんな流れになりますか？', answer: '主治医に「復職可能」と判断してもらったあと、診断書を提出し、人事・上司・産業医との面談を経て復職日を決めるのが一般的な流れです。短時間勤務から始める「慣らし勤務」ができる場合もあります。焦らず、ご自身のペースで相談してください。', keywords: '復職、復帰、職場復帰、面談、産業医、慣らし勤務、時短', sort_order: 6 },
+      { id: 'faq-7', category: 'MAAIQの使い方', question: 'ポイントはどうやって使いますか？', answer: '「ギフト交換」ページで、ご自身の社員IDを選び、気になるギフトの「交換する」ボタンを押すと、残っているポイントで交換できます。ポイントは人事部から付与されます。', keywords: 'ポイント、ギフト、交換、使い方、残高', sort_order: 7 },
+      { id: 'faq-8', category: 'MAAIQの使い方', question: 'このページで検索した内容は会社に伝わりますか？', answer: 'このページで入力した言葉は保存されず、会社や人事に送られることもありません。安心してお使いください。', keywords: '秘密、プライバシー、個人情報、検索、会社に伝わる', sort_order: 8 }
+    ];
+
+    let hrContact = '人事部 休職サポート担当\n（問い合わせ先は「人事管理」ページで設定できます）';
+
     let activeEmpId = 'EMP-001';
 
     // =========================================================
@@ -904,10 +1022,12 @@
       const statusEl = document.getElementById('dbStatusText');
       if (supabaseClient) {
         try {
-          const [empRes, giftRes, txRes] = await Promise.all([
+          const [empRes, giftRes, txRes, faqRes, settingRes] = await Promise.all([
             supabaseClient.from('maaiq_employees').select('*').order('emp_id'),
             supabaseClient.from('maaiq_gifts').select('*').order('created_at', { ascending: true }),
-            supabaseClient.from('maaiq_transactions').select('*').order('id', { ascending: false }).limit(30)
+            supabaseClient.from('maaiq_transactions').select('*').order('id', { ascending: false }).limit(30),
+            supabaseClient.from('maaiq_faqs').select('*').order('sort_order', { ascending: true }),
+            supabaseClient.from('maaiq_settings').select('*').eq('key', 'hr_contact')
           ]);
 
           if (!empRes.error && empRes.data && empRes.data.length > 0) {
@@ -916,6 +1036,12 @@
           }
           if (!giftRes.error && giftRes.data && giftRes.data.length > 0) {
             gifts = giftRes.data;
+          }
+          if (!faqRes.error && faqRes.data && faqRes.data.length > 0) {
+            faqs = faqRes.data;
+          }
+          if (!settingRes.error && settingRes.data && settingRes.data.length > 0) {
+            hrContact = settingRes.data[0].value;
           }
           if (!txRes.error && txRes.data) {
             transactions = txRes.data.map(t => ({
@@ -940,6 +1066,8 @@
           employees = parsed.employees || employees;
           gifts = parsed.gifts || gifts;
           transactions = parsed.transactions || transactions;
+          faqs = parsed.faqs || faqs;
+          hrContact = parsed.hrContact || hrContact;
         }
         statusEl.textContent = '● スタンドアロン稼働中（ANON_KEY設定でDB永続化）';
       }
@@ -949,7 +1077,7 @@
 
     function saveLocalFallback() {
       if (!isSupabaseConnected) {
-        localStorage.setItem('maaiq_portal_state_v1', JSON.stringify({ employees, gifts, transactions }));
+        localStorage.setItem('maaiq_portal_state_v1', JSON.stringify({ employees, gifts, transactions, faqs, hrContact }));
       }
     }
 
@@ -980,6 +1108,9 @@
     // 4. 画面描画・ポイント連動
     // =========================================================
     function renderAll() {
+      renderFaqs();
+      renderFaqAdmin();
+
       const select = document.getElementById('activeEmployeeSelect');
       select.innerHTML = employees.map(e =>
         `<option value="${e.emp_id}" ${e.emp_id === activeEmpId ? 'selected' : ''}>${e.emp_id}（${e.name}）</option>`
@@ -1183,62 +1314,201 @@
     }
 
     // =========================================================
-    // 6. AIチャット相談（Supabase Edge Function 連動）
+    // 6. よくある質問（人事が登録した情報だけで回答。AIや外部サービスは使わない）
     // =========================================================
-    function sendQuickPrompt(text) {
-      document.getElementById('chatInput').value = text;
-      sendChatMessage();
+    let activeFaqCategory = 'すべて';
+
+    const CRISIS_WORDS = ['死にたい', 'しにたい', '消えたい', 'きえたい', '自殺', '自死', '生きていたくない', 'いなくなりたい', '自分を傷つけ', 'リストカット', 'オーバードーズ'];
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    // AIチャットの会話履歴（このタブの中だけで保持。ページを閉じると消えます）
-    const chatHistory = [];
-
-    async function sendChatMessage() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-
-      appendChatMessage(text, 'user');
-      input.value = '';
-
-      const loadingEl = appendChatMessage('お返事を準備しています...', 'ai');
-
-      // 社員IDや氏名はAIに送らない。直近の会話だけを送り、サーバーには保存しない。
-      const history = chatHistory.slice(-12);
-      let replyText = '';
-      try {
-        const res = await fetch(SUPABASE_FUNCTION_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, history: history })
-        });
-        const data = await res.json().catch(() => ({}));
-        replyText = data.reply || buildFallbackReply(text);
-      } catch (e) {
-        replyText = buildFallbackReply(text);
-      }
-      loadingEl.textContent = replyText;
-      chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: replyText });
+    function normalizeText(str) {
+      return String(str ?? '').normalize('NFKC').toLowerCase().replace(/[\s　、。，．,.!?！？「」『』（）()・]/g, '');
     }
 
-    function appendChatMessage(text, sender) {
-      const box = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'msg ' + sender;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      return div;
+    function bigrams(str) {
+      const set = new Set();
+      for (let i = 0; i < str.length - 1; i++) set.add(str.slice(i, i + 2));
+      return set;
     }
 
-    function buildFallbackReply(prompt) {
-      if (prompt.includes('産休') || prompt.includes('育休')) {
-        return '産休・育休中は体調や生活リズムが大きく変化しやすい時期です。まずは無理のない範囲で家事補助やカフェインレスのギフトをご活用いただき、復職時期や働き方について整理したくなったタイミングでいつでもご相談ください。';
+    // 質問文・キーワード・回答と、入力した言葉の近さを点数にする
+    function scoreFaq(faq, query) {
+      const q = normalizeText(query);
+      if (!q) return 0;
+      const question = normalizeText(faq.question);
+      const answer = normalizeText(faq.answer);
+      const keywords = String(faq.keywords ?? '').split(/[、,，\s]+/).map(normalizeText).filter(Boolean);
+
+      let score = 0;
+      for (const kw of keywords) {
+        if (q.includes(kw) || (kw.length >= 2 && kw.includes(q))) score += 6;
       }
-      if (prompt.includes('復職')) {
-        return '復職の準備は、主治医の先生やご家族と相談しながら「まずは朝の起床時間を一定にする」「週に数回、決まった時間に散歩や読書をする」といった小さなステップから始めるのが安心です。焦らずご自身のペースを大切にしてくださいね。';
+      if (question.includes(q)) score += 8;
+      else if (answer.includes(q)) score += 3;
+
+      const qGrams = bigrams(q);
+      if (qGrams.size > 0) {
+        const target = bigrams(question + keywords.join(''));
+        let hit = 0;
+        qGrams.forEach(g => { if (target.has(g)) hit++; });
+        score += 6 * (hit / qGrams.size);
       }
-      return 'お話しいただきありがとうございます。休職期間中は「何かをしなければ」と焦りやすいものですが、まずは心と身体を休めること自体が大切な時間です。ギフト交換の食卓サポートや家事補助なども負担軽減にぜひお役立てください。';
+      return score;
+    }
+
+    function renderFaqChips() {
+      const box = document.getElementById('faqCategoryChips');
+      if (!box) return;
+      const cats = ['すべて', ...FAQ_CATEGORIES];
+      box.innerHTML = cats.map(c =>
+        `<button class="chip-btn ${c === activeFaqCategory ? 'active' : ''}" onclick="selectFaqCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>`
+      ).join('');
+    }
+
+    function selectFaqCategory(cat) {
+      activeFaqCategory = cat;
+      renderFaqs();
+    }
+
+    function renderFaqs() {
+      renderFaqChips();
+      const resultsEl = document.getElementById('faqResults');
+      if (!resultsEl) return;
+      const query = document.getElementById('faqSearchInput').value.trim();
+
+      const crisisBox = document.getElementById('faqCrisisBox');
+      const isCrisis = CRISIS_WORDS.some(w => query.includes(w));
+      // 危険な言葉があれば、相談窓口を一番上に出す
+      if (isCrisis) resultsEl.parentNode.insertBefore(crisisBox, resultsEl);
+      else resultsEl.parentNode.appendChild(crisisBox);
+
+      let list = faqs.filter(f => activeFaqCategory === 'すべて' || f.category === activeFaqCategory);
+      if (query) {
+        list = list
+          .map(f => ({ f, score: scoreFaq(f, query) }))
+          .filter(x => x.score >= 3)
+          .sort((a, b) => b.score - a.score)
+          .map(x => x.f);
+      } else {
+        list = list.slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+      }
+
+      if (list.length === 0) {
+        resultsEl.innerHTML = `<div class="faq-empty">「${escapeHtml(query)}」に合う質問は見つかりませんでした。別の言葉でさがすか、下の人事の問い合わせ先へお気軽にご相談ください。</div>`;
+      } else {
+        resultsEl.innerHTML = list.map((f, i) => `
+          <details class="faq-item" ${query && i === 0 ? 'open' : ''}>
+            <summary>${escapeHtml(f.question)}<span class="faq-cat-tag">${escapeHtml(f.category)}</span></summary>
+            <div class="faq-answer">${escapeHtml(f.answer)}</div>
+          </details>`).join('');
+      }
+
+      document.getElementById('faqContactBox').innerHTML =
+        `<strong>解決しないときは、人事にお問い合わせください</strong>${escapeHtml(hrContact)}`;
+    }
+
+    // ---- 人事向け：質問の登録・編集・削除 ----
+    function renderFaqAdmin() {
+      const select = document.getElementById('faqCategory');
+      if (select && select.options.length === 0) {
+        select.innerHTML = FAQ_CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      }
+      const body = document.getElementById('faqAdminTableBody');
+      if (body) {
+        body.innerHTML = faqs.slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map(f => `
+          <tr>
+            <td>${escapeHtml(f.category)}</td>
+            <td>${escapeHtml(f.question)}</td>
+            <td class="faq-admin-actions" style="white-space: nowrap;">
+              <button onclick="editFaq('${escapeHtml(f.id)}')">編集</button>
+              <button onclick="deleteFaq('${escapeHtml(f.id)}')">削除</button>
+            </td>
+          </tr>`).join('');
+      }
+      const contactInput = document.getElementById('hrContactInput');
+      if (contactInput && document.activeElement !== contactInput) contactInput.value = hrContact;
+    }
+
+    function resetFaqForm() {
+      document.getElementById('faqEditId').value = '';
+      document.getElementById('faqQuestion').value = '';
+      document.getElementById('faqAnswer').value = '';
+      document.getElementById('faqKeywords').value = '';
+      document.getElementById('faqSaveButton').textContent = '質問を追加する';
+      document.getElementById('faqCancelButton').style.display = 'none';
+    }
+
+    function editFaq(id) {
+      const f = faqs.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('faqEditId').value = f.id;
+      document.getElementById('faqCategory').value = f.category;
+      document.getElementById('faqQuestion').value = f.question;
+      document.getElementById('faqAnswer').value = f.answer;
+      document.getElementById('faqKeywords').value = f.keywords || '';
+      document.getElementById('faqSaveButton').textContent = '変更を保存する';
+      document.getElementById('faqCancelButton').style.display = 'inline-block';
+      document.getElementById('faqAdminPanel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function saveFaq() {
+      const id = document.getElementById('faqEditId').value;
+      const category = document.getElementById('faqCategory').value;
+      const question = document.getElementById('faqQuestion').value.trim();
+      const answer = document.getElementById('faqAnswer').value.trim();
+      const keywords = document.getElementById('faqKeywords').value.trim();
+
+      if (!question || !answer) {
+        showToast('質問と回答を入力してください。');
+        return;
+      }
+
+      if (id) {
+        const f = faqs.find(x => x.id === id);
+        if (!f) return;
+        Object.assign(f, { category, question, answer, keywords });
+        if (isSupabaseConnected && supabaseClient) {
+          await supabaseClient.from('maaiq_faqs').update({ category, question, answer, keywords }).eq('id', id);
+        }
+        showToast('質問を更新しました。');
+      } else {
+        const maxOrder = faqs.reduce((m, f) => Math.max(m, f.sort_order ?? 0), 0);
+        const newFaq = { id: 'faq-' + Date.now(), category, question, answer, keywords, sort_order: maxOrder + 1 };
+        faqs.push(newFaq);
+        if (isSupabaseConnected && supabaseClient) {
+          await supabaseClient.from('maaiq_faqs').insert(newFaq);
+        }
+        showToast('質問を追加しました。');
+      }
+
+      resetFaqForm();
+      saveLocalFallback();
+      renderAll();
+    }
+
+    async function deleteFaq(id) {
+      const f = faqs.find(x => x.id === id);
+      if (!f || !confirm(`「${f.question}」を削除しますか？`)) return;
+      faqs = faqs.filter(x => x.id !== id);
+      if (isSupabaseConnected && supabaseClient) {
+        await supabaseClient.from('maaiq_faqs').delete().eq('id', id);
+      }
+      saveLocalFallback();
+      renderAll();
+      showToast('質問を削除しました。');
+    }
+
+    async function saveHrContact() {
+      hrContact = document.getElementById('hrContactInput').value.trim() || hrContact;
+      if (isSupabaseConnected && supabaseClient) {
+        await supabaseClient.from('maaiq_settings').upsert({ key: 'hr_contact', value: hrContact });
+      }
+      saveLocalFallback();
+      renderAll();
+      showToast('問い合わせ先を保存しました。');
     }
 
     function showToast(msg) {

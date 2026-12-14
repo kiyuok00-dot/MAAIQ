@@ -5,15 +5,17 @@ MAAIQ（マアイク）は、産休・育休や病気・メンタル不調で休
 
 ## 構成
 - `index.html` … ポータル本体（HTML/CSS/JavaScript が 1 ファイル）
-- `supabase/functions/bright-function/` … 相談チャットの AI（Supabase Edge Function, Deno/TypeScript）
-- `.github/` … 自動化の設定（AI は変更禁止）
-- `*.sql` … データベースの権限設定（AI は変更禁止）
+- `supabase/*.sql` … データベースのテーブルと権限設定
+- `.github/` … 自動チェック（CI）の設定
+- 費用ゼロで運用するため、有料 API（AI など）は使わない。GitHub と Supabase の無料枠の範囲で作る。
 
 ## 絶対に守ること
 - APIキー・トークン・パスワードを `index.html` やリポジトリに書かない。Supabase の anon キー以外の秘密はサーバー側のシークレットに置く。
 - 相談内容・氏名・社員ID・病名を `console.log` やログに出さない。外部サービスに送らない。
-- 相談チャット AI は医療的な診断・服薬の助言をしない。この方針を弱める変更はしない。
+- 「よくある質問」は人事が登録した内容だけを表示する。検索した言葉は保存・送信しない。
+- 回答で医療的な診断・服薬の助言をしない。
 - 危機対応（「死にたい」等への相談窓口の案内）を削除・弱体化しない。
+- 人事が入力した文字を画面に出すときは `escapeHtml` を通す。
 - 1 つの PR では 1 つの Issue だけを扱い、変更は小さく保つ。
 
 ## デザイン
@@ -22,8 +24,7 @@ MAAIQ（マアイク）は、産休・育休や病気・メンタル不調で休
 
 ## 確認方法
 - `node .github/scripts/check-html.mjs index.html` が成功すること。
-- Edge Function を変えたら `deno check supabase/functions/bright-function/index.ts` が成功すること。
 
 ## PR
 - 本文に「何を変えたか」「確認方法」「Closes #Issue番号」を日本語で書く。
-- 見た目だけの変更（HTML の文言・CSS・画像）は自動マージされる。データ・通信・JavaScript・Edge Function の変更は持ち主の確認が必要。
+- マージは持ち主が内容を確認してから行う。
