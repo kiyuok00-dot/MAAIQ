@@ -1,0 +1,7 @@
+# Supabase CLI 設定（Edge Function のデプロイ用）
+project_id = "uiqdqtawhwihbazzwqgx"
+
+[functions.bright-function]
+# ポータルはログイン機能がないため、JWT 検証なしで呼び出せるようにする。
+# 代わりに関数側で入力チェック・回数制限・ALLOWED_ORIGINS による制限を行う。
+verify_jwt = false
